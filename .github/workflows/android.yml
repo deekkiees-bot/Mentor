@@ -1,12 +1,11 @@
 
-
 name: MENTOR Android Build
 
 on:
   workflow_dispatch:
   push:
-    paths:
-      - '.github/workflows/android.yml'
+    branches:
+      - main
 
 jobs:
   build:
@@ -21,11 +20,8 @@ jobs:
         with:
           channel: stable
 
-      - name: Create Flutter Project
-        run: |
-          flutter create . \
-            --org com.mentor \
-            --project-name mentor
+      - name: Check Flutter
+        run: flutter --version
 
       - name: Get Dependencies
         run: flutter pub get
@@ -33,17 +29,8 @@ jobs:
       - name: Build APK
         run: flutter build apk --release
 
-      - name: Prepare Source
-        run: |
-          zip -r mentor-source.zip . \
-            -x ".git/*" \
-            -x "build/*" \
-            -x ".dart_tool/*"
-
-      - name: Upload APK and Source
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: MENTOR-Android
-          path: |
-            build/app/outputs/flutter-apk/app-release.apk
-            mentor-source.zip
+          name: MENTOR-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
