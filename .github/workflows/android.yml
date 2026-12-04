@@ -20,23 +20,30 @@ jobs:
         with:
           channel: stable
 
-      - name: Create Flutter Project Structure
+      - name: Backup Main Dart
         run: |
-          if [ ! -f pubspec.yaml ]; then
-            if [ -f lib/main.dart ]; then
-              cp lib/main.dart /tmp/mentor_main.dart
-            fi
-
-            flutter create /tmp/mentor_scaffold \
-              --org com.mentor \
-              --project-name mentor
-
-            cp -R /tmp/mentor_scaffold/. .
-
-            if [ -f /tmp/mentor_main.dart ]; then
-              cp /tmp/mentor_main.dart lib/main.dart
-            fi
+          mkdir -p /tmp/mentor_backup
+          if [ -f lib/main.dart ]; then
+            cp lib/main.dart /tmp/mentor_backup/main.dart
           fi
+
+      - name: Create Flutter Android Project
+        run: |
+          if [ ! -f android/app/build.gradle ] && [ ! -f android/app/build.gradle.kts ]; then
+            flutter create . --platforms=android --org com.mentor --project-name mentor
+          fi
+
+      - name: Restore Main Dart
+        run: |
+          if [ -f /tmp/mentor_backup/main.dart ]; then
+            mkdir -p lib
+            cp /tmp/mentor_backup/main.dart lib/main.dart
+          fi
+
+      - name: Check Project Files
+        run: |
+          ls -la
+          ls -la android/app
 
       - name: Get Dependencies
         run: flutter pub get
