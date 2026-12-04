@@ -20,8 +20,23 @@ jobs:
         with:
           channel: stable
 
-      - name: Check Flutter
-        run: flutter --version
+      - name: Create Flutter Project Structure
+        run: |
+          if [ ! -f pubspec.yaml ]; then
+            if [ -f lib/main.dart ]; then
+              cp lib/main.dart /tmp/mentor_main.dart
+            fi
+
+            flutter create /tmp/mentor_scaffold \
+              --org com.mentor \
+              --project-name mentor
+
+            cp -R /tmp/mentor_scaffold/. .
+
+            if [ -f /tmp/mentor_main.dart ]; then
+              cp /tmp/mentor_main.dart lib/main.dart
+            fi
+          fi
 
       - name: Get Dependencies
         run: flutter pub get
