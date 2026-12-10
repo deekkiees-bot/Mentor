@@ -14,6 +14,117 @@ void main() {
 const Color emerald = Color(0xFF064E3B);
 const Color gold = Color(0xFFD4AF37);
 
+class DuaEntry {
+  final String arabic;
+  final String transliteration;
+  final String meaning;
+
+  const DuaEntry({
+    required this.arabic,
+    required this.transliteration,
+    required this.meaning,
+  });
+}
+
+const List<DuaEntry> masnoonDuas = [
+  DuaEntry(
+    arabic: 'بِسْمِ اللَّهِ',
+    transliteration: 'Bismillah.',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်၏ နာမတော်ဖြင့် စတင်ပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ',
+    transliteration: 'Alhamdu lillahil-ladhi ahyana ba’da ma amatana wa ilayhin-nushur.',
+    meaning: 'ကျွန်ုပ်တို့ကို အိပ်စက်စေပြီးနောက် ပြန်လည်နိုးထစေတော်မူသော အလ္လာဟ်အရှင်မြတ်အား ချီးမွမ်းပါ၏။ နောက်ဆုံး ပြန်လည်ထမြောက်ရာသည် အရှင်ထံတော်သို့ပင် ဖြစ်ပါသည်။',
+  ),
+  DuaEntry(
+    arabic: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',
+    transliteration: 'Bismika Allahumma amutu wa ahya.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင်၏နာမတော်ဖြင့် ကျွန်ုပ်သည် အိပ်စက်ပြီး အရှင်၏အလိုတော်ဖြင့် ပြန်လည်နိုးထပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ',
+    transliteration: 'Allahumma inni a’udhu bika minal-khubuthi wal-khaba’ith.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ မကောင်းဆိုးဝါး ဂျင်န်အထီး၊ အမတို့၏ ဘေးရန်မှ အရှင့်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'غُفْرَانَكَ',
+    transliteration: 'Ghufranak.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင့်ထံမှ ခွင့်လွှတ်မှုကို တောင်းခံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',
+    transliteration: 'Allahummaftah li abwaba rahmatik.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ကျွန်ုပ်အတွက် အရှင်၏ ကရုဏာတော်တံခါးများကို ဖွင့်ပေးတော်မူပါ။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ',
+    transliteration: 'Allahumma inni as’aluka min fadlik.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင်၏ ကျေးဇူးတော်နှင့် ပေးသနားမှုကို တောင်းခံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
+    transliteration: 'Bismillah, tawakkaltu ‘alallah, wa la hawla wa la quwwata illa billah.',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်၏ နာမတော်ဖြင့် ထွက်ခွာပါ၏။ အလ္လာဟ်အရှင်မြတ်အပေါ် ယုံကြည်အားကိုးပါ၏။ အလ္လာဟ်အရှင်မြတ်၏ အကူအညီမရှိလျှင် အင်အားနှင့် စွမ်းဆောင်နိုင်မှု မရှိပါ။',
+  ),
+  DuaEntry(
+    arabic: 'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
+    transliteration: 'Ashhadu an la ilaha illallahu wahdahu la sharika lah, wa ashhadu anna Muhammadan ‘abduhu wa rasuluh.',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်တစ်ပါးတည်းသာ ကိုးကွယ်ရာအရှင်ဖြစ်ပြီး မိတ်ဖက်မရှိကြောင်း သက်သေခံပါ၏။ မုဟမ္မဒ် ﷺ သည် အရှင်၏ကျွန်နှင့် ရစူလ်တမန်တော်ဖြစ်ကြောင်းလည်း သက်သေခံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ',
+    transliteration: 'Allahumma rabba hadhihid-da‘watit-tammah was-salatil-qa’imah, ati Muhammadanil-wasilata wal-fadilah, wab‘athhu maqaman mahmudan alladhi wa‘adtah.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ဤပြည့်စုံသော ခေါ်သံနှင့် တည်ထောင်မည့် ဆွလာသ်၏ အရှင်၊ မုဟမ္မဒ် ﷺ အား ဝစီလဟ်နှင့် မြင့်မြတ်သောဂုဏ်ကို ပေးသနားတော်မူပါ။ အရှင်က ကတိပြုထားသော ချီးမွမ်းခံရသည့် အဆင့်အတန်းသို့ ပို့ဆောင်တော်မူပါ။',
+  ),
+  DuaEntry(
+    arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ',
+    transliteration: 'Alhamdu lillahil-ladhi at’amani hadha wa razaqanihi min ghayri hawlin minni wa la quwwah.',
+    meaning: 'ဤအစားအစာကို ကျွန်ုပ်အား ကျွေးမွေးပြီး ကျွန်ုပ်၏ အစွမ်းအစ၊ အင်အားမပါဘဲ ပေးသနားတော်မူသော အလ္လာဟ်အရှင်မြတ်အား ချီးမွမ်းပါ၏။',
+  ),
+];
+
+const List<DuaEntry> hadithDuas = [
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنِّي أَشْهَدُ أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ الْأَحَدُ الصَّمَدُ الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ',
+    transliteration: 'Allahumma inni as’aluka bi-anni ashhadu annaka Antallah, la ilaha illa Anta, al-Ahadus-Samad, alladhi lam yalid wa lam yulad wa lam yakun lahu kufuwan ahad.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင်သည် အလ္လာဟ်ဖြစ်တော်မူပြီး အရှင်မှတစ်ပါး ကိုးကွယ်ရာမရှိကြောင်း ကျွန်ုပ်သက်သေခံပါ၏။ အရှင်သည် တစ်ပါးတည်းသော၊ အားလုံးက အားကိုးရာဖြစ်သောအရှင်၊ မမွေးဖွားသကဲ့သို့ မွေးဖွားခြင်းလည်း မရှိ၊ အရှင်နှင့် တူညီသူလည်း မရှိပါ။ ထိုသို့ သက်သေခံလျက် အရှင့်ထံ တောင်းလျှောက်ပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّ لَكَ الْحَمْدَ لَا إِلَهَ إِلَّا أَنْتَ الْمَنَّانُ بَدِيعُ السَّمَاوَاتِ وَالْأَرْضِ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ يَا حَيُّ يَا قَيُّومُ',
+    transliteration: 'Allahumma inni as’aluka bi-anna lakal-hamd, la ilaha illa Antal-Mannan, badi‘us-samawati wal-ard, ya Dhal-Jalali wal-Ikram, ya Hayyu ya Qayyum.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ချီးမွမ်းခြင်းအားလုံးသည် အရှင်နှင့်သာ သက်ဆိုင်ပါသည်။ အရှင်မှတစ်ပါး ကိုးကွယ်ရာမရှိပါ။ အလွန်ပေးကမ်းတော်မူသော၊ မိုးကောင်းကင်နှင့် မြေကြီးကို ဖန်ဆင်းတော်မူသော၊ ဂုဏ်တော်နှင့် ကြီးမြတ်မှုရှင်၊ အမြဲရှင်သန်တည်မြဲတော်မူသောအရှင်၊ အရှင့်ထံ တောင်းလျှောက်ပါ၏။',
+  ),
+];
+
+const List<DuaEntry> rabbanaDuas = [
+  DuaEntry(
+    arabic: 'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ',
+    transliteration: 'Rabbana taqabbal minna innaka antas-sami’ul-’alim.',
+    meaning: 'အို ကျွန်ုပ်တို့၏ အရှင်၊ ကျွန်ုပ်တို့ထံမှ လက်ခံတော်မူပါ။ ဧကန်အမှန် အရှင်သည် အလုံးစုံကြားတော်မူသော၊ အလုံးစုံသိတော်မူသောအရှင် ဖြစ်တော်မူပါသည်။',
+  ),
+  DuaEntry(
+    arabic: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+    transliteration: 'Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar.',
+    meaning: 'အို ကျွန်ုပ်တို့၏ အရှင်၊ ဤလောက၌လည်း ကောင်းကျိုးကို ပေးသနားတော်မူပါ။ နောင်တမလွန်ဘဝ၌လည်း ကောင်းကျိုးကို ပေးသနားတော်မူပါ။ ငရဲမီး၏ ပြစ်ဒဏ်မှလည်း ကာကွယ်တော်မူပါ။',
+  ),
+  DuaEntry(
+    arabic: 'رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ',
+    transliteration: 'Rabbana la tuzigh qulubana ba’da idh hadaytana wa hab lana min ladunka rahmah innaka antal-wahhab.',
+    meaning: 'အို ကျွန်ုပ်တို့၏ အရှင်၊ ကျွန်ုပ်တို့အား လမ်းမှန်ပြသတော်မူပြီးနောက် ကျွန်ုပ်တို့၏ နှလုံးသားများကို လမ်းလွဲစေတော်မမူပါနှင့်။ အရှင့်ထံတော်မှ ကရုဏာတော်ကို ပေးသနားတော်မူပါ။ ဧကန်အမှန် အရှင်သည် အလွန်ပေးကမ်းတော်မူသောအရှင် ဖြစ်တော်မူပါသည်။',
+  ),
+  DuaEntry(
+    arabic: 'رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ',
+    transliteration: 'Rabbana zalamna anfusana wa il-lam taghfir lana wa tarhamna lanakunanna minal-khasirin.',
+    meaning: 'အို ကျွန်ုပ်တို့၏ အရှင်၊ ကျွန်ုပ်တို့သည် မိမိကိုယ်ကို မတရားပြုမိခဲ့ပါသည်။ အရှင်သည် ကျွန်ုပ်တို့အား ခွင့်လွှတ်တော်မမူ၊ ကရုဏာထားတော်မမူပါက ကျွန်ုပ်တို့သည် အရှုံးသမားများထဲမှ ဖြစ်သွားပါမည်။',
+  ),
+  DuaEntry(
+    arabic: 'رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ',
+    transliteration: 'Rabbana la tu’akhidhna in nasina aw akhta’na. Rabbana wa la tahmil alayna isran kama hamaltahu alal-ladhina min qablina. Rabbana wa la tuhammilna ma la taqata lana bih. Wa’fu anna waghfir lana warhamna. Anta mawlana fansurna alal-qawmil-kafirin.',
+    meaning: 'အို ကျွန်ုပ်တို့၏ အရှင်၊ မေ့လျော့မိခြင်း သို့မဟုတ် မှားယွင်းမိခြင်းအတွက် ကျွန်ုပ်တို့အား အပြစ်မယူတော်မူပါနှင့်။ ကျွန်ုပ်တို့၏ အရှင်၊ ကျွန်ုပ်တို့အရင်လူများအပေါ် တင်ခဲ့သကဲ့သို့ လေးလံသောတာဝန်ကို ကျွန်ုပ်တို့အပေါ် မတင်တော်မူပါနှင့်။ ကျွန်ုပ်တို့ မခံနိုင်သောဝန်ကိုလည်း မတင်တော်မူပါနှင့်။ ကျွန်ုပ်တို့၏ အပြစ်များကို ပယ်ဖျက်၊ ခွင့်လွှတ်ပြီး ကရုဏာထားတော်မူပါ။ အရှင်သည် ကျွန်ုပ်တို့၏ အကာအကွယ်ပေးရှင် ဖြစ်တော်မူပါသည်။ မယုံကြည်သူတို့အပေါ် ကျွန်ုပ်တို့အား ကူညီတော်မူပါ။',
+  ),
+];
+
 class MentorApp extends StatelessWidget {
   const MentorApp({super.key});
 
@@ -46,6 +157,7 @@ class _MentorHomeState extends State<MentorHome> {
   String error = '';
   bool loading = false;
   int selectedIndex = 0;
+  int duaSection = -1;
   Timer? timer;
   DateTime now = DateTime.now();
 
@@ -181,7 +293,7 @@ class _MentorHomeState extends State<MentorHome> {
           children: [
             homePage(),
             qiblaPage(),
-            placeholder('Dua Collection', Icons.menu_book),
+            duaPage(),
             placeholder('Daily Tasks', Icons.task_alt),
             placeholder('More Features', Icons.grid_view),
           ],
@@ -736,6 +848,167 @@ class _MentorHomeState extends State<MentorHome> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget duaPage() {
+    if (duaSection == -1) {
+      return SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 12),
+            const Text(
+              'Dua',
+              style: TextStyle(color: emerald, fontSize: 27, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'နေ့စဉ်ဖတ်ရွတ်နိုင်သော ဒုအာများ',
+              style: TextStyle(color: Colors.grey, fontSize: 14),
+            ),
+            const SizedBox(height: 24),
+            _duaCategoryCard(
+              title: 'Masnoon Dua',
+              subtitle: 'တမန်တော်မြတ် ﷺ ထံမှ ဆင့်ပြန်လာသော ဒုအာများ',
+              icon: Icons.auto_stories_outlined,
+              onTap: () => setState(() => duaSection = 0),
+            ),
+            const SizedBox(height: 16),
+            _duaCategoryCard(
+              title: 'Rabbana Dua',
+              subtitle: 'ကုရ်အာန်ကျမ်းမြတ်ထဲမှ Rabbana ဒုအာများ',
+              icon: Icons.menu_book_outlined,
+              onTap: () => setState(() => duaSection = 1),
+            ),
+            const SizedBox(height: 16),
+            _duaCategoryCard(
+              title: 'Hadith Dua',
+              subtitle: 'သင်ပေးထားသော ဟဒီးစ်ဒုအာ စာအုပ်မှ ဒုအာများ',
+              icon: Icons.library_books_outlined,
+              onTap: () => setState(() => duaSection = 2),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final sectionTitle = duaSection == 0
+        ? 'Masnoon Dua'
+        : duaSection == 1
+            ? 'Rabbana Dua'
+            : 'Hadith Dua';
+    final entries = duaSection == 0
+        ? masnoonDuas
+        : duaSection == 1
+            ? rabbanaDuas
+            : hadithDuas;
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+          child: Row(
+            children: [
+              IconButton(
+                onPressed: () => setState(() => duaSection = -1),
+                icon: const Icon(Icons.arrow_back, color: emerald),
+              ),
+              Expanded(
+                child: Text(
+                  sectionTitle,
+                  style: const TextStyle(color: emerald, fontSize: 22, fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView.separated(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+            itemCount: entries.length,
+            separatorBuilder: (_, __) => const SizedBox(height: 14),
+            itemBuilder: (context, index) => _duaEntryCard(entries[index], index + 1),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _duaCategoryCard({
+    required String title,
+    required String subtitle,
+    required IconData icon,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: const Color(0xFFE5ECE7)),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 54, height: 54,
+              decoration: BoxDecoration(color: const Color(0xFFEAF2ED), borderRadius: BorderRadius.circular(16)),
+              child: Icon(icon, color: emerald, size: 29),
+            ),
+            const SizedBox(width: 15),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: const TextStyle(color: emerald, fontSize: 17, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 5),
+                  Text(subtitle, style: const TextStyle(color: Colors.black54, fontSize: 12)),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: gold),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _duaEntryCard(DuaEntry dua, int number) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFE8EEE9)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text('Dua $number', style: const TextStyle(color: gold, fontSize: 12, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 16),
+          Directionality(
+            textDirection: TextDirection.rtl,
+            child: Text(
+              dua.arabic,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 25, height: 2.0, color: Color(0xFF183C30), fontWeight: FontWeight.w600),
+            ),
+          ),
+          const SizedBox(height: 18),
+          const Text('အသံထွက်', style: TextStyle(color: emerald, fontSize: 12, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 5),
+          Text(dua.transliteration, style: const TextStyle(fontSize: 14, height: 1.6, color: Colors.black87)),
+          const SizedBox(height: 14),
+          const Text('မြန်မာအဓိပ္ပာယ်', style: TextStyle(color: emerald, fontSize: 12, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 5),
+          Text(dua.meaning, style: const TextStyle(fontSize: 14, height: 1.8, color: Colors.black87)),
+        ],
       ),
     );
   }
