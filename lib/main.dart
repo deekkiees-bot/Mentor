@@ -27,6 +27,60 @@ class DuaEntry {
   });
 }
 
+
+class KalimahEntry {
+  final String title;
+  final String arabic;
+  final String transliteration;
+  final String meaning;
+  const KalimahEntry({required this.title, required this.arabic, required this.transliteration, required this.meaning});
+}
+
+const List<KalimahEntry> kalimahs = [
+  KalimahEntry(
+    title: 'ကလိမာဟ် သွိုင်ယိဗာဟ်',
+    arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
+    transliteration: 'La ilaha illallahu Muhammadur Rasulullah.',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်မှအပ အခြားကိုးကွယ်ရာအရှင် မရှိပါ။ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်အရှင်မြတ်၏ ရစူလ်တမန်တော် ဖြစ်တော်မူပါသည်။',
+  ),
+  KalimahEntry(
+    title: 'ကလိမာဟ် ရှဟာဒတ်',
+    arabic: 'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
+    transliteration: 'Ash-hadu an la ilaha illallahu wahdahu la sharika lahu wa ash-hadu anna Muhammadan abduhu wa rasuluh.',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်တစ်ပါးတည်းမှအပ ကိုးကွယ်ရာအရှင် မရှိကြောင်း၊ အရှင်၌ မိတ်ဖက်မရှိကြောင်း သက်သေခံပါ၏။ မုဟမ္မဒ် ﷺ သည် အရှင်၏ကျွန်နှင့် ရစူလ်တမန်တော်ဖြစ်ကြောင်းလည်း သက်သေခံပါ၏။',
+  ),
+  KalimahEntry(
+    title: 'ကလိမာဟ် တမ်ဂျီးဒ်',
+    arabic: 'سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيمِ',
+    transliteration: 'Subhanallahi walhamdu lillahi wa la ilaha illallahu wallahu akbar. Wa la hawla wa la quwwata illa billahil-Aliyyil-Azim.',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်သည် အပြစ်အနာအဆာကင်းစင်တော်မူပါ၏။ ချီးမွမ်းခြင်းအပေါင်းသည် အရှင်မြတ်အတွက်သာ ဖြစ်ပါ၏။ အရှင်မြတ်မှအပ ကိုးကွယ်ရာမရှိပါ။ အလ္လာဟ်အရှင်မြတ်သည် အကြီးမြတ်ဆုံး ဖြစ်တော်မူပါ၏။ အမြင့်မြတ်ဆုံး၊ အလွန်ကြီးမြတ်တော်မူသော အလ္လာဟ်အရှင်မြတ်၏ အကူအညီမပါဘဲ အင်အားနှင့် စွမ်းအားမရှိပါ။',
+  ),
+  KalimahEntry(
+    title: 'ကလိမာဟ် သောင်ဟီးဒ်',
+    arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا ذُو الْجَلَالِ وَالْإِكْرَامِ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
+    transliteration: 'La ilaha illallahu wahdahu la sharika lah. Lahul-mulku wa lahul-hamd. Yuhyi wa yumit, wa huwa hayyun la yamutu abadan abada. Dhul-jalali wal-ikram. Biyadihil-khayr, wa huwa ala kulli shay-in qadir.',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်တစ်ပါးတည်းမှအပ ကိုးကွယ်ရာမရှိပါ။ အရှင်၌ မိတ်ဖက်မရှိပါ။ အုပ်စိုးမှုနှင့် ချီးမွမ်းခြင်းအပေါင်းသည် အရှင်အတွက်သာ ဖြစ်ပါ၏။ အရှင်သည် အသက်ပေးတော်မူပြီး သေစေတော်မူပါ၏။ အရှင်သည် မည်သည့်အခါမျှ သေဆုံးခြင်းမရှိသော အသက်ရှင်တော်မူသည့်အရှင် ဖြစ်ပါ၏။ ဂုဏ်ကျက်သရေနှင့် ရိုသေလေးစားမှုကို ပိုင်ဆိုင်တော်မူသောအရှင် ဖြစ်ပြီး ကောင်းမှုအပေါင်းသည် အရှင်၏လက်တော်၌ ရှိပါ၏။ အရှင်သည် အရာခပ်သိမ်းကို စွမ်းဆောင်နိုင်တော်မူပါ၏။',
+  ),
+  KalimahEntry(
+    title: 'ကလိမာဟ် အစ်စ်သိဂ်ဖာ',
+    arabic: 'أَسْتَغْفِرُ اللّٰهَ رَبِّي مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ عَمَدًا أَوْ خَطَأً سِرًّا أَوْ عَلَانِيَةً وَأَتُوبُ إِلَيْهِ',
+    transliteration: 'Astaghfirullaha Rabbi min kulli dhanbin adhnabtuhu amadan aw khata-an, sirran aw alaniyatan, wa atubu ilayh.',
+    meaning: 'ကျွန်ုပ်၏အရှင် အလ္လာဟ်မြတ်ထံ မိမိကျူးလွန်ခဲ့သော ရည်ရွယ်ချက်ရှိရှိဖြစ်စေ၊ မှားယွင်း၍ဖြစ်စေ၊ လျှို့ဝှက်၍ဖြစ်စေ၊ ပေါ်လွင်စွာဖြစ်စေ အပြစ်အားလုံးအတွက် ခွင့်လွှတ်မှုတောင်းခံပြီး အရှင့်ထံတော်သို့ နောင်တရပြန်လှည့်ပါ၏။',
+  ),
+  KalimahEntry(
+    title: 'ကလိမာဟ် ရဒ်ဒေကုဖ်ရ်',
+    arabic: 'اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا وَأَسْلَمْتُ وَأَقُولُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
+    transliteration: 'Allahumma inni audhu bika min an ushrika bika shay-an wa ana alamu bih, wa astaghfiruka lima la alamu bih. Tubtu anhu wa tabarra-tu minal-kufri wash-shirki wal-kidhibi wal-ghibati wal-bidati wan-namimati wal-fawahishi wal-buhtani wal-maasi kulliha, wa aslamtu wa aqulu la ilaha illallahu Muhammadur Rasulullah.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ သိလျက်နှင့် အရှင်နှင့် တစ်စုံတစ်ရာကို တွဲဖက်ကိုးကွယ်မိခြင်းမှ အရှင့်ထံ ခိုလှုံပါ၏။ မသိဘဲ ပြုမိသောအရာများအတွက်လည်း ခွင့်လွှတ်တော်မူရန် တောင်းခံပါ၏။ ကုဖ်ရ်၊ ရှိရ်က်၊ မုသား၊ နောက်ကွယ်တွင် မကောင်းပြောခြင်း၊ မိမိစိတ်ကြိုက် ဘာသာရေးအသစ်ထည့်သွင်းခြင်း၊ အတင်းအဖျင်း၊ မကောင်းမှုနှင့် အပြစ်များအားလုံးမှ နောင်တရကင်းရှင်းပါ၏။ အစ္စလာမ်ကို လက်ခံပြီး အလ္လာဟ်မှအပ ကိုးကွယ်ရာမရှိ၊ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်၏ ရစူလ်ဖြစ်တော်မူကြောင်း ပြောဆိုပါ၏။',
+  ),
+  KalimahEntry(
+    title: 'အီမာန် (မုဂျ်မလ် နှင့် မုဖಸ್ಸလ်)',
+    arabic: 'إِيمَانٌ مُجْمَلٌ:\nآمَنْتُ بِاللّٰهِ كَمَا هُوَ بِأَسْمَائِهِ وَصِفَاتِهِ وَقَبِلْتُ جَمِيعَ أَحْكَامِهِ\n\nإِيمَانٌ مُفَصَّلٌ:\nآمَنْتُ بِاللّٰهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآخِرِ وَالْقَدَرِ خَيْرِهِ وَشَرِّهِ مِنَ اللّٰهِ تَعَالَىٰ وَالْبَعْثِ بَعْدَ الْمَوْتِ',
+    transliteration: 'Iman-e-Mujmal: Amantu billahi kama huwa bi-asma-ihi wa sifatihi wa qabiltu jami-a ahkamih.\n\nIman-e-Mufassal: Amantu billahi wa mala-ikatihi wa kutubihi wa rusulihi wal-yawmil-akhiri wal-qadari khayrihi wa sharrihi minallahi taala wal-ba-thi badal-mawt.',
+    meaning: 'အီမာန် မုဂျ်မလ် — အလ္လာဟ်အရှင်မြတ်သည် မိမိ၏ နာမတော်များနှင့် ဂုဏ်တော်များအတိုင်း ရှိတော်မူကြောင်း ယုံကြည်ပါ၏။ အရှင်၏ အမိန့်တော်အားလုံးကို လက်ခံပါ၏။\n\nအီမာန် မုဖಸ್ಸလ် — အလ္လာဟ်အရှင်မြတ်၊ မလာအိကာဟ်များ၊ ကျမ်းဂန်များ၊ ရစူလ်တမန်တော်များ၊ နောက်ဆုံးနေ့၊ ကောင်းခြင်းနှင့် မကောင်းခြင်းပါဝင်သော ကဒါရ်တရားသည် အလ္လာဟ်ထံတော်မှ ဖြစ်ကြောင်းနှင့် သေဆုံးပြီးနောက် ပြန်လည်ထမြောက်ရမည်ကို ယုံကြည်ပါ၏။',
+  ),
+];
+
 const List<DuaEntry> masnoonDuas = [
   DuaEntry(
     arabic: 'بِسْمِ اللَّهِ',
@@ -97,7 +151,197 @@ const List<DuaEntry> hadithDuas = [
     meaning: 'အို အလ္လာဟ်အရှင်၊ ချီးမွမ်းခြင်းအားလုံးသည် အရှင်နှင့်သာ သက်ဆိုင်ပါသည်။ အရှင်မှတစ်ပါး ကိုးကွယ်ရာမရှိပါ။ အလွန်ပေးကမ်းတော်မူသော၊ မိုးကောင်းကင်နှင့် မြေကြီးကို ဖန်ဆင်းတော်မူသော၊ ဂုဏ်တော်နှင့် ကြီးမြတ်မှုရှင်၊ အမြဲရှင်သန်တည်မြဲတော်မူသောအရှင်၊ အရှင့်ထံ တောင်းလျှောက်ပါ၏။',
   ),
 ];
-
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى',
+    transliteration: 'Allahumma inni as’alukal-huda wat-tuqa wal-‘afafa wal-ghina.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ လမ်းမှန်ညွှန်ပြမှု၊ ကိုယ်တော်ကို ကြောက်ရွံ့ရိုသေမှု၊ စင်ကြယ်သန့်ရှင်းမှုနှင့် လုံလောက်ကြွယ်ဝမှုတို့ကို အရှင့်ထံ တောင်းခံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ',
+    transliteration: 'Allahumma inni as’alukal-‘afwa wal-‘afiyata fid-dunya wal-akhirah.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ဤလောကနှင့် နောင်တမလွန်ဘဝတို့တွင် ခွင့်လွှတ်ခြင်းနှင့် ဘေးကင်းကျန်းမာခြင်းကို အရှင့်ထံ တောင်းခံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي',
+    transliteration: 'Allahumma inni as’alukal-‘afwa wal-‘afiyata fi dini wa dunyaya wa ahli wa mali.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ကျွန်ုပ်၏ သာသနာရေး၊ လောကရေး၊ မိသားစုနှင့် ဥစ္စာပစ္စည်းတို့တွင် ခွင့်လွှတ်ခြင်းနှင့် ဘေးကင်းခြင်းကို ပေးသနားတော်မူပါ။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ وَالْجُبْنِ وَالْبُخْلِ وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ',
+    transliteration: 'Allahumma inni a‘udhu bika minal-hammi wal-hazan, wal-‘ajzi wal-kasal, wal-jubni wal-bukhl, wa dala‘id-dayni wa ghalabatir-rijal.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ စိုးရိမ်ပူပန်မှု၊ ဝမ်းနည်းမှု၊ မစွမ်းဆောင်နိုင်မှု၊ ပျင်းရိမှု၊ ကြောက်ရွံ့မှု၊ ကပ်စေးနှဲမှု၊ အကြွေးဝန်ပိမှုနှင့် လူတို့၏ ဖိနှိပ်မှုမှ အရှင့်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا أَنْتَ وَلِيُّهَا وَمَوْلَاهَا',
+    transliteration: 'Allahumma ati nafsi taqwaha wa zakkiha, Anta khayru man zakkaha, Anta waliyyuha wa mawlaha.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ကျွန်ုပ်၏စိတ်ဝိညာဉ်အား ကိုယ်တော်ကို ကြောက်ရွံ့ရိုသေမှု ပေးသနားပြီး သန့်စင်တော်မူပါ။ အရှင်သည် အကောင်းဆုံး သန့်စင်ပေးတော်မူသူ၊ ၎င်း၏ အုပ်ထိန်းရှင်နှင့် အရှင်သခင် ဖြစ်တော်မူပါသည်။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ وَمِنْ قَلْبٍ لَا يَخْشَعُ وَمِنْ نَفْسٍ لَا تَشْبَعُ وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا',
+    transliteration: 'Allahumma inni a‘udhu bika min ‘ilmin la yanfa‘, wa min qalbin la yakhsha‘, wa min nafsin la tashba‘, wa min da‘watin la yustajabu laha.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အကျိုးမရှိသော ပညာ၊ ရိုသေကြောက်ရွံ့မှုမရှိသော နှလုံးသား၊ မရောင့်ရဲသော စိတ်နှင့် လက်ခံတော်မူခြင်းမခံရသော ဒုအာတို့မှ အရှင့်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ',
+    transliteration: 'Ya Muqallibal-qulub, thabbit qalbi ‘ala dinik.',
+    meaning: 'အို နှလုံးသားများကို ပြောင်းလဲစီမံတော်မူသောအရှင်၊ ကျွန်ုပ်၏နှလုံးသားကို အရှင်၏သာသနာတော်ပေါ်တွင် တည်မြဲစေတော်မူပါ။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ',
+    transliteration: 'Allahumma musarrifal-qulub, sarrif qulubana ‘ala ta‘atik.',
+    meaning: 'အို နှလုံးသားများကို စီမံတော်မူသောအရှင်၊ ကျွန်ုပ်တို့၏နှလုံးသားများကို အရှင်၏ အမိန့်နာခံမှုဘက်သို့ ဦးတည်စေတော်မူပါ။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ',
+    transliteration: 'Allahumma a‘inni ‘ala dhikrika wa shukrika wa husni ‘ibadatik.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင်ကို အောက်မေ့သတိရခြင်း၊ ကျေးဇူးတင်ခြင်းနှင့် ကောင်းမွန်စွာ ဝတ်ပြုကိုးကွယ်ခြင်းတို့၌ ကျွန်ုပ်အား ကူညီတော်မူပါ။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالسَّدَادَ',
+    transliteration: 'Allahumma inni as’alukal-huda was-sadad.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ လမ်းမှန်ညွှန်ပြမှုနှင့် မှန်ကန်တည်ကြည်မှုကို အရှင့်ထံ တောင်းခံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ دِقَّهُ وَجِلَّهُ وَأَوَّلَهُ وَآخِرَهُ وَعَلَانِيَتَهُ وَسِرَّهُ',
+    transliteration: 'Allahummaghfir li dhanbi kullahu, diqqahu wa jillahu, wa awwalahu wa akhirahu, wa ‘alaniyatahu wa sirrahu.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ကျွန်ုပ်၏ အပြစ်အားလုံးကို အသေးအဖွဲ၊ ကြီးလေးသော၊ ရှေ့ပိုင်း၊ နောက်ပိုင်း၊ ထင်ရှားသော၊ လျှို့ဝှက်သော အပြစ်ဟူသမျှ ခွင့်လွှတ်တော်မူပါ။',
+  ),
+  DuaEntry(
+    arabic: 'رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ',
+    transliteration: 'Rabbi-ghfir li wa tub ‘alayya, innaka Antat-Tawwabur-Rahim.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ကျွန်ုပ်အား ခွင့်လွှတ်တော်မူပြီး ကျွန်ုပ်၏ နောင်တကို လက်ခံတော်မူပါ။ အရှင်သည် နောင်တလက်ခံတော်မူသော၊ အလွန်ကရုဏာထားတော်မူသောအရှင် ဖြစ်ပါသည်။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي',
+    transliteration: 'Allahummaghfir li warhamni wahdini wa ‘afini warzuqni.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ကျွန်ုပ်အား ခွင့်လွှတ်တော်မူပါ၊ ကရုဏာထားတော်မူပါ၊ လမ်းမှန်ညွှန်ပြတော်မူပါ၊ ဘေးကင်းကျန်းမာစေတော်မူပါ၊ ရိက္ခာပေးသနားတော်မူပါ။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ',
+    transliteration: 'Allahumma inni as’alukal-jannata wa a‘udhu bika minan-nar.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ဂျန္နသ်သုခဘုံကို အရှင့်ထံ တောင်းခံပြီး ငရဲမီးမှ အရှင့်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ وَمِنْ عَذَابِ النَّارِ وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ وَمِنْ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ',
+    transliteration: 'Allahumma inni a‘udhu bika min ‘adhabil-qabr, wa min ‘adhabin-nar, wa min fitnatil-mahya wal-mamat, wa min fitnatil-Masihid-Dajjal.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ကဗရ်ပြစ်ဒဏ်၊ ငရဲမီးပြစ်ဒဏ်၊ အသက်ရှင်စဉ်နှင့် သေဆုံးချိန် စမ်းသပ်မှုများ၊ ဒဂျ်ဂျာလ်၏ စမ်းသပ်မှုမှ အရှင့်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ مَا عَمِلْتُ وَمِنْ شَرِّ مَا لَمْ أَعْمَلْ',
+    transliteration: 'Allahumma inni a‘udhu bika min sharri ma ‘amiltu wa min sharri ma lam a‘mal.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ကျွန်ုပ် ပြုလုပ်ခဲ့သောအရာများ၏ မကောင်းမှုနှင့် မပြုလုပ်ရသေးသောအရာများ၏ မကောင်းမှုမှ အရှင့်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ وَتَحَوُّلِ عَافِيَتِكَ وَفُجَاءَةِ نِقْمَتِكَ وَجَمِيعِ سَخَطِكَ',
+    transliteration: 'Allahumma inni a‘udhu bika min zawali ni‘matik, wa tahawwuli ‘afiyatik, wa fuja’ati niqmatik, wa jami‘i sakhatik.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင်၏ ကျေးဇူးတော် ပျောက်ကွယ်ခြင်း၊ ဘေးကင်းမှု ပြောင်းလဲပျောက်ဆုံးခြင်း၊ ရုတ်တရက် ပြစ်ဒဏ်ကျရောက်ခြင်းနှင့် အရှင်၏ အမျက်တော်အားလုံးမှ အရှင့်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ جَهْدِ الْبَلَاءِ وَدَرَكِ الشَّقَاءِ وَسُوءِ الْقَضَاءِ وَشَمَاتَةِ الْأَعْدَاءِ',
+    transliteration: 'Allahumma inni a‘udhu bika min jahdil-bala’, wa darakish-shaqa’, wa su’il-qada’, wa shamatatil-a‘da’.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ပြင်းထန်သော စမ်းသပ်မှု၊ ကံဆိုးမှုကျရောက်ခြင်း၊ မကောင်းသော အဆုံးအဖြတ်နှင့် ရန်သူတို့ ဝမ်းမြောက်ခြင်းမှ အရှင့်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبَرَصِ وَالْجُنُونِ وَالْجُذَامِ وَسَيِّئِ الْأَسْقَامِ',
+    transliteration: 'Allahumma inni a‘udhu bika minal-barasi wal-jununi wal-judhami wa sayyi’il-asqam.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အန္တရာယ်ဖြစ်စေသော ရောဂါများနှင့် ပြင်းထန်ဆိုးရွားသော ဝေဒနာများမှ အရှင့်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ سَمْعِي وَمِنْ شَرِّ بَصَرِي وَمِنْ شَرِّ لِسَانِي وَمِنْ شَرِّ قَلْبِي',
+    transliteration: 'Allahumma inni a‘udhu bika min sharri sam‘i, wa min sharri basari, wa min sharri lisani, wa min sharri qalbi.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ကျွန်ုပ်၏ နားကြားမှု၊ အမြင်အာရုံ၊ လျှာနှင့် နှလုံးသားတို့မှ ဖြစ်ပေါ်လာနိုင်သော မကောင်းမှုများမှ အရှင့်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا',
+    transliteration: 'Allahumma inni as’aluka ‘ilman nafi‘an, wa rizqan tayyiban, wa ‘amalan mutaqabbalan.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အကျိုးရှိသော ပညာ၊ သန့်ရှင်းကောင်းမွန်သော ရိက္ခာနှင့် လက်ခံတော်မူမည့် ကောင်းမှုလုပ်ရပ်တို့ကို အရှင့်ထံ တောင်းခံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي وَعَلِّمْنِي مَا يَنْفَعُنِي وَزِدْنِي عِلْمًا',
+    transliteration: 'Allahummanfa‘ni bima ‘allamtani, wa ‘allimni ma yanfa‘uni, wa zidni ‘ilma.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ သင်ကြားပေးထားသော ပညာဖြင့် ကျွန်ုပ်အား အကျိုးပြုတော်မူပါ။ အကျိုးရှိမည့်အရာကို သင်ကြားပေးပြီး ပညာတိုးပွားစေတော်မူပါ။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ حُبَّكَ وَحُبَّ مَنْ يُحِبُّكَ وَالْعَمَلَ الَّذِي يُبَلِّغُنِي حُبَّكَ',
+    transliteration: 'Allahumma inni as’aluka hubbaka wa hubba man yuhibbuka wal-‘amalalladhi yuballighuni hubbak.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင်ကို ချစ်မြတ်နိုးခြင်း၊ အရှင်ကို ချစ်သူများကို ချစ်ခြင်းနှင့် အရှင်၏ ချစ်ခြင်းကို ရရှိစေမည့် ကောင်းမှုလုပ်ရပ်တို့ကို တောင်းခံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الثَّبَاتَ فِي الْأَمْرِ وَالْعَزِيمَةَ عَلَى الرُّشْدِ',
+    transliteration: 'Allahumma inni as’alukath-thabata fil-amri wal-‘azimata ‘alar-rushd.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အရေးကိစ္စတိုင်းတွင် တည်ကြည်ခိုင်မာမှုနှင့် လမ်းမှန်ပေါ်၌ ဆုံးဖြတ်ချက်ခိုင်မာမှုကို အရှင့်ထံ တောင်းခံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ فِعْلَ الْخَيْرَاتِ وَتَرْكَ الْمُنْكَرَاتِ وَحُبَّ الْمَسَاكِينِ',
+    transliteration: 'Allahumma inni as’aluka fi‘lal-khayrat, wa tarkal-munkarat, wa hubbal-masakin.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ကောင်းမှုများ ပြုလုပ်နိုင်ခြင်း၊ မကောင်းမှုများကို ရှောင်ကြဉ်နိုင်ခြင်းနှင့် ဆင်းရဲနွမ်းပါးသူများကို ချစ်မြတ်နိုးခြင်းတို့ကို ပေးသနားတော်မူပါ။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ مُنْكَرَاتِ الْأَخْلَاقِ وَالْأَعْمَالِ وَالْأَهْوَاءِ وَالْأَدْوَاءِ',
+    transliteration: 'Allahumma inni a‘udhu bika min munkaratil-akhlaqi wal-a‘mali wal-ahwa’i wal-adwa’.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ မကောင်းသော ကိုယ်ကျင့်တရားများ၊ လုပ်ရပ်များ၊ အလိုဆန္ဒများနှင့် ရောဂါဆိုးများမှ အရှင့်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ وَالْجُبْنِ وَالْهَرَمِ وَالْبُخْلِ',
+    transliteration: 'Allahumma inni a‘udhu bika minal-‘ajzi wal-kasali wal-jubni wal-harami wal-bukhl.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ မစွမ်းဆောင်နိုင်မှု၊ ပျင်းရိမှု၊ ကြောက်ရွံ့မှု၊ အိုမင်းနွမ်းနယ်မှုနှင့် ကပ်စေးနှဲမှုတို့မှ အရှင့်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ وَمِنْ عَذَابِ الْقَبْرِ',
+    transliteration: 'Allahumma inni a‘udhu bika min fitnatil-mahya wal-mamat wa min ‘adhabil-qabr.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အသက်ရှင်စဉ်နှင့် သေဆုံးချိန် စမ်းသပ်မှုများ၊ ကဗရ်ပြစ်ဒဏ်တို့မှ အရှင့်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ وَبِمُعَافَاتِكَ مِنْ عُقُوبَتِكَ وَأَعُوذُ بِكَ مِنْكَ',
+    transliteration: 'Allahumma inni a‘udhu biridaka min sakhatik, wa bimu‘afatika min ‘uqubatik, wa a‘udhu bika mink.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင်၏ အမျက်တော်မှ အရှင်၏ နှစ်သက်မှုဖြင့် ခိုလှုံပါ၏။ အရှင်၏ ပြစ်ဒဏ်မှ အရှင်၏ လွတ်ငြိမ်းခွင့်ဖြင့် ခိုလှုံပါ၏။ အရှင့်ထံတော်၌ပင် ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ لَكَ أَسْلَمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَإِلَيْكَ أَنَبْتُ وَبِكَ خَاصَمْتُ',
+    transliteration: 'Allahumma laka aslamtu, wa bika amantu, wa ‘alayka tawakkaltu, wa ilayka anabtu, wa bika khasamtu.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင့်ထံ အညံ့ခံနာခံပါ၏။ အရှင်ကို ယုံကြည်ပါ၏။ အရှင်အပေါ် အားကိုးပါ၏။ အရှင့်ထံ ပြန်လှည့်ပါ၏။ အရှင်၏ အကူအညီဖြင့် ရပ်တည်ပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهِ عَاجِلِهِ وَآجِلِهِ مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ',
+    transliteration: 'Allahumma inni as’aluka minal-khayri kullihi, ‘ajilihi wa ajilihi, ma ‘alimtu minhu wa ma lam a‘lam.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ကျွန်ုပ်သိသည်ဖြစ်စေ မသိသည်ဖြစ်စေ လောကီနှင့် နောင်တမလွန်ဘဝတို့၏ ကောင်းကျိုးအားလုံးကို အရှင့်ထံ တောင်းခံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهِ عَاجِلِهِ وَآجِلِهِ مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ',
+    transliteration: 'Allahumma inni a‘udhu bika minash-sharri kullihi, ‘ajilihi wa ajilihi, ma ‘alimtu minhu wa ma lam a‘lam.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ကျွန်ုပ်သိသည်ဖြစ်စေ မသိသည်ဖြစ်စေ လောကီနှင့် နောင်တမလွန်ဘဝတို့၏ မကောင်းမှုအားလုံးမှ အရှင့်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ أَصْلِحْ لِي دِينِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي',
+    transliteration: 'Allahumma aslih li diniyalladhi huwa ‘ismatu amri, wa aslih li dunyaya allati fiha ma‘ashi.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ကျွန်ုပ်၏ အရေးကိစ္စများကို ကာကွယ်ပေးသော သာသနာရေးကို ပြုပြင်တော်မူပါ။ ကျွန်ုပ်၏ အသက်မွေးဝမ်းကျောင်းရာ လောကရေးကိုလည်း ပြုပြင်တော်မူပါ။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ وَأَصْلِحْ لِي شَأْنِي كُلَّهُ',
+    transliteration: 'Allahumma rahmataka arju, fala takilni ila nafsi tarfata ‘ayn, wa aslih li sha’ni kullahu.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင်၏ ကရုဏာတော်ကို မျှော်လင့်ပါ၏။ မျက်စိတစ်မှိတ်မျှပင် ကျွန်ုပ်ကို ကျွန်ုပ်၏စိတ်အလိုသို့ မအပ်နှံပါနှင့်။ ကျွန်ုပ်၏ အရေးကိစ္စအားလုံးကို ပြုပြင်တော်မူပါ။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ',
+    transliteration: 'Allahummakfini bihalalika ‘an haramik, wa aghnini bifadlika ‘amman siwak.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင်ခွင့်ပြုထားသော ဟလာလ်ဖြင့် ဟရာမ်မှ လုံလောက်စေတော်မူပါ။ အရှင်၏ ကျေးဇူးတော်ဖြင့် အရှင်မှတစ်ပါး အခြားသူများကို မလိုအပ်စေပါနှင့်။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ وَالْمُعَافَاةَ الدَّائِمَةَ فِي الدِّينِ وَالدُّنْيَا وَالْآخِرَةِ',
+    transliteration: 'Allahumma inni as’alukal-‘afwa wal-‘afiyata wal-mu‘afatal-da’imata fid-dini wad-dunya wal-akhirah.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ သာသနာရေး၊ လောကရေးနှင့် နောင်တမလွန်ဘဝတို့တွင် အမြဲတည်မြဲသော ခွင့်လွှတ်မှု၊ ဘေးကင်းမှုနှင့် ကောင်းကျိုးချမ်းသာကို တောင်းခံပါ၏။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا وَفِي بَصَرِي نُورًا وَفِي سَمْعِي نُورًا وَعَنْ يَمِينِي نُورًا وَعَنْ يَسَارِي نُورًا وَفَوْقِي نُورًا وَتَحْتِي نُورًا وَأَمَامِي نُورًا وَخَلْفِي نُورًا وَاجْعَلْ لِي نُورًا',
+    transliteration: 'Allahummaj‘al fi qalbi nuran, wa fi basari nuran, wa fi sam‘i nuran, wa ‘an yamini nuran, wa ‘an yasari nuran, wa fawqi nuran, wa tahti nuran, wa amami nuran, wa khalfi nuran, waj‘al li nuran.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ကျွန်ုပ်၏နှလုံးသား၊ အမြင်အာရုံ၊ နားကြားမှု၊ ညာဘက်၊ ဘယ်ဘက်၊ အပေါ်၊ အောက်၊ ရှေ့နှင့် နောက်တို့တွင် အလင်းရောင်ကို ပေးသနားတော်မူပါ။ ကျွန်ုပ်အတွက် အလင်းရောင်ကို ဖြစ်စေတော်မူပါ။',
+  ),
+  DuaEntry(
+    arabic: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
+    transliteration: 'Allahumma Anta Rabbi la ilaha illa Anta, khalaqtani wa ana ‘abduka, wa ana ‘ala ‘ahdika wa wa‘dika mastata‘t. A‘udhu bika min sharri ma sana‘t. Abu’u laka bini‘matika ‘alayya, wa abu’u bidhanbi, faghfir li, fa’innahu la yaghfirudh-dhunuba illa Anta.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင်သည် ကျွန်ုပ်၏ အရှင်သခင်ဖြစ်တော်မူပြီး အရှင်မှတစ်ပါး ကိုးကွယ်ရာမရှိပါ။ အရှင်သည် ကျွန်ုပ်ကို ဖန်ဆင်းတော်မူပြီး ကျွန်ုပ်သည် အရှင်၏ကျွန်ဖြစ်ပါ၏။ တတ်နိုင်သမျှ အရှင်နှင့်ပြုထားသော ကတိနှင့် သဘောတူညီချက်အပေါ် တည်ရှိပါ၏။ ကျွန်ုပ်ပြုလုပ်ခဲ့သော မကောင်းမှုမှ အရှင့်ထံ ခိုလှုံပါ၏။ အရှင်ပေးသနားသော ကျေးဇူးတော်များကို ဝန်ခံပြီး မိမိအပြစ်များကိုလည်း ဝန်ခံပါ၏။ ထို့ကြောင့် ကျွန်ုပ်အား ခွင့်လွှတ်တော်မူပါ။ အပြစ်များကို အရှင်မှတစ်ပါး မည်သူမျှ ခွင့်လွှတ်နိုင်ခြင်း မရှိပါ။',
+  ),
+];
 const List<DuaEntry> rabbanaDuas = [
   DuaEntry(
     arabic: 'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ',
@@ -334,6 +578,8 @@ class _MentorHomeState extends State<MentorHome> {
   bool loading = false;
   int selectedIndex = 0;
   int duaSection = -1;
+  bool showKalimahs = false;
+  int? selectedKalimah;
   Timer? timer;
   DateTime now = DateTime.now();
 
@@ -1029,6 +1275,68 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   Widget duaPage() {
+    if (showKalimahs) {
+      if (selectedKalimah == null) {
+        return Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+              child: Row(children: [
+                IconButton(onPressed: () => setState(() => showKalimahs = false), icon: const Icon(Icons.arrow_back, color: emerald)),
+                const Expanded(child: Text('7 Kalimahs', style: TextStyle(color: emerald, fontSize: 22, fontWeight: FontWeight.bold))),
+              ]),
+            ),
+            Expanded(
+              child: ListView.separated(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                itemCount: kalimahs.length,
+                separatorBuilder: (_, __) => const SizedBox(height: 10),
+                itemBuilder: (context, index) => InkWell(
+                  onTap: () => setState(() => selectedKalimah = index),
+                  borderRadius: BorderRadius.circular(16),
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 19),
+                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFFE5ECE7))),
+                    child: Row(children: [
+                      Container(width: 38, height: 38, alignment: Alignment.center, decoration: BoxDecoration(color: const Color(0xFFEAF2ED), borderRadius: BorderRadius.circular(12)), child: Text('${index + 1}', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 16))),
+                      const SizedBox(width: 14),
+                      Expanded(child: Text(kalimahs[index].title, style: const TextStyle(color: emerald, fontSize: 15, fontWeight: FontWeight.bold))),
+                      const Icon(Icons.chevron_right, color: gold),
+                    ]),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      }
+      final item = kalimahs[selectedKalimah!];
+      return Column(children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+          child: Row(children: [
+            IconButton(onPressed: () => setState(() => selectedKalimah = null), icon: const Icon(Icons.arrow_back, color: emerald)),
+            Expanded(child: Text(item.title, style: const TextStyle(color: emerald, fontSize: 19, fontWeight: FontWeight.bold))),
+          ]),
+        ),
+        Expanded(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(18, 8, 18, 28), child: Container(
+          width: double.infinity, padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFE5ECE7))),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Directionality(textDirection: ui.TextDirection.rtl, child: Text(item.arabic, textAlign: TextAlign.center, style: const TextStyle(fontSize: 25, height: 2.1, color: Color(0xFF183C30), fontWeight: FontWeight.w600))),
+            const SizedBox(height: 22),
+            const Text('အသံထွက်', style: TextStyle(color: emerald, fontSize: 13, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 7),
+            Text(item.transliteration, style: const TextStyle(fontSize: 14, height: 1.8, color: Colors.black87)),
+            const SizedBox(height: 18),
+            const Text('မြန်မာအဓိပ္ပာယ်', style: TextStyle(color: emerald, fontSize: 13, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 7),
+            Text(item.meaning, style: const TextStyle(fontSize: 14, height: 1.9, color: Colors.black87)),
+          ]),
+        ))),
+      ]);
+    }
     if (duaSection == -1) {
       return SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -1065,6 +1373,13 @@ class _MentorHomeState extends State<MentorHome> {
               subtitle: 'သင်ပေးထားသော ဟဒီးစ်ဒုအာ စာအုပ်မှ ဒုအာများ',
               icon: Icons.library_books_outlined,
               onTap: () => setState(() => duaSection = 2),
+            ),
+            const SizedBox(height: 16),
+            _duaCategoryCard(
+              title: '7 Kalimahs',
+              subtitle: 'ကလေမာဟ် ခုနစ်ပုဒ်',
+              icon: Icons.auto_awesome_outlined,
+              onTap: () => setState(() { showKalimahs = true; selectedKalimah = null; }),
             ),
           ],
         ),
