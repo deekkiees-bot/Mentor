@@ -42,42 +42,42 @@ const List<KalimahEntry> kalimahs = [
     arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
     transliteration: 'La ilaha illallahu Muhammadur Rasulullah.',
     meaning: 'အလ္လာဟ်အရှင်မြတ်မှအပ အခြားကိုးကွယ်ရာအရှင် မရှိပါ။ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်အရှင်မြတ်၏ ရစူလ်တမန်တော် ဖြစ်တော်မူပါသည်။',
-  ),
+  )
   KalimahEntry(
     title: 'ကလိမာဟ် ရှဟာဒတ်',
     arabic: 'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
     transliteration: 'Ash-hadu an la ilaha illallahu wahdahu la sharika lahu wa ash-hadu anna Muhammadan abduhu wa rasuluh.',
     meaning: 'အလ္လာဟ်အရှင်မြတ်တစ်ပါးတည်းမှအပ ကိုးကွယ်ရာအရှင် မရှိကြောင်း၊ အရှင်၌ မိတ်ဖက်မရှိကြောင်း သက်သေခံပါ၏။ မုဟမ္မဒ် ﷺ သည် အရှင်၏ကျွန်နှင့် ရစူလ်တမန်တော်ဖြစ်ကြောင်းလည်း သက်သေခံပါ၏။',
-  ),
+  )
   KalimahEntry(
     title: 'ကလိမာဟ် တမ်ဂျီးဒ်',
     arabic: 'سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيمِ',
     transliteration: 'Subhanallahi walhamdu lillahi wa la ilaha illallahu wallahu akbar. Wa la hawla wa la quwwata illa billahil-Aliyyil-Azim.',
     meaning: 'အလ္လာဟ်အရှင်မြတ်သည် အပြစ်အနာအဆာကင်းစင်တော်မူပါ၏။ ချီးမွမ်းခြင်းအပေါင်းသည် အရှင်မြတ်အတွက်သာ ဖြစ်ပါ၏။ အရှင်မြတ်မှအပ ကိုးကွယ်ရာမရှိပါ။ အလ္လာဟ်အရှင်မြတ်သည် အကြီးမြတ်ဆုံး ဖြစ်တော်မူပါ၏။ အမြင့်မြတ်ဆုံး၊ အလွန်ကြီးမြတ်တော်မူသော အလ္လာဟ်အရှင်မြတ်၏ အကူအညီမပါဘဲ အင်အားနှင့် စွမ်းအားမရှိပါ။',
-  ),
+  )
   KalimahEntry(
     title: 'ကလိမာဟ် သောင်ဟီးဒ်',
     arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا ذُو الْجَلَالِ وَالْإِكْرَامِ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
     transliteration: 'La ilaha illallahu wahdahu la sharika lah. Lahul-mulku wa lahul-hamd. Yuhyi wa yumit, wa huwa hayyun la yamutu abadan abada. Dhul-jalali wal-ikram. Biyadihil-khayr, wa huwa ala kulli shay-in qadir.',
     meaning: 'အလ္လာဟ်အရှင်မြတ်တစ်ပါးတည်းမှအပ ကိုးကွယ်ရာမရှိပါ။ အရှင်၌ မိတ်ဖက်မရှိပါ။ အုပ်စိုးမှုနှင့် ချီးမွမ်းခြင်းအပေါင်းသည် အရှင်အတွက်သာ ဖြစ်ပါ၏။ အရှင်သည် အသက်ပေးတော်မူပြီး သေစေတော်မူပါ၏။ အရှင်သည် မည်သည့်အခါမျှ သေဆုံးခြင်းမရှိသော အသက်ရှင်တော်မူသည့်အရှင် ဖြစ်ပါ၏။ ဂုဏ်ကျက်သရေနှင့် ရိုသေလေးစားမှုကို ပိုင်ဆိုင်တော်မူသောအရှင် ဖြစ်ပြီး ကောင်းမှုအပေါင်းသည် အရှင်၏လက်တော်၌ ရှိပါ၏။ အရှင်သည် အရာခပ်သိမ်းကို စွမ်းဆောင်နိုင်တော်မူပါ၏။',
-  ),
-  KalimahEntry(
-    title: 'ကလိမာဟ် အစ်စ်သိဂ်ဖာ',
-    arabic: 'أَسْتَغْفِرُ اللّٰهَ رَبِّي مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ عَمَدًا أَوْ خَطَأً سِرًّا أَوْ عَلَانِيَةً وَأَتُوبُ إِلَيْهِ',
-    transliteration: 'Astaghfirullaha Rabbi min kulli dhanbin adhnabtuhu amadan aw khata-an, sirran aw alaniyatan, wa atubu ilayh.',
-    meaning: 'ကျွန်ုပ်၏အရှင် အလ္လာဟ်မြတ်ထံ မိမိကျူးလွန်ခဲ့သော ရည်ရွယ်ချက်ရှိရှိဖြစ်စေ၊ မှားယွင်း၍ဖြစ်စေ၊ လျှို့ဝှက်၍ဖြစ်စေ၊ ပေါ်လွင်စွာဖြစ်စေ အပြစ်အားလုံးအတွက် ခွင့်လွှတ်မှုတောင်းခံပြီး အရှင့်ထံတော်သို့ နောင်တရပြန်လှည့်ပါ၏။',
-  ),
+  )
   KalimahEntry(
     title: 'ကလိမာဟ် ရဒ်ဒေကုဖ်ရ်',
     arabic: 'اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا وَأَسْلَمْتُ وَأَقُولُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
     transliteration: 'Allahumma inni audhu bika min an ushrika bika shay-an wa ana alamu bih, wa astaghfiruka lima la alamu bih. Tubtu anhu wa tabarra-tu minal-kufri wash-shirki wal-kidhibi wal-ghibati wal-bidati wan-namimati wal-fawahishi wal-buhtani wal-maasi kulliha, wa aslamtu wa aqulu la ilaha illallahu Muhammadur Rasulullah.',
     meaning: 'အို အလ္လာဟ်အရှင်၊ သိလျက်နှင့် အရှင်နှင့် တစ်စုံတစ်ရာကို တွဲဖက်ကိုးကွယ်မိခြင်းမှ အရှင့်ထံ ခိုလှုံပါ၏။ မသိဘဲ ပြုမိသောအရာများအတွက်လည်း ခွင့်လွှတ်တော်မူရန် တောင်းခံပါ၏။ ကုဖ်ရ်၊ ရှိရ်က်၊ မုသား၊ နောက်ကွယ်တွင် မကောင်းပြောခြင်း၊ မိမိစိတ်ကြိုက် ဘာသာရေးအသစ်ထည့်သွင်းခြင်း၊ အတင်းအဖျင်း၊ မကောင်းမှုနှင့် အပြစ်များအားလုံးမှ နောင်တရကင်းရှင်းပါ၏။ အစ္စလာမ်ကို လက်ခံပြီး အလ္လာဟ်မှအပ ကိုးကွယ်ရာမရှိ၊ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်၏ ရစူလ်ဖြစ်တော်မူကြောင်း ပြောဆိုပါ၏။',
+  )
+  KalimahEntry(
+    title: 'အီမာန် မုဂျ်မလ်',
+    arabic: 'آمَنْتُ بِاللّٰهِ كَمَا هُوَ بِأَسْمَائِهِ وَصِفَاتِهِ وَقَبِلْتُ جَمِيعَ أَحْكَامِهِ',
+    transliteration: 'Amantu billahi kama huwa bi-asma-ihi wa sifatihi wa qabiltu jami-a ahkamih.',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်သည် မိမိ၏ နာမတော်များနှင့် ဂုဏ်တော်များအတိုင်း ရှိတော်မူကြောင်း ယုံကြည်ပါ၏။ အရှင်၏ အမိန့်တော်အားလုံးကို လက်ခံပါ၏။',
   ),
   KalimahEntry(
-    title: 'အီမာန် (မုဂျ်မလ် နှင့် မုဖಸ್ಸလ်)',
-    arabic: 'إِيمَانٌ مُجْمَلٌ:\nآمَنْتُ بِاللّٰهِ كَمَا هُوَ بِأَسْمَائِهِ وَصِفَاتِهِ وَقَبِلْتُ جَمِيعَ أَحْكَامِهِ\n\nإِيمَانٌ مُفَصَّلٌ:\nآمَنْتُ بِاللّٰهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآخِرِ وَالْقَدَرِ خَيْرِهِ وَشَرِّهِ مِنَ اللّٰهِ تَعَالَىٰ وَالْبَعْثِ بَعْدَ الْمَوْتِ',
-    transliteration: 'Iman-e-Mujmal: Amantu billahi kama huwa bi-asma-ihi wa sifatihi wa qabiltu jami-a ahkamih.\n\nIman-e-Mufassal: Amantu billahi wa mala-ikatihi wa kutubihi wa rusulihi wal-yawmil-akhiri wal-qadari khayrihi wa sharrihi minallahi taala wal-ba-thi badal-mawt.',
-    meaning: 'အီမာန် မုဂျ်မလ် — အလ္လာဟ်အရှင်မြတ်သည် မိမိ၏ နာမတော်များနှင့် ဂုဏ်တော်များအတိုင်း ရှိတော်မူကြောင်း ယုံကြည်ပါ၏။ အရှင်၏ အမိန့်တော်အားလုံးကို လက်ခံပါ၏။\n\nအီမာန် မုဖಸ್ಸလ် — အလ္လာဟ်အရှင်မြတ်၊ မလာအိကာဟ်များ၊ ကျမ်းဂန်များ၊ ရစူလ်တမန်တော်များ၊ နောက်ဆုံးနေ့၊ ကောင်းခြင်းနှင့် မကောင်းခြင်းပါဝင်သော ကဒါရ်တရားသည် အလ္လာဟ်ထံတော်မှ ဖြစ်ကြောင်းနှင့် သေဆုံးပြီးနောက် ပြန်လည်ထမြောက်ရမည်ကို ယုံကြည်ပါ၏။',
+    title: 'အီမာန် မုဖက်ဆ်ဆွရ်',
+    arabic: 'آمَنْتُ بِاللّٰهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآخِرِ وَالْقَدَرِ خَيْرِهِ وَشَرِّهِ مِنَ اللّٰهِ تَعَالَىٰ وَالْبَعْثِ بَعْدَ الْمَوْتِ',
+    transliteration: 'Amantu billahi wa mala-ikatihi wa kutubihi wa rusulihi wal-yawmil-akhiri wal-qadari khayrihi wa sharrihi minallahi taala wal-ba-thi badal-mawt.',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်၊ မလာအိကာဟ်များ၊ ကျမ်းဂန်များ၊ ရစူလ်တမန်တော်များ၊ နောက်ဆုံးနေ့၊ ကောင်းခြင်းနှင့် မကောင်းခြင်းပါဝင်သော ကဒါရ်တရားသည် အလ္လာဟ်ထံတော်မှ ဖြစ်ကြောင်းနှင့် သေဆုံးပြီးနောက် ပြန်လည်ထမြောက်ရမည်ကို ယုံကြည်ပါ၏။',
   ),
 ];
 
@@ -1323,7 +1323,7 @@ class _MentorHomeState extends State<MentorHome> {
           width: double.infinity, padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFE5ECE7))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Directionality(textDirection: ui.TextDirection.rtl, child: Text(item.arabic, textAlign: TextAlign.center, style: const TextStyle(fontSize: 25, height: 2.1, color: Color(0xFF183C30), fontWeight: FontWeight.w600))),
+            Directionality(textDirection: ui.TextDirection.rtl, child: Text(item.arabic, textAlign: TextAlign.center, style: const TextStyle(fontFamily: 'serif', fontSize: 29, height: 2.15, color: Color(0xFF183C30), fontWeight: FontWeight.w700))),
             const SizedBox(height: 22),
             const Text('အသံထွက်', style: TextStyle(color: emerald, fontSize: 13, fontWeight: FontWeight.bold)),
             const SizedBox(height: 7),
@@ -1487,7 +1487,7 @@ class _MentorHomeState extends State<MentorHome> {
             child: Text(
               dua.arabic,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 25, height: 2.0, color: Color(0xFF183C30), fontWeight: FontWeight.w600),
+              style: const TextStyle(fontFamily: 'serif', fontSize: 29, height: 2.15, color: Color(0xFF183C30), fontWeight: FontWeight.w700),
             ),
           ),
           const SizedBox(height: 18),
