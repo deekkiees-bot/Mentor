@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:adhan/adhan.dart';
@@ -72,16 +71,12 @@ class _MentorHomeState extends State<MentorHome> {
     });
 
     try {
-      bool serviceEnabled =
-          await Geolocator.isLocationServiceEnabled();
-
+      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
         throw Exception('Please enable GPS on your phone.');
       }
 
-      LocationPermission permission =
-          await Geolocator.checkPermission();
-
+      var permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
       }
@@ -91,25 +86,23 @@ class _MentorHomeState extends State<MentorHome> {
         throw Exception('Location permission was not granted.');
       }
 
-      Position result = await Geolocator.getCurrentPosition(
+      final result = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.high,
           timeLimit: Duration(seconds: 30),
         ),
       );
 
-      final coordinates =
-          Coordinates(result.latitude, result.longitude);
-
+      final coordinates = Coordinates(result.latitude, result.longitude);
       final params = CalculationMethod.karachi.getParameters()
         ..madhab = Madhab.hanafi;
 
       final times = PrayerTimes.today(coordinates, params);
 
-      String cityName = 'Current Location';
-
+      var cityName = 'Current Location';
       try {
-        final places = await placemarkFromCoordinates(
+        final geocoding = Geocoding();
+        final places = await geocoding.placemarkFromCoordinates(
           result.latitude,
           result.longitude,
         );
@@ -121,10 +114,11 @@ class _MentorHomeState extends State<MentorHome> {
               place.administrativeArea ??
               'Current Location';
         }
-      } catch (_) {}
+      } catch (_) {
+        // Prayer times can still be shown if reverse geocoding is unavailable.
+      }
 
       if (!mounted) return;
-
       setState(() {
         position = result;
         prayerTimes = times;
@@ -140,13 +134,10 @@ class _MentorHomeState extends State<MentorHome> {
     }
   }
 
-  String formatTime(DateTime time) {
-    return DateFormat('hh:mm a').format(time);
-  }
+  String formatTime(DateTime time) => DateFormat('hh:mm a').format(time);
 
   List<MapEntry<String, DateTime>> get prayerList {
     if (prayerTimes == null) return [];
-
     return [
       MapEntry('Fajr', prayerTimes!.fajr),
       MapEntry('Sunrise', prayerTimes!.sunrise),
@@ -344,7 +335,7 @@ class _MentorHomeState extends State<MentorHome> {
                   ),
                   const SizedBox(height: 5),
                   Text(
-                    nextPrayer?.key ?? 'Isha',
+                    nextPrayer?.key ?? 'Fajr',
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 27,
