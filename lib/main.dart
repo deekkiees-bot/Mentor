@@ -587,6 +587,21 @@ class _MentorHomeState extends State<MentorHome> {
   Map<String, dynamic> taskHistory = {};
   int? hifzPage;
   bool tasksLoaded = false;
+  bool showQiblaFromMore = false;
+  bool zakatHawlCompleted = false;
+  final Map<String, TextEditingController> zakatInputs = {
+    'cash': TextEditingController(),
+    'bank': TextEditingController(),
+    'goldGrams': TextEditingController(),
+    'goldPrice': TextEditingController(),
+    'silverGrams': TextEditingController(),
+    'silverPrice': TextEditingController(),
+    'businessStock': TextEditingController(),
+    'receivable': TextEditingController(),
+    'investments': TextEditingController(),
+    'otherAssets': TextEditingController(),
+    'shortDebts': TextEditingController(),
+  };
 
   @override
   void initState() {
@@ -604,6 +619,9 @@ class _MentorHomeState extends State<MentorHome> {
   @override
   void dispose() {
     timer?.cancel();
+    for (final controller in zakatInputs.values) {
+      controller.dispose();
+    }
     super.dispose();
   }
 
@@ -721,17 +739,20 @@ class _MentorHomeState extends State<MentorHome> {
           index: selectedIndex,
           children: [
             homePage(),
-            qiblaPage(),
+            zakatPage(),
             duaPage(),
             dailyTasksPage(),
-            placeholder('More Features', Icons.grid_view),
+            showQiblaFromMore ? qiblaPage() : morePage(),
           ],
         ),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: selectedIndex,
         onDestinationSelected: (index) {
-          setState(() => selectedIndex = index);
+          setState(() {
+            selectedIndex = index;
+            showQiblaFromMore = false;
+          });
         },
         backgroundColor: Colors.white,
         indicatorColor: const Color(0xFFE5EFEA),
@@ -741,8 +762,8 @@ class _MentorHomeState extends State<MentorHome> {
             label: 'Home',
           ),
           NavigationDestination(
-            icon: Icon(Icons.explore_outlined),
-            label: 'Qibla',
+            icon: Icon(Icons.calculate_outlined),
+            label: 'Zakat',
           ),
           NavigationDestination(
             icon: Icon(Icons.menu_book_outlined),
@@ -878,6 +899,12 @@ class _MentorHomeState extends State<MentorHome> {
     );
   }
 
+  String _historyStatus(Map<String, dynamic> data, String key) {
+    if (data[key] == true) return 'ပြီး';
+    if (data[key] == false) return 'မပြီး';
+    return 'မှတ်တမ်းမရှိ';
+  }
+
   Widget dailyTasksPage() {
     if (!tasksLoaded) return const Center(child: CircularProgressIndicator());
     final isFriday = now.weekday == DateTime.friday;
@@ -976,7 +1003,14 @@ class _MentorHomeState extends State<MentorHome> {
                 return ListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(day),
-                  subtitle: Text('ပြီးစီးသော task: $done'),
+                  subtitle: Text(
+                    'ပြီးစီးသော task: $done\n'
+                    'Yaseen: ${_historyStatus(data, 'Yaseen')}  •  '
+                    'Waqiah: ${_historyStatus(data, 'Waqiah')}  •  '
+                    'Mulk: ${_historyStatus(data, 'Mulk')}',
+                    maxLines: 2,
+                  ),
+                  isThreeLine: true,
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => showDialog(
                     context: context,
@@ -1244,30 +1278,6 @@ class _MentorHomeState extends State<MentorHome> {
                 ),
               ),
             const SizedBox(height: 25),
-            const Text(
-              'Explore MENTOR',
-              style: TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.bold,
-                color: emerald,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                featureCard('Qibla', Icons.explore, 1),
-                const SizedBox(width: 12),
-                featureCard('Dua', Icons.menu_book, 2),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                featureCard('Daily Tasks', Icons.task_alt, 3),
-                const SizedBox(width: 12),
-                featureCard('More', Icons.grid_view, 4),
-              ],
-            ),
             const SizedBox(height: 25),
             if (error.isNotEmpty)
               Text(
@@ -1289,6 +1299,180 @@ class _MentorHomeState extends State<MentorHome> {
       ),
     );
   }
+
+
+  Widget morePage() {
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        const Text('More Features', style: TextStyle(color: emerald, fontSize: 25, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 18),
+        _moreTile('Qibla Direction', 'Compass and direction to the Kaaba', Icons.explore_outlined, () {
+          setState(() => showQiblaFromMore = true);
+        }),
+        _moreTile('Prayer Times', 'Location-based daily prayer schedule', Icons.access_time, () {
+          setState(() { selectedIndex = 0; showQiblaFromMore = false; });
+        }),
+        _moreTile('Daily Tasks', 'Prayer, Quran and daily Surah history', Icons.task_alt, () {
+          setState(() { selectedIndex = 3; showQiblaFromMore = false; });
+        }),
+      ],
+    );
+  }
+
+  Widget _moreTile(String title, String subtitle, IconData icon, VoidCallback onTap) {
+    return Card(
+      color: Colors.white,
+      elevation: 0,
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: Color(0xFFE3EAE6))),
+      child: ListTile(
+        onTap: onTap,
+        leading: CircleAvatar(backgroundColor: const Color(0xFFEAF2ED), child: Icon(icon, color: emerald)),
+        title: Text(title, style: const TextStyle(color: emerald, fontWeight: FontWeight.bold)),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.chevron_right, color: gold),
+      ),
+    );
+  }
+
+  double _zakatValue(String key) => double.tryParse(zakatInputs[key]?.text.replaceAll(',', '').trim() ?? '') ?? 0;
+  String _mmk(double value) => '${NumberFormat('#,##0.##').format(value)} MMK';
+
+  Widget _moneyField(String key, String label, {String? hint}) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 11),
+      child: TextField(
+        controller: zakatInputs[key],
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        onChanged: (_) => setState(() {}),
+        decoration: InputDecoration(
+          labelText: label,
+          hintText: hint ?? '0',
+          suffixText: 'MMK',
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+          isDense: true,
+        ),
+      ),
+    );
+  }
+
+  Widget _numberField(String key, String label, {String? suffix}) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 11),
+      child: TextField(
+        controller: zakatInputs[key],
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        onChanged: (_) => setState(() {}),
+        decoration: InputDecoration(
+          labelText: label,
+          suffixText: suffix,
+          hintText: '0',
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+          isDense: true,
+        ),
+      ),
+    );
+  }
+
+  Widget _zakatSection(String title, IconData icon, List<Widget> children) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFFE3EAE6))),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [Icon(icon, color: emerald), const SizedBox(width: 9), Text(title, style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 16))]),
+        const SizedBox(height: 13),
+        ...children,
+      ]),
+    );
+  }
+
+  Widget zakatPage() {
+    final goldGrams = _zakatValue('goldGrams');
+    final goldPrice = _zakatValue('goldPrice');
+    final silverGrams = _zakatValue('silverGrams');
+    final silverPrice = _zakatValue('silverPrice');
+    final goldValue = goldGrams * goldPrice;
+    final silverValue = silverGrams * silverPrice;
+    final otherAssets = _zakatValue('cash') + _zakatValue('bank') + _zakatValue('businessStock') +
+        _zakatValue('receivable') + _zakatValue('investments') + _zakatValue('otherAssets');
+    final totalAssets = otherAssets + goldValue + silverValue;
+    final shortDebts = _zakatValue('shortDebts');
+    final netAssets = math.max(0.0, totalAssets - shortDebts);
+    final mixedAssets = otherAssets > 0 || silverGrams > 0 || (goldGrams > 0 && silverGrams > 0);
+    final nisabValue = mixedAssets ? 612.36 * silverPrice : 87.48 * goldPrice;
+    final eligible = (mixedAssets ? silverPrice > 0 : goldPrice > 0) && netAssets >= nisabValue && zakatHawlCompleted;
+    final due = eligible ? netAssets * 0.025 : 0.0;
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(18, 20, 18, 28),
+      children: [
+        const Text('Zakat Calculator', style: TextStyle(color: emerald, fontSize: 24, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 6),
+        const Text('Hanafi estimate • MMK', style: TextStyle(color: Colors.black54)),
+        const SizedBox(height: 16),
+        _zakatSection('Cash & Savings', Icons.account_balance_wallet, [
+          _moneyField('cash', 'လက်ထဲရှိ ငွေသား'),
+          _moneyField('bank', 'ဘဏ် / Mobile Wallet ငွေ'),
+        ]),
+        _zakatSection('Gold & Silver', Icons.workspace_premium, [
+          _numberField('goldGrams', 'ရွှေအလေးချိန်', suffix: 'grams'),
+          _numberField('goldPrice', 'ရွှေ တစ်ဂရမ် လက်ရှိတန်ဖိုး', suffix: 'MMK/g'),
+          _numberField('silverGrams', 'ငွေအလေးချိန်', suffix: 'grams'),
+          _numberField('silverPrice', 'ငွေ တစ်ဂရမ် လက်ရှိတန်ဖိုး', suffix: 'MMK/g'),
+          Text('ရွှေတန်ဖိုး: ${_mmk(goldValue)}', style: const TextStyle(color: emerald, fontWeight: FontWeight.w600)),
+          Text('ငွေတန်ဖိုး: ${_mmk(silverValue)}', style: const TextStyle(color: emerald, fontWeight: FontWeight.w600)),
+        ]),
+        _zakatSection('Business & Other Assets', Icons.storefront, [
+          _moneyField('businessStock', 'ရောင်းချရန် လုပ်ငန်းကုန်ပစ္စည်းတန်ဖိုး'),
+          _moneyField('receivable', 'ပြန်ရနိုင်မည့် ရရန်ရှိငွေ'),
+          _moneyField('investments', 'ရောင်းဝယ်ရေး ရင်းနှီးမြှုပ်နှံမှု'),
+          _moneyField('otherAssets', 'အခြား Zakat ဝင်ပစ္စည်းများ'),
+        ]),
+        _zakatSection('Deductible Liabilities', Icons.receipt_long, [
+          _moneyField('shortDebts', 'လက်ရှိပေးဆပ်ရမည့် ရေတိုကြွေးမြီ'),
+          const Text('အနာဂတ်နှစ်ရှည်ပေးဆပ်ရမည့် အကြွေးအားလုံးကို တစ်ခါတည်း မနုတ်ပါနှင့်။ လက်ရှိပေးရန်ကျသင့်သည့်ပမာဏကိုသာ ထည့်ပါ။', style: TextStyle(color: Colors.black54, fontSize: 12)),
+        ]),
+        _zakatSection('Nisab & Hawl', Icons.verified_outlined, [
+          Text('Nisab တန်ဖိုး: ${_mmk(nisabValue)}', style: const TextStyle(fontWeight: FontWeight.bold, color: emerald)),
+          const SizedBox(height: 6),
+          const Text('ရောနှောပိုင်ဆိုင်မှုအတွက် ငွေ 612.36g တန်ဖိုး၊ ရွှေတစ်မျိုးတည်းအတွက် ရွှေ 87.48g တန်ဖိုးကို အခြေခံထားသော ခန့်မှန်းစံနှုန်းဖြစ်သည်။', style: TextStyle(fontSize: 12, color: Colors.black54)),
+          CheckboxListTile(
+            contentPadding: EdgeInsets.zero,
+            value: zakatHawlCompleted,
+            activeColor: emerald,
+            onChanged: (v) => setState(() => zakatHawlCompleted = v ?? false),
+            title: const Text('Nisab ပမာဏပြည့်ပြီး ဟိဂျရီတစ်နှစ်ပြည့်ပြီ'),
+            controlAffinity: ListTileControlAffinity.leading,
+          ),
+        ]),
+        Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(color: emerald, borderRadius: BorderRadius.circular(20)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('CALCULATION SUMMARY', style: TextStyle(color: gold, fontWeight: FontWeight.bold, letterSpacing: 1)),
+            const SizedBox(height: 12),
+            _summaryLine('စုစုပေါင်းပိုင်ဆိုင်မှု', _mmk(totalAssets)),
+            _summaryLine('နုတ်မည့် ရေတိုကြွေးမြီ', _mmk(shortDebts)),
+            _summaryLine('Zakat ဝင် အသားတင်ပမာဏ', _mmk(netAssets)),
+            const Divider(color: Colors.white38, height: 22),
+            Text(eligible ? 'ပေးရန် Zakat (2.5%): ${_mmk(due)}' : 'ပေးရန် Zakat: ${_mmk(0)}', style: const TextStyle(color: gold, fontSize: 19, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 7),
+            Text(!zakatHawlCompleted ? 'ဟိဂျရီတစ်နှစ်ပြည့်ကြောင်း အမှန်ခြစ်ပါ။' : (netAssets < nisabValue ? 'Nisab မပြည့်သေးပါ။' : 'Nisab နှင့် Hawl ပြည့်မီပါသည်။'), style: const TextStyle(color: Colors.white70, fontSize: 12)),
+          ]),
+        ),
+        const SizedBox(height: 12),
+        const Text('မှတ်ချက်: ရွှေဝတ်ဆင်အသုံးပြုမှု၊ အကြွေး၊ အစုရှယ်ယာနှင့် ပိုင်ဆိုင်မှုအမျိုးအစားအလိုက် ပညာရှင်များအကြား သဘောထားကွဲပြားနိုင်သည်။ ဤရလဒ်သည် ကိုယ်တိုင်ထည့်သွင်းသော ဈေးနှုန်းများအပေါ် အခြေခံသည့် ခန့်မှန်းတွက်ချက်မှုသာဖြစ်ပြီး အတည်ပြု Fatwa မဟုတ်ပါ။', style: TextStyle(color: Colors.black54, fontSize: 12, height: 1.6)),
+      ],
+    );
+  }
+
+  Widget _summaryLine(String label, String value) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 4),
+    child: Row(children: [Expanded(child: Text(label, style: const TextStyle(color: Colors.white70))), Text(value, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600))]),
+  );
 
   DateTime? get sehriEndTime {
     if (prayerTimes == null) return null;
@@ -1374,13 +1558,22 @@ class _MentorHomeState extends State<MentorHome> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text(
-              'Qibla Compass',
-              style: TextStyle(
-                color: emerald,
-                fontSize: 25,
-                fontWeight: FontWeight.bold,
-              ),
+            Row(
+              children: [
+                if (showQiblaFromMore)
+                  IconButton(
+                    onPressed: () => setState(() => showQiblaFromMore = false),
+                    icon: const Icon(Icons.arrow_back, color: emerald),
+                  ),
+                const Expanded(
+                  child: Text(
+                    'Qibla Compass',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: emerald, fontSize: 25, fontWeight: FontWeight.bold),
+                  ),
+                ),
+                if (showQiblaFromMore) const SizedBox(width: 48),
+              ],
             ),
             const SizedBox(height: 8),
             Text(city, style: const TextStyle(color: Colors.grey)),
@@ -1576,7 +1769,7 @@ class _MentorHomeState extends State<MentorHome> {
           width: double.infinity, padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFE5ECE7))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Directionality(textDirection: ui.TextDirection.rtl, child: Text(item.arabic, textAlign: TextAlign.center, style: const TextStyle(fontFamily: 'serif', fontSize: 29, height: 2.15, color: Color(0xFF183C30), fontWeight: FontWeight.w700))),
+            Directionality(textDirection: ui.TextDirection.rtl, child: Text(item.arabic, textAlign: TextAlign.center, style: const TextStyle(fontSize: 30, height: 2.25, color: Color(0xFF183C30), fontWeight: FontWeight.w500, fontFamilyFallback: ['NotoNaskhArabicUI', 'NotoNaskhArabic']))),
             const SizedBox(height: 22),
             const Text('အသံထွက်', style: TextStyle(color: emerald, fontSize: 13, fontWeight: FontWeight.bold)),
             const SizedBox(height: 7),
@@ -1740,7 +1933,7 @@ class _MentorHomeState extends State<MentorHome> {
             child: Text(
               dua.arabic,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontFamily: 'serif', fontSize: 29, height: 2.15, color: Color(0xFF183C30), fontWeight: FontWeight.w700),
+              style: const TextStyle(fontSize: 30, height: 2.25, color: Color(0xFF183C30), fontWeight: FontWeight.w500, fontFamilyFallback: ['NotoNaskhArabicUI', 'NotoNaskhArabic']),
             ),
           ),
           const SizedBox(height: 18),
