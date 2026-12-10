@@ -150,7 +150,6 @@ const List<DuaEntry> hadithDuas = [
     transliteration: 'Allahumma inni as’aluka bi-anna lakal-hamd, la ilaha illa Antal-Mannan, badi‘us-samawati wal-ard, ya Dhal-Jalali wal-Ikram, ya Hayyu ya Qayyum.',
     meaning: 'အို အလ္လာဟ်အရှင်၊ ချီးမွမ်းခြင်းအားလုံးသည် အရှင်နှင့်သာ သက်ဆိုင်ပါသည်။ အရှင်မှတစ်ပါး ကိုးကွယ်ရာမရှိပါ။ အလွန်ပေးကမ်းတော်မူသော၊ မိုးကောင်းကင်နှင့် မြေကြီးကို ဖန်ဆင်းတော်မူသော၊ ဂုဏ်တော်နှင့် ကြီးမြတ်မှုရှင်၊ အမြဲရှင်သန်တည်မြဲတော်မူသောအရှင်၊ အရှင့်ထံ တောင်းလျှောက်ပါ၏။',
   ),
-];
   DuaEntry(
     arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى',
     transliteration: 'Allahumma inni as’alukal-huda wat-tuqa wal-‘afafa wal-ghina.',
