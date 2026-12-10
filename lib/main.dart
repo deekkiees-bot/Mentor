@@ -17,6 +17,17 @@ void main() {
 const Color emerald = Color(0xFF064E3B);
 const Color gold = Color(0xFFD4AF37);
 
+// Bundled Arabic fonts. All six are downloaded from the official Google Fonts
+// repository by the GitHub Actions workflow before Flutter builds the APK.
+const Map<String, String> arabicFontOptions = {
+  'Amiri (Traditional Naskh)': 'Amiri',
+  'Noto Naskh Arabic': 'NotoNaskhArabic',
+  'Noto Naskh Arabic UI': 'NotoNaskhArabicUI',
+  'Noto Kufi Arabic': 'NotoKufiArabic',
+  'Cairo': 'Cairo',
+  'Noto Sans Arabic': 'NotoSansArabic',
+};
+
 class DuaEntry {
   final String arabic;
   final String transliteration;
@@ -313,14 +324,14 @@ const List<DuaEntry> hadithDuas = [
     meaning: 'အို အလ္လာဟ်အရှင်၊ ကျွန်ုပ်သိသည်ဖြစ်စေ မသိသည်ဖြစ်စေ လောကီနှင့် နောင်တမလွန်ဘဝတို့၏ မကောင်းမှုအားလုံးမှ အရှင့်ထံ ခိုလှုံပါ၏။',
   ),
   DuaEntry(
-    arabic: 'اللَّهُمَّ أَصْلِحْ لِي دِينِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي',
-    transliteration: 'Allahumma aslih li diniyalladhi huwa ‘ismatu amri, wa aslih li dunyaya allati fiha ma‘ashi.',
-    meaning: 'အို အလ္လာဟ်အရှင်၊ ကျွန်ုပ်၏ အရေးကိစ္စများကို ကာကွယ်ပေးသော သာသနာရေးကို ပြုပြင်တော်မူပါ။ ကျွန်ုပ်၏ အသက်မွေးဝမ်းကျောင်းရာ လောကရေးကိုလည်း ပြုပြင်တော်မူပါ။',
+    arabic: 'اللَّهُمَّ أَصْلِحْ لِي دِينِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي وَأَصْلِحْ لِي آخِرَتِيَ الَّتِي فِيهَا مَعَادِي وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ',
+    transliteration: 'Allahumma aslih li diniyalladhi huwa ‘ismatu amri, wa aslih li dunyaya allati fiha ma‘ashi, wa aslih li akhirati allati fiha ma‘adi, waj‘alil-hayata ziyadatan li fi kulli khayr, waj‘alil-mawta rahatan li min kulli sharr.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ကျွန်ုပ်၏ အရေးကိစ္စများကို ကာကွယ်ပေးသော သာသနာရေး၊ အသက်မွေးဝမ်းကျောင်းရာ လောကရေးနှင့် ပြန်လည်ရောက်ရှိရမည့် နောင်တမလွန်ရေးတို့ကို ပြုပြင်တော်မူပါ။ အသက်ရှင်ခြင်းကို ကောင်းမှုတိုင်းတွင် တိုးပွားမှုဖြစ်စေပြီး သေဆုံးခြင်းကို မကောင်းမှုတိုင်းမှ သက်သာရာဖြစ်စေတော်မူပါ။',
   ),
   DuaEntry(
-    arabic: 'اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ وَأَصْلِحْ لِي شَأْنِي كُلَّهُ',
-    transliteration: 'Allahumma rahmataka arju, fala takilni ila nafsi tarfata ‘ayn, wa aslih li sha’ni kullahu.',
-    meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင်၏ ကရုဏာတော်ကို မျှော်လင့်ပါ၏။ မျက်စိတစ်မှိတ်မျှပင် ကျွန်ုပ်ကို ကျွန်ုပ်၏စိတ်အလိုသို့ မအပ်နှံပါနှင့်။ ကျွန်ုပ်၏ အရေးကိစ္စအားလုံးကို ပြုပြင်တော်မူပါ။',
+    arabic: 'اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ وَأَصْلِحْ لِي شَأْنِي كُلَّهُ لَا إِلَهَ إِلَّا أَنْتَ',
+    transliteration: 'Allahumma rahmataka arju, fala takilni ila nafsi tarfata ‘ayn, wa aslih li sha’ni kullahu, la ilaha illa Anta.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင်၏ ကရုဏာတော်ကို မျှော်လင့်ပါ၏။ မျက်စိတစ်မှိတ်မျှပင် ကျွန်ုပ်ကို ကျွန်ုပ်၏စိတ်အလိုသို့ မအပ်နှံပါနှင့်။ ကျွန်ုပ်၏ အရေးကိစ္စအားလုံးကို ပြုပြင်တော်မူပါ။ အရှင်မှတစ်ပါး ကိုးကွယ်ရာမရှိပါ။',
   ),
   DuaEntry(
     arabic: 'اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ',
@@ -574,6 +585,10 @@ class MentorHome extends StatefulWidget {
 class _MentorHomeState extends State<MentorHome> {
   Position? position;
   PrayerTimes? prayerTimes;
+  DateTime? tomorrowFajr;
+  DateTime? yesterdayIsha;
+  String prayerDateKey = '';
+  String selectedArabicFont = 'Amiri';
   String city = 'Location not selected';
   String error = '';
   bool loading = false;
@@ -609,11 +624,82 @@ class _MentorHomeState extends State<MentorHome> {
     timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) {
         setState(() => now = DateTime.now());
+        if (position != null && prayerDateKey != DateFormat('yyyy-MM-dd').format(now)) {
+          _recalculatePrayerTimesForDate();
+        }
         updateAutomaticTaskStatuses();
       }
     });
     getLocation();
     loadTaskData();
+    _loadArabicFontPreference();
+  }
+
+  Future<void> _loadArabicFontPreference() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString('mentor_arabic_font');
+    if (saved != null && arabicFontOptions.values.contains(saved) && mounted) {
+      setState(() => selectedArabicFont = saved);
+    }
+  }
+
+  Future<void> _setArabicFont(String family) async {
+    if (!arabicFontOptions.values.contains(family)) return;
+    setState(() => selectedArabicFont = family);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('mentor_arabic_font', family);
+  }
+
+  Widget _arabicFontSelector() {
+    return PopupMenuButton<String>(
+      tooltip: 'Arabic Font',
+      initialValue: selectedArabicFont,
+      onSelected: _setArabicFont,
+      icon: const Icon(Icons.font_download_outlined, color: emerald),
+      itemBuilder: (context) => arabicFontOptions.entries.map((entry) {
+        return PopupMenuItem<String>(
+          value: entry.value,
+          height: 64,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(entry.key, style: const TextStyle(fontSize: 13)),
+              Text(
+                'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+                textDirection: ui.TextDirection.rtl,
+                style: TextStyle(fontFamily: entry.value, fontSize: 19, color: emerald),
+              ),
+            ],
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  void _recalculatePrayerTimesForDate() {
+    final currentPosition = position;
+    if (currentPosition == null) return;
+    final coordinates = Coordinates(currentPosition.latitude, currentPosition.longitude);
+    final params = CalculationMethod.karachi.getParameters()
+      ..madhab = Madhab.hanafi;
+    final todayTimes = PrayerTimes.today(coordinates, params);
+    final tomorrowTimes = PrayerTimes(
+      coordinates,
+      DateComponents.from(now.add(const Duration(days: 1))),
+      params,
+    );
+    final yesterdayTimes = PrayerTimes(
+      coordinates,
+      DateComponents.from(now.subtract(const Duration(days: 1))),
+      params,
+    );
+    setState(() {
+      prayerTimes = todayTimes;
+      tomorrowFajr = tomorrowTimes.fajr;
+      yesterdayIsha = yesterdayTimes.isha;
+      prayerDateKey = DateFormat('yyyy-MM-dd').format(now);
+    });
   }
 
   @override
@@ -659,6 +745,16 @@ class _MentorHomeState extends State<MentorHome> {
         ..madhab = Madhab.hanafi;
 
       final times = PrayerTimes.today(coordinates, params);
+      final tomorrowTimes = PrayerTimes(
+        coordinates,
+        DateComponents.from(DateTime.now().add(const Duration(days: 1))),
+        params,
+      );
+      final yesterdayTimes = PrayerTimes(
+        coordinates,
+        DateComponents.from(DateTime.now().subtract(const Duration(days: 1))),
+        params,
+      );
 
       var cityName = 'Current Location';
       try {
@@ -683,6 +779,9 @@ class _MentorHomeState extends State<MentorHome> {
       setState(() {
         position = result;
         prayerTimes = times;
+        tomorrowFajr = tomorrowTimes.fajr;
+        yesterdayIsha = yesterdayTimes.isha;
+        prayerDateKey = DateFormat('yyyy-MM-dd').format(DateTime.now());
         city = cityName;
         loading = false;
       });
@@ -709,23 +808,61 @@ class _MentorHomeState extends State<MentorHome> {
     ];
   }
 
+  MapEntry<String, DateTime>? get activePrayerWindow {
+    final times = prayerTimes;
+    if (times == null) return null;
+
+    // Isha remains the current prayer window after midnight until today's Fajr.
+    if (yesterdayIsha != null &&
+        !now.isBefore(yesterdayIsha!) && now.isBefore(times.fajr)) {
+      return MapEntry('Isha', times.fajr);
+    }
+    if (!now.isBefore(times.fajr) && now.isBefore(times.sunrise)) {
+      return MapEntry('Fajr', times.sunrise);
+    }
+    if (!now.isBefore(times.dhuhr) && now.isBefore(times.asr)) {
+      return MapEntry('Dhuhr', times.asr);
+    }
+    if (!now.isBefore(times.asr) && now.isBefore(times.maghrib)) {
+      return MapEntry('Asr', times.maghrib);
+    }
+    if (!now.isBefore(times.maghrib) && now.isBefore(times.isha)) {
+      return MapEntry('Maghrib', times.isha);
+    }
+    if (!now.isBefore(times.isha) && tomorrowFajr != null && now.isBefore(tomorrowFajr!)) {
+      return MapEntry('Isha', tomorrowFajr!);
+    }
+    return null;
+  }
+
   MapEntry<String, DateTime>? get nextPrayer {
-    for (final prayer in prayerList) {
-      if (prayer.key == 'Sunrise') continue;
+    final times = prayerTimes;
+    if (times == null) return null;
+    final candidates = <MapEntry<String, DateTime>>[
+      MapEntry('Fajr', times.fajr),
+      MapEntry('Dhuhr', times.dhuhr),
+      MapEntry('Asr', times.asr),
+      MapEntry('Maghrib', times.maghrib),
+      MapEntry('Isha', times.isha),
+      if (tomorrowFajr != null) MapEntry('Fajr', tomorrowFajr!),
+    ];
+    for (final prayer in candidates) {
       if (prayer.value.isAfter(now)) return prayer;
     }
     return null;
   }
 
-  String get countdown {
-    final next = nextPrayer;
-    if (next == null) return 'Tomorrow';
+  MapEntry<String, DateTime>? get displayedPrayer => activePrayerWindow ?? nextPrayer;
+  bool get isPrayerWindowActive => activePrayerWindow != null;
+  DateTime? get prayerCountdownTarget => activePrayerWindow?.value ?? nextPrayer?.value;
 
-    final difference = next.value.difference(now);
+  String get countdown {
+    final target = prayerCountdownTarget;
+    if (target == null) return '--:--:--';
+    final difference = target.difference(now);
     final hours = difference.inHours;
     final minutes = difference.inMinutes % 60;
     final seconds = difference.inSeconds % 60;
-
     return '${hours.toString().padLeft(2, '0')}:'
         '${minutes.toString().padLeft(2, '0')}:'
         '${seconds.toString().padLeft(2, '0')}';
@@ -1097,7 +1234,7 @@ class _MentorHomeState extends State<MentorHome> {
             ),
             const SizedBox(height: 28),
             const Text(
-              'Welcome',
+              'Assalamu Alaikum',
               style: TextStyle(
                 fontSize: 25,
                 fontWeight: FontWeight.bold,
@@ -1151,13 +1288,13 @@ class _MentorHomeState extends State<MentorHome> {
                     ],
                   ),
                   const SizedBox(height: 20),
-                  const Text(
-                    'Next Prayer',
-                    style: TextStyle(color: Colors.white70),
+                  Text(
+                    isPrayerWindowActive ? 'CURRENT PRAYER' : 'UPCOMING PRAYER',
+                    style: const TextStyle(color: Colors.white70, letterSpacing: 0.7),
                   ),
                   const SizedBox(height: 5),
                   Text(
-                    nextPrayer?.key ?? 'Fajr',
+                    displayedPrayer?.key ?? 'Fajr',
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 27,
@@ -1166,9 +1303,11 @@ class _MentorHomeState extends State<MentorHome> {
                   ),
                   const SizedBox(height: 5),
                   Text(
-                    nextPrayer == null
-                        ? 'Next prayer is tomorrow'
-                        : 'At ${formatTime(nextPrayer!.value)}',
+                    prayerCountdownTarget == null
+                        ? 'Prayer time unavailable'
+                        : isPrayerWindowActive
+                            ? 'Ends at ${formatTime(prayerCountdownTarget!)}'
+                            : 'Starts at ${formatTime(prayerCountdownTarget!)}',
                     style: const TextStyle(color: Colors.white70),
                   ),
                   const SizedBox(height: 20),
@@ -1182,8 +1321,8 @@ class _MentorHomeState extends State<MentorHome> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'TIME REMAINING',
+                        Text(
+                          isPrayerWindowActive ? 'TIME UNTIL THIS PRAYER ENDS' : 'TIME UNTIL NEXT PRAYER',
                           style: TextStyle(
                             color: gold,
                             fontSize: 10,
@@ -1305,16 +1444,10 @@ class _MentorHomeState extends State<MentorHome> {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        const Text('More Features', style: TextStyle(color: emerald, fontSize: 25, fontWeight: FontWeight.bold)),
+        const Text('More', style: TextStyle(color: emerald, fontSize: 25, fontWeight: FontWeight.bold)),
         const SizedBox(height: 18),
         _moreTile('Qibla Direction', 'Compass and direction to the Kaaba', Icons.explore_outlined, () {
           setState(() => showQiblaFromMore = true);
-        }),
-        _moreTile('Prayer Times', 'Location-based daily prayer schedule', Icons.access_time, () {
-          setState(() { selectedIndex = 0; showQiblaFromMore = false; });
-        }),
-        _moreTile('Daily Tasks', 'Prayer, Quran and daily Surah history', Icons.task_alt, () {
-          setState(() { selectedIndex = 3; showQiblaFromMore = false; });
         }),
       ],
     );
@@ -1763,13 +1896,14 @@ class _MentorHomeState extends State<MentorHome> {
           child: Row(children: [
             IconButton(onPressed: () => setState(() => selectedKalimah = null), icon: const Icon(Icons.arrow_back, color: emerald)),
             Expanded(child: Text(item.title, style: const TextStyle(color: emerald, fontSize: 19, fontWeight: FontWeight.bold))),
+            _arabicFontSelector(),
           ]),
         ),
         Expanded(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(18, 8, 18, 28), child: Container(
           width: double.infinity, padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFE5ECE7))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Directionality(textDirection: ui.TextDirection.rtl, child: Text(item.arabic, textAlign: TextAlign.center, style: const TextStyle(fontSize: 30, height: 2.25, color: Color(0xFF183C30), fontWeight: FontWeight.w500, fontFamilyFallback: ['NotoNaskhArabicUI', 'NotoNaskhArabic']))),
+            Directionality(textDirection: ui.TextDirection.rtl, child: Text(item.arabic, textAlign: TextAlign.center, style: TextStyle(fontSize: 30, height: 2.25, color: const Color(0xFF183C30), fontWeight: FontWeight.w500, fontFamily: selectedArabicFont, fontFamilyFallback: ['NotoNaskhArabic', 'Amiri']))),
             const SizedBox(height: 22),
             const Text('အသံထွက်', style: TextStyle(color: emerald, fontSize: 13, fontWeight: FontWeight.bold)),
             const SizedBox(height: 7),
@@ -1789,9 +1923,13 @@ class _MentorHomeState extends State<MentorHome> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 12),
-            const Text(
-              'Dua',
-              style: TextStyle(color: emerald, fontSize: 27, fontWeight: FontWeight.bold),
+            Row(
+              children: [
+                const Expanded(
+                  child: Text('Dua', style: TextStyle(color: emerald, fontSize: 27, fontWeight: FontWeight.bold)),
+                ),
+                _arabicFontSelector(),
+              ],
             ),
             const SizedBox(height: 8),
             const Text(
@@ -1857,6 +1995,7 @@ class _MentorHomeState extends State<MentorHome> {
                   style: const TextStyle(color: emerald, fontSize: 22, fontWeight: FontWeight.bold),
                 ),
               ),
+              _arabicFontSelector(),
             ],
           ),
         ),
@@ -1933,7 +2072,7 @@ class _MentorHomeState extends State<MentorHome> {
             child: Text(
               dua.arabic,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 30, height: 2.25, color: Color(0xFF183C30), fontWeight: FontWeight.w500, fontFamilyFallback: ['NotoNaskhArabicUI', 'NotoNaskhArabic']),
+              style: TextStyle(fontSize: 30, height: 2.25, color: const Color(0xFF183C30), fontWeight: FontWeight.w500, fontFamily: selectedArabicFont, fontFamilyFallback: ['NotoNaskhArabic', 'Amiri']),
             ),
           ),
           const SizedBox(height: 18),
