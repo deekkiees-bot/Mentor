@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_compass/flutter_compass.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   runApp(const MentorApp());
@@ -42,31 +44,31 @@ const List<KalimahEntry> kalimahs = [
     arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
     transliteration: 'La ilaha illallahu Muhammadur Rasulullah.',
     meaning: 'အလ္လာဟ်အရှင်မြတ်မှအပ အခြားကိုးကွယ်ရာအရှင် မရှိပါ။ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်အရှင်မြတ်၏ ရစူလ်တမန်တော် ဖြစ်တော်မူပါသည်။',
-  )
+  ),
   KalimahEntry(
     title: 'ကလိမာဟ် ရှဟာဒတ်',
     arabic: 'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
     transliteration: 'Ash-hadu an la ilaha illallahu wahdahu la sharika lahu wa ash-hadu anna Muhammadan abduhu wa rasuluh.',
     meaning: 'အလ္လာဟ်အရှင်မြတ်တစ်ပါးတည်းမှအပ ကိုးကွယ်ရာအရှင် မရှိကြောင်း၊ အရှင်၌ မိတ်ဖက်မရှိကြောင်း သက်သေခံပါ၏။ မုဟမ္မဒ် ﷺ သည် အရှင်၏ကျွန်နှင့် ရစူလ်တမန်တော်ဖြစ်ကြောင်းလည်း သက်သေခံပါ၏။',
-  )
+  ),
   KalimahEntry(
     title: 'ကလိမာဟ် တမ်ဂျီးဒ်',
     arabic: 'سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيمِ',
     transliteration: 'Subhanallahi walhamdu lillahi wa la ilaha illallahu wallahu akbar. Wa la hawla wa la quwwata illa billahil-Aliyyil-Azim.',
     meaning: 'အလ္လာဟ်အရှင်မြတ်သည် အပြစ်အနာအဆာကင်းစင်တော်မူပါ၏။ ချီးမွမ်းခြင်းအပေါင်းသည် အရှင်မြတ်အတွက်သာ ဖြစ်ပါ၏။ အရှင်မြတ်မှအပ ကိုးကွယ်ရာမရှိပါ။ အလ္လာဟ်အရှင်မြတ်သည် အကြီးမြတ်ဆုံး ဖြစ်တော်မူပါ၏။ အမြင့်မြတ်ဆုံး၊ အလွန်ကြီးမြတ်တော်မူသော အလ္လာဟ်အရှင်မြတ်၏ အကူအညီမပါဘဲ အင်အားနှင့် စွမ်းအားမရှိပါ။',
-  )
+  ),
   KalimahEntry(
     title: 'ကလိမာဟ် သောင်ဟီးဒ်',
     arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا ذُو الْجَلَالِ وَالْإِكْرَامِ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
     transliteration: 'La ilaha illallahu wahdahu la sharika lah. Lahul-mulku wa lahul-hamd. Yuhyi wa yumit, wa huwa hayyun la yamutu abadan abada. Dhul-jalali wal-ikram. Biyadihil-khayr, wa huwa ala kulli shay-in qadir.',
     meaning: 'အလ္လာဟ်အရှင်မြတ်တစ်ပါးတည်းမှအပ ကိုးကွယ်ရာမရှိပါ။ အရှင်၌ မိတ်ဖက်မရှိပါ။ အုပ်စိုးမှုနှင့် ချီးမွမ်းခြင်းအပေါင်းသည် အရှင်အတွက်သာ ဖြစ်ပါ၏။ အရှင်သည် အသက်ပေးတော်မူပြီး သေစေတော်မူပါ၏။ အရှင်သည် မည်သည့်အခါမျှ သေဆုံးခြင်းမရှိသော အသက်ရှင်တော်မူသည့်အရှင် ဖြစ်ပါ၏။ ဂုဏ်ကျက်သရေနှင့် ရိုသေလေးစားမှုကို ပိုင်ဆိုင်တော်မူသောအရှင် ဖြစ်ပြီး ကောင်းမှုအပေါင်းသည် အရှင်၏လက်တော်၌ ရှိပါ၏။ အရှင်သည် အရာခပ်သိမ်းကို စွမ်းဆောင်နိုင်တော်မူပါ၏။',
-  )
+  ),
   KalimahEntry(
     title: 'ကလိမာဟ် ရဒ်ဒေကုဖ်ရ်',
     arabic: 'اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا وَأَسْلَمْتُ وَأَقُولُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
     transliteration: 'Allahumma inni audhu bika min an ushrika bika shay-an wa ana alamu bih, wa astaghfiruka lima la alamu bih. Tubtu anhu wa tabarra-tu minal-kufri wash-shirki wal-kidhibi wal-ghibati wal-bidati wan-namimati wal-fawahishi wal-buhtani wal-maasi kulliha, wa aslamtu wa aqulu la ilaha illallahu Muhammadur Rasulullah.',
     meaning: 'အို အလ္လာဟ်အရှင်၊ သိလျက်နှင့် အရှင်နှင့် တစ်စုံတစ်ရာကို တွဲဖက်ကိုးကွယ်မိခြင်းမှ အရှင့်ထံ ခိုလှုံပါ၏။ မသိဘဲ ပြုမိသောအရာများအတွက်လည်း ခွင့်လွှတ်တော်မူရန် တောင်းခံပါ၏။ ကုဖ်ရ်၊ ရှိရ်က်၊ မုသား၊ နောက်ကွယ်တွင် မကောင်းပြောခြင်း၊ မိမိစိတ်ကြိုက် ဘာသာရေးအသစ်ထည့်သွင်းခြင်း၊ အတင်းအဖျင်း၊ မကောင်းမှုနှင့် အပြစ်များအားလုံးမှ နောင်တရကင်းရှင်းပါ၏။ အစ္စလာမ်ကို လက်ခံပြီး အလ္လာဟ်မှအပ ကိုးကွယ်ရာမရှိ၊ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်၏ ရစူလ်ဖြစ်တော်မူကြောင်း ပြောဆိုပါ၏။',
-  )
+  ),
   KalimahEntry(
     title: 'အီမာန် မုဂျ်မလ်',
     arabic: 'آمَنْتُ بِاللّٰهِ كَمَا هُوَ بِأَسْمَائِهِ وَصِفَاتِهِ وَقَبِلْتُ جَمِيعَ أَحْكَامِهِ',
@@ -581,6 +583,10 @@ class _MentorHomeState extends State<MentorHome> {
   int? selectedKalimah;
   Timer? timer;
   DateTime now = DateTime.now();
+  Map<String, dynamic> taskData = {};
+  Map<String, dynamic> taskHistory = {};
+  int? hifzPage;
+  bool tasksLoaded = false;
 
   @override
   void initState() {
@@ -588,9 +594,11 @@ class _MentorHomeState extends State<MentorHome> {
     timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) {
         setState(() => now = DateTime.now());
+        updateAutomaticTaskStatuses();
       }
     });
     getLocation();
+    loadTaskData();
   }
 
   @override
@@ -715,7 +723,7 @@ class _MentorHomeState extends State<MentorHome> {
             homePage(),
             qiblaPage(),
             duaPage(),
-            placeholder('Daily Tasks', Icons.task_alt),
+            dailyTasksPage(),
             placeholder('More Features', Icons.grid_view),
           ],
         ),
@@ -750,6 +758,251 @@ class _MentorHomeState extends State<MentorHome> {
           ),
         ],
       ),
+    );
+  }
+
+
+  String get _todayKey => DateFormat('yyyy-MM-dd').format(now);
+  String get _yesterdayKey => DateFormat('yyyy-MM-dd').format(now.subtract(const Duration(days: 1)));
+
+  Future<void> loadTaskData() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString('mentor_task_history') ?? '{}';
+    Map<String, dynamic> history = {};
+    try {
+      history = Map<String, dynamic>.from(jsonDecode(raw) as Map);
+    } catch (_) {}
+    final today = Map<String, dynamic>.from(history[_todayKey] ?? {});
+    if (!mounted) return;
+    setState(() {
+      taskHistory = history;
+      taskData = today;
+      hifzPage = (today['hifzPage'] as num?)?.toInt();
+      tasksLoaded = true;
+    });
+    updateAutomaticTaskStatuses();
+  }
+
+  Future<void> saveTaskData() async {
+    taskData['hifzPage'] = hifzPage;
+    taskHistory[_todayKey] = Map<String, dynamic>.from(taskData);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('mentor_task_history', jsonEncode(taskHistory));
+  }
+
+  DateTime? _prayerDeadline(String key) {
+    if (prayerTimes == null) return null;
+    switch (key) {
+      case 'Fajr': return prayerTimes!.sunrise;
+      case 'Dhuhr': return prayerTimes!.asr;
+      case 'Asr': return prayerTimes!.maghrib;
+      case 'Maghrib': return prayerTimes!.isha;
+      case 'Isha': return DateTime(now.year, now.month, now.day, 23, 59, 59);
+    }
+    return null;
+  }
+
+  void updateAutomaticTaskStatuses() {
+    if (!tasksLoaded) return;
+    bool changed = false;
+    for (final name in ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']) {
+      if (taskData[name] == null) {
+        final deadline = _prayerDeadline(name);
+        if (deadline != null && now.isAfter(deadline)) {
+          taskData[name] = false;
+          changed = true;
+        }
+      }
+    }
+    for (final name in ['Yaseen', 'Waqiah', 'Mulk', 'Kahf']) {
+      if (taskData[name] == null && now.hour == 23 && now.minute >= 59) {
+        taskData[name] = false;
+        changed = true;
+      }
+    }
+    if (changed) saveTaskData();
+  }
+
+  Future<void> setTaskStatus(String name, bool? value) async {
+    setState(() => taskData[name] = value);
+    await saveTaskData();
+  }
+
+  Widget _taskCheckRow(String title, String key, {String? subtitle}) {
+    final value = taskData[key] as bool?;
+    final missed = value == false;
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+      subtitle: subtitle == null ? null : Text(subtitle),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (missed) const Padding(
+            padding: EdgeInsets.only(right: 6),
+            child: Text('မပြီးသေး', style: TextStyle(color: Colors.red, fontSize: 11)),
+          ),
+          Checkbox(
+            value: value == true,
+            tristate: false,
+            activeColor: emerald,
+            onChanged: (v) => setTaskStatus(key, v),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _taskCard({required String title, required IconData icon, required Widget child}) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFE3EAE6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
+            Icon(icon, color: emerald),
+            const SizedBox(width: 10),
+            Expanded(child: Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold))),
+          ]),
+          const SizedBox(height: 10),
+          child,
+        ],
+      ),
+    );
+  }
+
+  Widget dailyTasksPage() {
+    if (!tasksLoaded) return const Center(child: CircularProgressIndicator());
+    final isFriday = now.weekday == DateTime.friday;
+    final completed = ['Fajr','Dhuhr','Asr','Maghrib','Isha','Yaseen','Waqiah','Mulk', if (isFriday) 'Kahf']
+        .where((k) => taskData[k] == true).length;
+    final total = isFriday ? 9 : 8;
+    final previousPage = (taskHistory[_yesterdayKey] as Map?)?['hifzPage'] as num?;
+    final pagesRead = (hifzPage != null && previousPage != null)
+        ? (hifzPage! - previousPage.toInt()).clamp(0, 604)
+        : 0;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(18, 20, 18, 24),
+      children: [
+        Row(children: [
+          const Expanded(child: Text('Daily Tasks', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: emerald))),
+          Text(DateFormat('EEE, dd MMM').format(now), style: const TextStyle(color: Colors.black54)),
+        ]),
+        const SizedBox(height: 14),
+        _taskCard(
+          title: 'Today Progress',
+          icon: Icons.track_changes,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('$completed / $total completed', style: const TextStyle(fontWeight: FontWeight.w600)),
+            const SizedBox(height: 8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(value: total == 0 ? 0 : completed / total, minHeight: 9, color: emerald, backgroundColor: const Color(0xFFE8EFEB)),
+            ),
+          ]),
+        ),
+        _taskCard(
+          title: 'Namaz',
+          icon: Icons.access_time,
+          child: Column(children: [
+            _taskCheckRow('Fajr', 'Fajr', subtitle: 'ဖဂျရ်'),
+            _taskCheckRow('Dhuhr', 'Dhuhr', subtitle: 'ဇုဟ်ရ်'),
+            _taskCheckRow('Asr', 'Asr', subtitle: 'အဆ်ရ်'),
+            _taskCheckRow('Maghrib', 'Maghrib', subtitle: 'မဂ်ရိဗ်'),
+            _taskCheckRow('Isha', 'Isha', subtitle: 'အိရှာ'),
+            const Text('အမှန်ခြစ်ကို နောက်မှလည်း ပြန်ပြင်နိုင်ပါတယ်။', style: TextStyle(color: Colors.black54, fontSize: 12)),
+          ]),
+        ),
+        _taskCard(
+          title: 'Quran Reading & Hifz',
+          icon: Icons.menu_book,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('မနေ့က နောက်ဆုံးစာမျက်နှာ: ${previousPage?.toInt() ?? '-'}'),
+            const SizedBox(height: 8),
+            TextFormField(
+              key: ValueKey('hifz-${hifzPage ?? 0}'),
+              initialValue: hifzPage?.toString() ?? '',
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                labelText: 'ဒီနေ့ရောက်တဲ့ နောက်ဆုံးစာမျက်နှာ',
+                hintText: 'ဥပမာ 25',
+                border: OutlineInputBorder(),
+              ),
+              onChanged: (v) {
+                final n = int.tryParse(v);
+                if (n != null && n >= 1 && n <= 604) {
+                  hifzPage = n;
+                  taskData['hifzPage'] = n;
+                  saveTaskData();
+                  if (mounted) setState(() {});
+                }
+              },
+            ),
+            const SizedBox(height: 10),
+            Text('ဒီနေ့ ဖတ်ခဲ့သော စာမျက်နှာ: $pagesRead', style: const TextStyle(fontWeight: FontWeight.bold, color: emerald)),
+          ]),
+        ),
+        _taskCard(
+          title: 'Daily Surah',
+          icon: Icons.auto_stories,
+          child: Column(children: [
+            _taskCheckRow('Surah Yaseen', 'Yaseen'),
+            _taskCheckRow('Surah Waqiah', 'Waqiah'),
+            _taskCheckRow('Surah Mulk', 'Mulk'),
+            if (isFriday) _taskCheckRow('Surah Al-Kahf', 'Kahf', subtitle: 'သောကြာနေ့သာ'),
+            if (!isFriday) const Align(
+              alignment: Alignment.centerLeft,
+              child: Text('Surah Al-Kahf ကို သောကြာနေ့တွင်သာ ပြသပါမည်။', style: TextStyle(color: Colors.black54, fontSize: 12)),
+            ),
+          ]),
+        ),
+        _taskCard(
+          title: 'Task History',
+          icon: Icons.history,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if (taskHistory.isEmpty)
+              const Text('မှတ်တမ်း မရှိသေးပါ။')
+            else
+              ...taskHistory.keys.toList().reversed.take(14).map((day) {
+                final data = Map<String, dynamic>.from(taskHistory[day] as Map);
+                final done = data.values.where((v) => v == true).length;
+                return ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(day),
+                  subtitle: Text('ပြီးစီးသော task: $done'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => showDialog(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      title: Text(day),
+                      content: SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: data.entries.map((e) => ListTile(
+                            dense: true,
+                            title: Text(e.key == 'hifzPage' ? 'Hifz Page' : e.key),
+                            trailing: e.key == 'hifzPage'
+                                ? Text('${e.value}')
+                                : Icon(e.value == true ? Icons.check_circle : Icons.cancel,
+                                    color: e.value == true ? Colors.green : Colors.red),
+                          )).toList(),
+                        ),
+                      ),
+                      actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close'))],
+                    ),
+                  ),
+                );
+              }),
+          ]),
+        ),
+      ],
     );
   }
 
