@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:adhan/adhan.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter_compass/flutter_compass.dart';
 
 void main() {
   runApp(const MentorApp());
@@ -178,7 +180,7 @@ class _MentorHomeState extends State<MentorHome> {
           index: selectedIndex,
           children: [
             homePage(),
-            placeholder('Qibla Compass', Icons.explore),
+            qiblaPage(),
             placeholder('Dua Collection', Icons.menu_book),
             placeholder('Daily Tasks', Icons.task_alt),
             placeholder('More Features', Icons.grid_view),
@@ -383,6 +385,8 @@ class _MentorHomeState extends State<MentorHome> {
                 ],
               ),
             ),
+            const SizedBox(height: 18),
+            sehriCard(),
             const SizedBox(height: 25),
             const Text(
               'Daily Prayers',
@@ -493,6 +497,242 @@ class _MentorHomeState extends State<MentorHome> {
                   letterSpacing: 1,
                 ),
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  DateTime? get sehriEndTime {
+    if (prayerTimes == null) return null;
+    return prayerTimes!.fajr.subtract(const Duration(minutes: 10));
+  }
+
+  Widget sehriCard() {
+    final endTime = sehriEndTime;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF9E8),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: gold.withValues(alpha: 0.45)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: gold.withValues(alpha: 0.18),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: const Icon(Icons.nightlight_round, color: emerald, size: 27),
+          ),
+          const SizedBox(width: 13),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Sehri End Time',
+                  style: TextStyle(
+                    color: emerald,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                const Text(
+                  '10 minutes before Fajr',
+                  style: TextStyle(color: Colors.black54, fontSize: 11),
+                ),
+              ],
+            ),
+          ),
+          Text(
+            endTime == null ? '--:--' : formatTime(endTime),
+            style: const TextStyle(
+              color: emerald,
+              fontSize: 19,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  double? get qiblaBearing {
+    if (position == null) return null;
+    const kaabaLatitude = 21.4225;
+    const kaabaLongitude = 39.8262;
+    final lat1 = position!.latitude * math.pi / 180;
+    final lon1 = position!.longitude * math.pi / 180;
+    const lat2 = kaabaLatitude * math.pi / 180;
+    const lon2 = kaabaLongitude * math.pi / 180;
+    final deltaLon = lon2 - lon1;
+    final y = math.sin(deltaLon) * math.cos(lat2);
+    final x = math.cos(lat1) * math.sin(lat2) -
+        math.sin(lat1) * math.cos(lat2) * math.cos(deltaLon);
+    final bearing = math.atan2(y, x) * 180 / math.pi;
+    return (bearing + 360) % 360;
+  }
+
+  Widget qiblaPage() {
+    final bearing = qiblaBearing;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text(
+              'Qibla Compass',
+              style: TextStyle(
+                color: emerald,
+                fontSize: 25,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(city, style: const TextStyle(color: Colors.grey)),
+            const SizedBox(height: 28),
+            if (loading && position == null)
+              const CircularProgressIndicator(color: emerald)
+            else if (bearing == null)
+              Column(
+                children: [
+                  const Icon(Icons.location_off, color: gold, size: 60),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Location is needed to find the Qibla direction.',
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 14),
+                  ElevatedButton.icon(
+                    onPressed: getLocation,
+                    icon: const Icon(Icons.my_location),
+                    label: const Text('Get Location'),
+                  ),
+                ],
+              )
+            else
+              StreamBuilder<CompassEvent>(
+                stream: FlutterCompass.events,
+                builder: (context, snapshot) {
+                  final heading = snapshot.data?.heading;
+                  if (heading == null) {
+                    return Column(
+                      children: [
+                        Container(
+                          width: 230,
+                          height: 230,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white,
+                            border: Border.all(color: gold, width: 3),
+                          ),
+                          child: const Icon(Icons.explore, color: emerald, size: 100),
+                        ),
+                        const SizedBox(height: 18),
+                        const Text(
+                          'Compass sensor is unavailable on this device.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: Colors.black54),
+                        ),
+                      ],
+                    );
+                  }
+                  final relativeAngle = (bearing - heading) * math.pi / 180;
+                  return Column(
+                    children: [
+                      SizedBox(
+                        width: 250,
+                        height: 250,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.white,
+                                border: Border.all(color: gold, width: 3),
+                                boxShadow: const [
+                                  BoxShadow(
+                                    color: Color(0x18000000),
+                                    blurRadius: 18,
+                                    offset: Offset(0, 7),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Positioned(
+                              top: 13,
+                              child: Text(
+                                'N',
+                                style: TextStyle(
+                                  color: emerald,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Transform.rotate(
+                              angle: relativeAngle,
+                              child: const Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(Icons.navigation, color: emerald, size: 82),
+                                  SizedBox(height: 3),
+                                  Text(
+                                    'QIBLA',
+                                    style: TextStyle(
+                                      color: emerald,
+                                      fontWeight: FontWeight.bold,
+                                      letterSpacing: 2,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Positioned(
+                              bottom: 13,
+                              child: Icon(Icons.circle, color: gold, size: 10),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 22),
+                      Text(
+                        '${bearing.toStringAsFixed(1)}° from North',
+                        style: const TextStyle(
+                          color: emerald,
+                          fontSize: 21,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 7),
+                      Text(
+                        'Phone heading: ${heading.toStringAsFixed(0)}°',
+                        style: const TextStyle(color: Colors.grey),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            const SizedBox(height: 24),
+            const Text(
+              'Keep your phone flat and away from magnetic objects for a better compass reading.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.grey, fontSize: 12),
+            ),
+            const SizedBox(height: 18),
+            OutlinedButton.icon(
+              onPressed: getLocation,
+              icon: const Icon(Icons.refresh),
+              label: const Text('Refresh Location'),
             ),
           ],
         ),
