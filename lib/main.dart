@@ -9,6 +9,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:hijri/hijri_calendar.dart';
 
 void main() {
   runApp(const MentorApp());
@@ -29,11 +30,15 @@ const Map<String, String> arabicFontOptions = {
 };
 
 class DuaEntry {
+  final String title;
+  final String reference;
   final String arabic;
   final String transliteration;
   final String meaning;
 
   const DuaEntry({
+    this.title = '',
+    this.reference = '',
     required this.arabic,
     required this.transliteration,
     required this.meaning,
@@ -52,13 +57,13 @@ class KalimahEntry {
 const List<KalimahEntry> kalimahs = [
   KalimahEntry(
     title: 'ကလိမာဟ် သွိုင်ယိဗာဟ်',
-    arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
+    arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
     transliteration: 'La ilaha illallahu Muhammadur Rasulullah.',
     meaning: 'အလ္လာဟ်အရှင်မြတ်မှအပ အခြားကိုးကွယ်ရာအရှင် မရှိပါ။ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်အရှင်မြတ်၏ ရစူလ်တမန်တော် ဖြစ်တော်မူပါသည်။',
   ),
   KalimahEntry(
     title: 'ကလိမာဟ် ရှဟာဒတ်',
-    arabic: 'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
+    arabic: 'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
     transliteration: 'Ash-hadu an la ilaha illallahu wahdahu la sharika lahu wa ash-hadu anna Muhammadan abduhu wa rasuluh.',
     meaning: 'အလ္လာဟ်အရှင်မြတ်တစ်ပါးတည်းမှအပ ကိုးကွယ်ရာအရှင် မရှိကြောင်း၊ အရှင်၌ မိတ်ဖက်မရှိကြောင်း သက်သေခံပါ၏။ မုဟမ္မဒ် ﷺ သည် အရှင်၏ကျွန်နှင့် ရစူလ်တမန်တော်ဖြစ်ကြောင်းလည်း သက်သေခံပါ၏။',
   ),
@@ -76,7 +81,7 @@ const List<KalimahEntry> kalimahs = [
   ),
   KalimahEntry(
     title: 'ကလိမာဟ် ရဒ်ဒေကုဖ်ရ်',
-    arabic: 'اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا وَأَسْلَمْتُ وَأَقُولُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
+    arabic: 'اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا وَأَسْلَمْتُ وَأَقُولُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
     transliteration: 'Allahumma inni audhu bika min an ushrika bika shay-an wa ana alamu bih, wa astaghfiruka lima la alamu bih. Tubtu anhu wa tabarra-tu minal-kufri wash-shirki wal-kidhibi wal-ghibati wal-bidati wan-namimati wal-fawahishi wal-buhtani wal-maasi kulliha, wa aslamtu wa aqulu la ilaha illallahu Muhammadur Rasulullah.',
     meaning: 'အို အလ္လာဟ်အရှင်၊ သိလျက်နှင့် အရှင်နှင့် တစ်စုံတစ်ရာကို တွဲဖက်ကိုးကွယ်မိခြင်းမှ အရှင့်ထံ ခိုလှုံပါ၏။ မသိဘဲ ပြုမိသောအရာများအတွက်လည်း ခွင့်လွှတ်တော်မူရန် တောင်းခံပါ၏။ ကုဖ်ရ်၊ ရှိရ်က်၊ မုသား၊ နောက်ကွယ်တွင် မကောင်းပြောခြင်း၊ မိမိစိတ်ကြိုက် ဘာသာရေးအသစ်ထည့်သွင်းခြင်း၊ အတင်းအဖျင်း၊ မကောင်းမှုနှင့် အပြစ်များအားလုံးမှ နောင်တရကင်းရှင်းပါ၏။ အစ္စလာမ်ကို လက်ခံပြီး အလ္လာဟ်မှအပ ကိုးကွယ်ရာမရှိ၊ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်၏ ရစူလ်ဖြစ်တော်မူကြောင်း ပြောဆိုပါ၏။',
   ),
@@ -96,60 +101,143 @@ const List<KalimahEntry> kalimahs = [
 
 const List<DuaEntry> masnoonDuas = [
   DuaEntry(
+    title: 'စားသောက်ခြင်း မစတင်မီ ဖတ်ရန် ဒုအာ',
     arabic: 'بِسْمِ اللَّهِ',
     transliteration: 'Bismillah.',
     meaning: 'အလ္လာဟ်အရှင်မြတ်၏ နာမတော်ဖြင့် စတင်ပါ၏။',
   ),
   DuaEntry(
+    title: 'အိပ်ရာမှ နိုးသောအခါ ဖတ်ရန် ဒုအာ',
+    reference: 'Sahih al-Bukhari 6324',
     arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ',
     transliteration: 'Alhamdu lillahil-ladhi ahyana ba’da ma amatana wa ilayhin-nushur.',
     meaning: 'ကျွန်ုပ်တို့ကို အိပ်စက်စေပြီးနောက် ပြန်လည်နိုးထစေတော်မူသော အလ္လာဟ်အရှင်မြတ်အား ချီးမွမ်းပါ၏။ နောက်ဆုံး ပြန်လည်ထမြောက်ရာသည် အရှင်ထံတော်သို့ပင် ဖြစ်ပါသည်။',
   ),
   DuaEntry(
+    title: 'အိပ်ရာဝင်သောအခါ ဖတ်ရန် ဒုအာ',
     arabic: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',
     transliteration: 'Bismika Allahumma amutu wa ahya.',
     meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင်၏နာမတော်ဖြင့် ကျွန်ုပ်သည် အိပ်စက်ပြီး အရှင်၏အလိုတော်ဖြင့် ပြန်လည်နိုးထပါ၏။',
   ),
   DuaEntry(
+    title: 'အိမ်သာဝင်သောအခါ ဖတ်ရန် ဒုအာ',
     arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ',
     transliteration: 'Allahumma inni a’udhu bika minal-khubuthi wal-khaba’ith.',
     meaning: 'အို အလ္လာဟ်အရှင်၊ မကောင်းဆိုးဝါး ဂျင်န်အထီး၊ အမတို့၏ ဘေးရန်မှ အရှင့်ထံ ခိုလှုံပါ၏။',
   ),
   DuaEntry(
+    title: 'အိမ်သာမှ ထွက်သောအခါ ဖတ်ရန် ဒုအာ',
     arabic: 'غُفْرَانَكَ',
     transliteration: 'Ghufranak.',
     meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင့်ထံမှ ခွင့်လွှတ်မှုကို တောင်းခံပါ၏။',
   ),
   DuaEntry(
+    title: 'ဗလီထဲသို့ ဝင်သောအခါ ဖတ်ရန် ဒုအာ',
     arabic: 'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',
     transliteration: 'Allahummaftah li abwaba rahmatik.',
     meaning: 'အို အလ္လာဟ်အရှင်၊ ကျွန်ုပ်အတွက် အရှင်၏ ကရုဏာတော်တံခါးများကို ဖွင့်ပေးတော်မူပါ။',
   ),
   DuaEntry(
+    title: 'ဗလီမှ ထွက်သောအခါ ဖတ်ရန် ဒုအာ',
     arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ',
     transliteration: 'Allahumma inni as’aluka min fadlik.',
     meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင်၏ ကျေးဇူးတော်နှင့် ပေးသနားမှုကို တောင်းခံပါ၏။',
   ),
   DuaEntry(
+    title: 'အိမ်မှ ထွက်ခွာသောအခါ ဖတ်ရန် ဒုအာ',
     arabic: 'بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
     transliteration: 'Bismillah, tawakkaltu ‘alallah, wa la hawla wa la quwwata illa billah.',
     meaning: 'အလ္လာဟ်အရှင်မြတ်၏ နာမတော်ဖြင့် ထွက်ခွာပါ၏။ အလ္လာဟ်အရှင်မြတ်အပေါ် ယုံကြည်အားကိုးပါ၏။ အလ္လာဟ်အရှင်မြတ်၏ အကူအညီမရှိလျှင် အင်အားနှင့် စွမ်းဆောင်နိုင်မှု မရှိပါ။',
   ),
   DuaEntry(
-    arabic: 'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
+    arabic: 'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
     transliteration: 'Ashhadu an la ilaha illallahu wahdahu la sharika lah, wa ashhadu anna Muhammadan ‘abduhu wa rasuluh.',
     meaning: 'အလ္လာဟ်အရှင်မြတ်တစ်ပါးတည်းသာ ကိုးကွယ်ရာအရှင်ဖြစ်ပြီး မိတ်ဖက်မရှိကြောင်း သက်သေခံပါ၏။ မုဟမ္မဒ် ﷺ သည် အရှင်၏ကျွန်နှင့် ရစူလ်တမန်တော်ဖြစ်ကြောင်းလည်း သက်သေခံပါ၏။',
   ),
   DuaEntry(
-    arabic: 'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ',
+    title: 'အဇာန်ပြီးနောက် ဖတ်ရန် ဒုအာ',
+    arabic: 'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ',
     transliteration: 'Allahumma rabba hadhihid-da‘watit-tammah was-salatil-qa’imah, ati Muhammadanil-wasilata wal-fadilah, wab‘athhu maqaman mahmudan alladhi wa‘adtah.',
     meaning: 'အို အလ္လာဟ်အရှင်၊ ဤပြည့်စုံသော ခေါ်သံနှင့် တည်ထောင်မည့် ဆွလာသ်၏ အရှင်၊ မုဟမ္မဒ် ﷺ အား ဝစီလဟ်နှင့် မြင့်မြတ်သောဂုဏ်ကို ပေးသနားတော်မူပါ။ အရှင်က ကတိပြုထားသော ချီးမွမ်းခံရသည့် အဆင့်အတန်းသို့ ပို့ဆောင်တော်မူပါ။',
   ),
   DuaEntry(
+    title: 'အစားအစာ စားပြီးနောက် ဖတ်ရန် ဒုအာ',
     arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ',
     transliteration: 'Alhamdu lillahil-ladhi at’amani hadha wa razaqanihi min ghayri hawlin minni wa la quwwah.',
     meaning: 'ဤအစားအစာကို ကျွန်ုပ်အား ကျွေးမွေးပြီး ကျွန်ုပ်၏ အစွမ်းအစ၊ အင်အားမပါဘဲ ပေးသနားတော်မူသော အလ္လာဟ်အရှင်မြတ်အား ချီးမွမ်းပါ၏။',
   ),
+
+  DuaEntry(
+    title: 'စားသောက်စဉ် အစမှာ ဖတ်ရန် မေ့သွားပါက',
+    reference: 'Sunan Abi Dawud 3767; Jami at-Tirmidhi 1858',
+    arabic: 'بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ',
+    transliteration: 'Bismillahi awwalahu wa akhirahu.',
+    meaning: 'အစနှင့် အဆုံးတွင် အလ္လာဟ်အရှင်မြတ်၏ နာမတော်ဖြင့် စတင်ပါ၏။',
+  ),
+  DuaEntry(
+    title: 'အိမ်သို့ ဝင်သောအခါ ဖတ်ရန် ဒုအာ',
+    reference: 'Sunan Abi Dawud 5096; Hisn al-Muslim 18',
+    arabic: 'بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا',
+    transliteration: 'Bismillahi walajna, wa bismillahi kharajna, wa alallahi rabbina tawakkalna.',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်၏ နာမတော်ဖြင့် ဝင်ပါ၏။ အရှင်၏ နာမတော်ဖြင့် ထွက်ပါ၏။ ကျွန်ုပ်တို့၏ အရှင် အလ္လာဟ်အပေါ် ယုံကြည်အားကိုးပါ၏။',
+  ),
+  DuaEntry(
+    title: 'ယာဉ်စီးသောအခါ ဖတ်ရန် ဒုအာ',
+    reference: 'Qur’an 43:13–14; Sahih Muslim 1342',
+    arabic: 'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ',
+    transliteration: 'Subhanalladhi sakhkhara lana hadha wa ma kunna lahu muqrinin. Wa inna ila rabbina lamunqalibun.',
+    meaning: 'ဤယာဉ်ကို ကျွန်ုပ်တို့အတွက် အုပ်စိုးအသုံးပြုနိုင်စေတော်မူသော အရှင်သည် သန့်ရှင်းမြင့်မြတ်တော်မူပါ၏။ ကျွန်ုပ်တို့သည် မိမိတို့၏ အရှင်ထံသို့ ပြန်လည်ရောက်ရှိကြရမည် ဖြစ်ပါ၏။',
+  ),
+  DuaEntry(
+    title: 'စိတ်ပူပန်မှုနှင့် ဒုက္ခရောက်ချိန် ဖတ်ရန် ဒုအာ',
+    reference: 'Sahih al-Bukhari 6345',
+    arabic: 'لَا إِلَٰهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَالْأَرْضِ، وَرَبُّ الْعَرْشِ الْعَظِيمِ',
+    transliteration: 'La ilaha illallahul-Azimul-Halim. La ilaha illallahu Rabbus-samawati wal-ardi wa Rabbul-Arshil-Azim.',
+    meaning: 'ကြီးမြတ်တော်မူပြီး သည်းခံတော်မူသော အလ္လာဟ်မှအပ ကိုးကွယ်ရာမရှိပါ။ မိုးကောင်းကင်များနှင့် မြေကြီး၏ အရှင်၊ ကြီးမြတ်သော အရ်ရှ်၏ အရှင်မှအပ ကိုးကွယ်ရာမရှိပါ။',
+  ),
+  DuaEntry(
+    title: 'ဒေါသထွက်သောအခါ ဖတ်ရန် ဒုအာ',
+    reference: 'Sahih al-Bukhari 6115; Sahih Muslim 2610',
+    arabic: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
+    transliteration: 'Audhu billahi minash-shaytanir-rajim.',
+    meaning: 'ကျောက်ခဲနှင့် ပစ်ပယ်ခံထားရသော ရှိုင်သွာန်၏ ဘေးမှ အလ္လာဟ်အရှင်မြတ်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    title: 'အဝတ်အစားအသစ် ဝတ်ဆင်သောအခါ ဖတ်ရန် ဒုအာ',
+    reference: 'Sunan Abi Dawud 4020; Jami at-Tirmidhi 1767',
+    arabic: 'اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ كَسَوْتَنِيهِ، أَسْأَلُكَ خَيْرَهُ وَخَيْرَ مَا صُنِعَ لَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا صُنِعَ لَهُ',
+    transliteration: 'Allahumma lakal-hamdu anta kasawtanihi, asaluka khayrahu wa khayra ma suni-a lahu, wa audhu bika min sharrihi wa sharri ma suni-a lah.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ ဤအဝတ်ကို ဝတ်ဆင်စေတော်မူသော အရှင်အတွက်သာ ချီးမွမ်းခြင်းအပေါင်း ရှိပါ၏။ ၎င်း၏ ကောင်းကျိုးနှင့် ၎င်းအတွက် ရည်ရွယ်ထားသော ကောင်းကျိုးကို တောင်းခံပြီး ၎င်း၏ မကောင်းမှုမှ အရှင့်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    title: 'မိုးရွာသောအခါ ဖတ်ရန် ဒုအာ',
+    reference: 'Sahih al-Bukhari 1032',
+    arabic: 'اللَّهُمَّ صَيِّبًا نَافِعًا',
+    transliteration: 'Allahumma sayyiban nafi-an.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အကျိုးပြုသော မိုးကို ရွာသွန်းစေတော်မူပါ။',
+  ),
+  DuaEntry(
+    title: 'နှာချေပြီးနောက် ဖတ်ရန် ဒုအာ',
+    reference: 'Sahih al-Bukhari; Hisn al-Muslim 188',
+    arabic: 'الْحَمْدُ لِلَّهِ',
+    transliteration: 'Alhamdulillah.',
+    meaning: 'ချီးမွမ်းခြင်းအပေါင်းသည် အလ္လာဟ်အရှင်မြတ်အတွက်သာ ဖြစ်ပါ၏။',
+  ),
+  DuaEntry(
+    title: 'အခြားသူ နှာချေပြီး “Alhamdulillah” ပြောသောအခါ',
+    reference: 'Sahih al-Bukhari; Hisn al-Muslim 188',
+    arabic: 'يَرْحَمُكَ اللَّهُ',
+    transliteration: 'Yarhamukallah.',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်သည် သင့်အား ကရုဏာတော်ထားတော်မူပါစေ။',
+  ),
+  DuaEntry(
+    title: 'နှာချေပြီးနောက် ဆုတောင်းပေးသူကို ပြန်ဖြေရန်',
+    reference: 'Sahih al-Bukhari; Hisn al-Muslim 188',
+    arabic: 'يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ',
+    transliteration: 'Yahdikumullahu wa yuslihu balakum.',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်သည် သင့်တို့အား လမ်းမှန်ညွှန်ပြပြီး သင့်တို့၏ အခြေအနေကို ကောင်းမွန်စေတော်မူပါစေ။',
+  ),
+
 ];
 
 const List<DuaEntry> hadithDuas = [
@@ -603,6 +691,10 @@ class _MentorHomeState extends State<MentorHome> {
   int? hifzPage;
   bool tasksLoaded = false;
   bool showQiblaFromMore = false;
+  bool showHijriCalendarFromMore = false;
+  bool showDuaSearch = false;
+  final TextEditingController duaSearchController = TextEditingController();
+  int hijriMonthOffset = 0;
   bool zakatHawlCompleted = false;
   final Map<String, TextEditingController> zakatInputs = {
     'cash': TextEditingController(),
@@ -708,6 +800,7 @@ class _MentorHomeState extends State<MentorHome> {
     for (final controller in zakatInputs.values) {
       controller.dispose();
     }
+    duaSearchController.dispose();
     super.dispose();
   }
 
@@ -879,7 +972,11 @@ class _MentorHomeState extends State<MentorHome> {
             zakatPage(),
             duaPage(),
             dailyTasksPage(),
-            showQiblaFromMore ? qiblaPage() : morePage(),
+            showQiblaFromMore
+                ? qiblaPage()
+                : showHijriCalendarFromMore
+                    ? hijriCalendarPage()
+                    : morePage(),
           ],
         ),
       ),
@@ -889,6 +986,7 @@ class _MentorHomeState extends State<MentorHome> {
           setState(() {
             selectedIndex = index;
             showQiblaFromMore = false;
+            showHijriCalendarFromMore = false;
           });
         },
         backgroundColor: Colors.white,
@@ -1246,6 +1344,22 @@ class _MentorHomeState extends State<MentorHome> {
               DateFormat('EEEE, dd MMMM yyyy').format(now),
               style: const TextStyle(color: Colors.grey),
             ),
+            const SizedBox(height: 7),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+              decoration: BoxDecoration(
+                color: const Color(0xFFEAF2ED),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                const Icon(Icons.calendar_month, color: emerald, size: 17),
+                const SizedBox(width: 8),
+                Text(
+                  'Hijri: ${HijriCalendar.fromDate(now).toFormat("dd MMMM yyyy") } AH',
+                  style: const TextStyle(color: emerald, fontWeight: FontWeight.w600, fontSize: 13),
+                ),
+              ]),
+            ),
             const SizedBox(height: 22),
             Container(
               width: double.infinity,
@@ -1447,8 +1561,93 @@ class _MentorHomeState extends State<MentorHome> {
         const Text('More', style: TextStyle(color: emerald, fontSize: 25, fontWeight: FontWeight.bold)),
         const SizedBox(height: 18),
         _moreTile('Qibla Direction', 'Compass and direction to the Kaaba', Icons.explore_outlined, () {
-          setState(() => showQiblaFromMore = true);
+          setState(() { showQiblaFromMore = true; showHijriCalendarFromMore = false; });
         }),
+        _moreTile('Hijri Calendar', 'Islamic date and Hijri month view', Icons.calendar_month_outlined, () {
+          setState(() { showHijriCalendarFromMore = true; showQiblaFromMore = false; hijriMonthOffset = 0; });
+        }),
+      ],
+    );
+  }
+
+
+  Widget hijriCalendarPage() {
+    final todayHijri = HijriCalendar.now();
+    var targetYear = todayHijri.hYear;
+    var targetMonth = todayHijri.hMonth + hijriMonthOffset;
+    while (targetMonth > 12) { targetMonth -= 12; targetYear++; }
+    while (targetMonth < 1) { targetMonth += 12; targetYear--; }
+    final monthDate = HijriCalendar();
+    monthDate.hYear = targetYear;
+    monthDate.hMonth = targetMonth;
+    monthDate.hDay = 1;
+    final monthLength = monthDate.lengthOfMonth;
+    final firstGregorian = monthDate.hijriToGregorian(targetYear, targetMonth, 1);
+    final leadingBlanks = firstGregorian.weekday - 1;
+    final monthName = monthDate.getLongMonthName();
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 10, 16, 12),
+          child: Row(children: [
+            IconButton(
+              onPressed: () => setState(() => showHijriCalendarFromMore = false),
+              icon: const Icon(Icons.arrow_back, color: emerald),
+            ),
+            const Expanded(child: Text('Hijri Calendar', style: TextStyle(color: emerald, fontSize: 21, fontWeight: FontWeight.bold))),
+            IconButton(onPressed: () => setState(() => hijriMonthOffset--), icon: const Icon(Icons.chevron_left, color: emerald)),
+            IconButton(onPressed: () => setState(() => hijriMonthOffset++), icon: const Icon(Icons.chevron_right, color: emerald)),
+          ]),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(colors: [emerald, Color(0xFF087F5B)]),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Column(children: [
+              Text('$monthName $targetYear AH', style: const TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 7),
+              Text('Today • ${todayHijri.hDay} ${todayHijri.getLongMonthName()} ${todayHijri.hYear} AH', style: const TextStyle(color: Colors.white70, fontSize: 13)),
+            ]),
+          ),
+        ),
+        const SizedBox(height: 18),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Row(children: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d) => Expanded(child: Center(child: Text(d, style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 12))))).toList()),
+        ),
+        const SizedBox(height: 8),
+        Expanded(
+          child: GridView.builder(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 18),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 7, childAspectRatio: 0.9),
+            itemCount: 42,
+            itemBuilder: (context, index) {
+              final day = index - leadingBlanks + 1;
+              if (day < 1 || day > monthLength) return const SizedBox.shrink();
+              final isToday = targetYear == todayHijri.hYear && targetMonth == todayHijri.hMonth && day == todayHijri.hDay;
+              return Container(
+                margin: const EdgeInsets.all(3),
+                decoration: BoxDecoration(
+                  color: isToday ? emerald : Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: isToday ? emerald : const Color(0xFFE5ECE7)),
+                ),
+                alignment: Alignment.center,
+                child: Text('$day', style: TextStyle(color: isToday ? Colors.white : emerald, fontWeight: isToday ? FontWeight.bold : FontWeight.w500, fontSize: 15)),
+              );
+            },
+          ),
+        ),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(16, 0, 16, 14),
+          child: Text('Hijri date may differ by one day depending on local moon sighting.', textAlign: TextAlign.center, style: TextStyle(color: Colors.grey, fontSize: 11)),
+        ),
       ],
     );
   }
@@ -1853,6 +2052,7 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   Widget duaPage() {
+    if (showDuaSearch) return duaSearchPage();
     if (showKalimahs) {
       if (selectedKalimah == null) {
         return Column(
@@ -1928,6 +2128,7 @@ class _MentorHomeState extends State<MentorHome> {
                 const Expanded(
                   child: Text('Dua', style: TextStyle(color: emerald, fontSize: 27, fontWeight: FontWeight.bold)),
                 ),
+                IconButton(onPressed: () => setState(() { showDuaSearch = true; duaSearchController.clear(); }), icon: const Icon(Icons.search, color: emerald)),
                 _arabicFontSelector(),
               ],
             ),
@@ -1995,6 +2196,7 @@ class _MentorHomeState extends State<MentorHome> {
                   style: const TextStyle(color: emerald, fontSize: 22, fontWeight: FontWeight.bold),
                 ),
               ),
+              IconButton(onPressed: () => setState(() { showDuaSearch = true; duaSearchController.clear(); }), icon: const Icon(Icons.search, color: emerald)),
               _arabicFontSelector(),
             ],
           ),
@@ -2009,6 +2211,65 @@ class _MentorHomeState extends State<MentorHome> {
         ),
       ],
     );
+  }
+
+
+  Widget duaSearchPage() {
+    final query = duaSearchController.text.trim().toLowerCase();
+    final all = <MapEntry<String, DuaEntry>>[
+      ...masnoonDuas.map((d) => MapEntry('Masnoon Dua', d)),
+      ...rabbanaDuas.map((d) => MapEntry('Rabbana Dua', d)),
+      ...hadithDuas.map((d) => MapEntry('Hadith Dua', d)),
+    ];
+    final results = query.isEmpty ? <MapEntry<String, DuaEntry>>[] : all.where((entry) {
+      final d = entry.value;
+      return entry.key.toLowerCase().contains(query) || d.title.toLowerCase().contains(query) ||
+          d.arabic.toLowerCase().contains(query) || d.transliteration.toLowerCase().contains(query) ||
+          d.meaning.toLowerCase().contains(query);
+    }).toList();
+
+    return Column(children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(10, 10, 16, 12),
+        child: Row(children: [
+          IconButton(onPressed: () => setState(() => showDuaSearch = false), icon: const Icon(Icons.arrow_back, color: emerald)),
+          const Expanded(child: Text('Search Dua', style: TextStyle(color: emerald, fontSize: 21, fontWeight: FontWeight.bold))),
+          _arabicFontSelector(),
+        ]),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        child: TextField(
+          controller: duaSearchController,
+          autofocus: true,
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+            hintText: 'ဒုအာအမည်၊ အာရဗီ၊ အသံထွက်၊ အဓိပ္ပာယ် ရှာရန်',
+            prefixIcon: const Icon(Icons.search, color: emerald),
+            suffixIcon: IconButton(icon: const Icon(Icons.clear), onPressed: () { duaSearchController.clear(); setState(() {}); }),
+            filled: true,
+            fillColor: Colors.white,
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: const BorderSide(color: Color(0xFFE5ECE7))),
+            enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: const BorderSide(color: Color(0xFFE5ECE7))),
+          ),
+        ),
+      ),
+      Expanded(
+        child: query.isEmpty
+            ? const Center(child: Text('ရှာဖွေရန် စာရိုက်ထည့်ပါ။', style: TextStyle(color: Colors.grey)))
+            : results.isEmpty
+                ? const Center(child: Text('ဒုအာ မတွေ့ပါ။', style: TextStyle(color: Colors.grey)))
+                : ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                    itemCount: results.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    itemBuilder: (context, index) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Padding(padding: const EdgeInsets.only(left: 4, bottom: 5), child: Text(results[index].key, style: const TextStyle(color: gold, fontSize: 12, fontWeight: FontWeight.bold))),
+                      _duaEntryCard(results[index].value, index + 1),
+                    ]),
+                  ),
+      ),
+    ]);
   }
 
   Widget _duaCategoryCard({
@@ -2065,7 +2326,7 @@ class _MentorHomeState extends State<MentorHome> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Dua $number', style: const TextStyle(color: gold, fontSize: 12, fontWeight: FontWeight.bold)),
+          Text(dua.title.isNotEmpty ? dua.title : 'Dua $number', style: const TextStyle(color: gold, fontSize: 13, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
           Directionality(
             textDirection: ui.TextDirection.rtl,
@@ -2083,6 +2344,10 @@ class _MentorHomeState extends State<MentorHome> {
           const Text('မြန်မာအဓိပ္ပာယ်', style: TextStyle(color: emerald, fontSize: 12, fontWeight: FontWeight.bold)),
           const SizedBox(height: 5),
           Text(dua.meaning, style: const TextStyle(fontSize: 14, height: 1.8, color: Colors.black87)),
+          if (dua.reference.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text('ရင်းမြစ်: ${dua.reference}', style: const TextStyle(fontSize: 11, color: Colors.black54, height: 1.5)),
+          ],
         ],
       ),
     );
