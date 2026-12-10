@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:adhan/adhan.dart';
 import 'package:geolocator/geolocator.dart';
@@ -993,7 +994,7 @@ class _MentorHomeState extends State<MentorHome> {
           Text('Dua $number', style: const TextStyle(color: gold, fontSize: 12, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
           Directionality(
-            textDirection: TextDirection.rtl,
+            textDirection: ui.TextDirection.rtl,
             child: Text(
               dua.arabic,
               textAlign: TextAlign.center,
