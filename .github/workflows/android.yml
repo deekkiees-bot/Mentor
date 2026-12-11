@@ -16,7 +16,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,53 +29,35 @@ jobs:
           cache: true
 
       - name: Create Android Folder
+        run: flutter create . --org com.mentor --project-name mentor --platforms android
+
+      - name: Download Amiri Arabic Font
         run: |
-          flutter create . --org com.mentor --project-name mentor --platforms android
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Add Android platform files"
-          else
-            echo "No new files to commit"
-          fi
-
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
-
-      - name: Download Arabic Fonts
-        run: |
-          mkdir -p assets/fonts/licenses
-
-          curl -fL --retry 3 "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf" -o assets/fonts/Amiri-Regular.ttf
-          curl -fL --retry 3 "https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf" -o assets/fonts/NotoNaskhArabic.ttf
-          curl -fL --retry 3 "https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabicui/NotoNaskhArabicUI%5Bwght%5D.ttf" -o assets/fonts/NotoNaskhArabicUI.ttf
-          curl -fL --retry 3 "https://raw.githubusercontent.com/google/fonts/main/ofl/notokufiarabic/NotoKufiArabic%5Bwght%5D.ttf" -o assets/fonts/NotoKufiArabic.ttf
-          curl -fL --retry 3 "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf" -o assets/fonts/Cairo.ttf
-          curl -fL --retry 3 "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf" -o assets/fonts/NotoSansArabic.ttf
-
-          for family in amiri notonaskharabic notonaskharabicui notokufiarabic cairo notosansarabic; do
-            curl -fL --retry 3 "https://raw.githubusercontent.com/google/fonts/main/ofl/${family}/OFL.txt" -o "assets/fonts/licenses/${family}-OFL.txt"
-          done
-
+          mkdir -p assets/fonts
+          curl -fL --retry 3 \
+            https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf \
+            -o assets/fonts/Amiri-Regular.ttf
+          curl -fL --retry 3 \
+            https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/OFL.txt \
+            -o assets/fonts/OFL-Amiri.txt
           test -s assets/fonts/Amiri-Regular.ttf
-          test -s assets/fonts/NotoNaskhArabic.ttf
-          test -s assets/fonts/NotoNaskhArabicUI.ttf
-          test -s assets/fonts/NotoKufiArabic.ttf
-          test -s assets/fonts/Cairo.ttf
-          test -s assets/fonts/NotoSansArabic.ttf
-          test -s assets/fonts/licenses/amiri-OFL.txt
-          test -s assets/fonts/licenses/notonaskharabic-OFL.txt
-          test -s assets/fonts/licenses/notonaskharabicui-OFL.txt
-          test -s assets/fonts/licenses/notokufiarabic-OFL.txt
-          test -s assets/fonts/licenses/cairo-OFL.txt
-          test -s assets/fonts/licenses/notosansarabic-OFL.txt
 
       - name: Install Packages
         run: flutter pub get
+
+      - name: Commit Android Platform Files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add android
+          if ! git diff --cached --quiet; then
+            git commit -m "Add Android platform files"
+          else
+            echo "Android platform files are already up to date"
+          fi
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
 
       - name: Build APK
         run: flutter build apk --release
