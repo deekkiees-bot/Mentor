@@ -2247,7 +2247,7 @@ class _MentorHomeState extends State<MentorHome> {
             const SizedBox(height: 12),
             Row(
               children: [
-                const Expanded(
+                Expanded(
                   child: Text('Dua', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 27, fontWeight: FontWeight.bold)),
                 ),
                 IconButton(onPressed: () => setState(() { showDuaSearch = true; duaSearchController.clear(); }), icon: Icon(Icons.search, color: Theme.of(context).colorScheme.primary)),
