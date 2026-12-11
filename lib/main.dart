@@ -58,7 +58,7 @@ const List<KalimahEntry> kalimahs = [
     title: 'ကလိမာဟ် ရှဟာဒတ်',
     arabic: 'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
     transliteration: 'Ash-hadu an la ilaha illallahu wahdahu la sharika lahu wa ash-hadu anna Muhammadan abduhu wa rasuluh.',
-    meaning: 'အလ္လာဟ်အရှင်မြတ်တစ်ပါးတည်းမှအပ ကိုးကွယ်ရာအရှင် မရှိကြောင်း၊ အရှင်၌ မိတ်ဖက်မရှိကြောင်း သက်သေခံပါ၏။ မုဟမ္မဒ် ﷺ သည် အရှင်၏ကျွန်နှင့် ရစူလ်တမန်တော်ဖြစ်ကြောင်းလည်း သက်သေခံပါ၏။',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်မှအပ အခြားကိုးကွယ်ထိုက်သောအရှင် မရှိကြောင်း ကျွန်ုပ် သက်သေခံပါ၏။ မုဟမ္မဒ် ﷺ သည် အရှင်မြတ်၏ ကျွန်တော်နှင့် ရစူလ်တမန်တော် ဖြစ်တော်မူကြောင်းလည်း သက်သေခံပါ၏။',
   ),
   KalimahEntry(
     title: 'ကလိမာဟ် တမ်ဂျီးဒ်',
@@ -70,13 +70,13 @@ const List<KalimahEntry> kalimahs = [
     title: 'ကလိမာဟ် သောင်ဟီးဒ်',
     arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا ذُو الْجَلَالِ وَالْإِكْرَامِ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
     transliteration: 'La ilaha illallahu wahdahu la sharika lah. Lahul-mulku wa lahul-hamd. Yuhyi wa yumit, wa huwa hayyun la yamutu abadan abada. Dhul-jalali wal-ikram. Biyadihil-khayr, wa huwa ala kulli shay-in qadir.',
-    meaning: 'အလ္လာဟ်အရှင်မြတ်တစ်ပါးတည်းမှအပ ကိုးကွယ်ရာမရှိပါ။ အရှင်၌ မိတ်ဖက်မရှိပါ။ အုပ်စိုးမှုနှင့် ချီးမွမ်းခြင်းအပေါင်းသည် အရှင်အတွက်သာ ဖြစ်ပါ၏။ အရှင်သည် အသက်ပေးတော်မူပြီး သေစေတော်မူပါ၏။ အရှင်သည် မည်သည့်အခါမျှ သေဆုံးခြင်းမရှိသော အသက်ရှင်တော်မူသည့်အရှင် ဖြစ်ပါ၏။ ဂုဏ်ကျက်သရေနှင့် ရိုသေလေးစားမှုကို ပိုင်ဆိုင်တော်မူသောအရှင် ဖြစ်ပြီး ကောင်းမှုအပေါင်းသည် အရှင်၏လက်တော်၌ ရှိပါ၏။ အရှင်သည် အရာခပ်သိမ်းကို စွမ်းဆောင်နိုင်တော်မူပါ၏။',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်မှအပ အခြားကိုးကွယ်ထိုက်သောအရှင် မရှိပါ။ အရှင်မြတ်သည် တစ်ပါးတည်းဖြစ်ပြီး မိတ်ဖက်မရှိပါ။ အုပ်စိုးမှုအပေါင်းနှင့် ချီးမွမ်းခြင်းအပေါင်းသည် အရှင်မြတ်အတွက်သာ ဖြစ်ပါသည်။ အရှင်မြတ်သည် အသက်ပေးတော်မူပြီး သေစေတော်မူပါသည်။ ကောင်းမြတ်မှုအပေါင်းသည် အရှင်မြတ်၏ လက်တော်၌ရှိပြီး အရှင်မြတ်သည် အရာခပ်သိမ်းအပေါ် စွမ်းဆောင်နိုင်တော်မူပါသည်။',
   ),
   KalimahEntry(
     title: 'ကလိမာဟ် ရဒ်ဒေကုဖ်ရ်',
     arabic: 'اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا وَأَسْلَمْتُ وَأَقُولُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
     transliteration: 'Allahumma inni audhu bika min an ushrika bika shay-an wa ana alamu bih, wa astaghfiruka lima la alamu bih. Tubtu anhu wa tabarra-tu minal-kufri wash-shirki wal-kidhibi wal-ghibati wal-bidati wan-namimati wal-fawahishi wal-buhtani wal-maasi kulliha, wa aslamtu wa aqulu la ilaha illallahu Muhammadur Rasulullah.',
-    meaning: 'အို အလ္လာဟ်အရှင်၊ သိလျက်နှင့် အရှင်နှင့် တစ်စုံတစ်ရာကို တွဲဖက်ကိုးကွယ်မိခြင်းမှ အရှင့်ထံ ခိုလှုံပါ၏။ မသိဘဲ ပြုမိသောအရာများအတွက်လည်း ခွင့်လွှတ်တော်မူရန် တောင်းခံပါ၏။ ကုဖ်ရ်၊ ရှိရ်က်၊ မုသား၊ နောက်ကွယ်တွင် မကောင်းပြောခြင်း၊ မိမိစိတ်ကြိုက် ဘာသာရေးအသစ်ထည့်သွင်းခြင်း၊ အတင်းအဖျင်း၊ မကောင်းမှုနှင့် အပြစ်များအားလုံးမှ နောင်တရကင်းရှင်းပါ၏။ အစ္စလာမ်ကို လက်ခံပြီး အလ္လာဟ်မှအပ ကိုးကွယ်ရာမရှိ၊ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်၏ ရစူလ်ဖြစ်တော်မူကြောင်း ပြောဆိုပါ၏။',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ သိလျက်နှင့် အရှင်မြတ်နှင့် တစ်စုံတစ်ရာကို တွဲဖက်ကိုးကွယ်မိခြင်းမှ အရှင့်ထံ ခိုလှုံပါ၏။ မသိဘဲ ပြုမိသောအရာများအတွက်လည်း ခွင့်လွှတ်တော်မူရန် တောင်းခံပါ၏။ ကုဖ်ရ်၊ ရှိရ်က်၊ မုသား၊ နောက်ကွယ်တွင် မကောင်းပြောခြင်း၊ ဘိဒ်အဟ်၊ အတင်းအဖျင်း၊ မဖွယ်မရာအမှုများ၊ မဟုတ်မမှန်စွပ်စွဲခြင်းနှင့် အပြစ်များအားလုံးမှ နောင်တရ၍ ကင်းရှင်းပါ၏။ အစ္စလာမ်ကို လက်ခံယုံကြည်ပြီး အလ္လာဟ်မှအပ ကိုးကွယ်ထိုက်သောအရှင် မရှိ၊ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်အရှင်မြတ်၏ ရစူလ်ဖြစ်တော်မူကြောင်း ပြောဆိုပါ၏။',
   ),
   KalimahEntry(
     title: 'အီမာန် မုဂျ်မလ်',
@@ -1738,41 +1738,47 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   Widget namazGuidePage() {
-    final rows = <List<String>>[
-      ['Fajr', '2 Sunnah Muakkadah', '2 Fard', '—', '—'],
-      ['Dhuhr', '4 Sunnah Muakkadah', '4 Fard', '2 Sunnah', '—'],
-      ['Asr', '4 Sunnah Ghair Muakkadah', '4 Fard', '—', '—'],
-      ['Maghrib', '—', '3 Fard', '2 Sunnah', '—'],
-      ['Isha', '4 Sunnah Ghair Muakkadah', '4 Fard', '2 Sunnah', '3 Witr Wajib'],
-    ];
-    return ListView(padding: const EdgeInsets.all(16), children: [
-      Row(children: [
-        IconButton(onPressed: () => setState(() => showNamazFromMore = false), icon: const Icon(Icons.arrow_back)),
-        const Text('Namaz', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-      ]),
-      const SizedBox(height: 8),
-      const Text('Hanafi • နေ့စဉ် နမားဇ် ရကအတ်ဇယား', style: TextStyle(color: Colors.grey)),
-      const SizedBox(height: 12),
-      SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Table(
-          defaultColumnWidth: const IntrinsicColumnWidth(),
-          border: TableBorder.all(color: const Color(0xFFD8D0C0)),
-          children: [
-            const TableRow(decoration: BoxDecoration(color: Color(0xFFEDE4D1)), children: [
-              Padding(padding: EdgeInsets.all(9), child: Text('နမားဇ်', style: TextStyle(fontWeight: FontWeight.bold))),
-              Padding(padding: EdgeInsets.all(9), child: Text('အရင်စွန္နသ်', style: TextStyle(fontWeight: FontWeight.bold))),
-              Padding(padding: EdgeInsets.all(9), child: Text('ဖရဇ်', style: TextStyle(fontWeight: FontWeight.bold))),
-              Padding(padding: EdgeInsets.all(9), child: Text('နောက်စွန္နသ်', style: TextStyle(fontWeight: FontWeight.bold))),
-              Padding(padding: EdgeInsets.all(9), child: Text('ဝိသ်ရ်', style: TextStyle(fontWeight: FontWeight.bold))),
-            ]),
-            ...rows.map((r) => TableRow(children: r.map((v) => Padding(padding: const EdgeInsets.all(9), child: Text(v))).toList())),
-          ],
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 20, 8),
+          child: Row(children: [
+            IconButton(
+              onPressed: () => setState(() => showNamazFromMore = false),
+              icon: const Icon(Icons.arrow_back),
+            ),
+            const Expanded(
+              child: Text('Namaz', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+            ),
+          ]),
         ),
-      ),
-      const SizedBox(height: 12),
-      const Text('ဤဇယားသည် ဟနဖီ မဇ်ဟဗ်အတွက် အထွေထွေ လမ်းညွှန်ဖြစ်သည်။ အချို့စွန္နသ် ရကအတ်များ၏ အဆင့်အတန်းနှင့် ဖတ်ပုံကို မိမိသင်ကြားသူထံ အတည်ပြုပါ။', style: TextStyle(fontSize: 12, color: Colors.grey)),
-    ]);
+        Expanded(
+          child: InteractiveViewer(
+            minScale: 1,
+            maxScale: 4,
+            child: Center(
+              child: Image.asset(
+                'assets/images/namaz_chart.webp',
+                fit: BoxFit.contain,
+                width: double.infinity,
+                errorBuilder: (context, error, stackTrace) => const Padding(
+                  padding: EdgeInsets.all(24),
+                  child: Text('Namaz ဇယားပုံကို ဖွင့်မရပါ။ assets ဖိုင်ကို စစ်ဆေးပါ။'),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(16, 8, 16, 12),
+          child: Text(
+            'မူရင်း Namaz ဇယားပုံဖြစ်ပြီး ပုံကို ချဲ့ကြည့်နိုင်ပါသည်။',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 12, color: Colors.grey),
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _moreTile(String title, String subtitle, IconData icon, VoidCallback onTap) {
@@ -2225,7 +2231,25 @@ class _MentorHomeState extends State<MentorHome> {
           width: double.infinity, padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: Theme.of(context).colorScheme.outlineVariant)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Directionality(textDirection: ui.TextDirection.rtl, child: Text(item.arabic, textAlign: TextAlign.center, style: TextStyle(fontSize: 30, height: 2.35, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w400, fontFamily: arabicFontFamily))),
+            Text('မူရင်း PDF အတိုင်း', textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 13, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: InteractiveViewer(
+                minScale: 1,
+                maxScale: 4,
+                child: Image.asset(
+                  'assets/images/kalimah/page-${selectedKalimah! + 1}.png',
+                  width: double.infinity,
+                  fit: BoxFit.contain,
+                  filterQuality: FilterQuality.high,
+                  errorBuilder: (context, error, stackTrace) => const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: Text('PDF စာမျက်နှာကို ဖွင့်မရပါ။ assets ဖိုင်များကို စစ်ဆေးပါ။'),
+                  ),
+                ),
+              ),
+            ),
             const SizedBox(height: 22),
             Text('အသံထွက်', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 13, fontWeight: FontWeight.bold)),
             const SizedBox(height: 7),
