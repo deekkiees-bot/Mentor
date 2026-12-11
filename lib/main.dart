@@ -50,7 +50,7 @@ class KalimahEntry {
 const List<KalimahEntry> kalimahs = [
   KalimahEntry(
     title: 'ကလိမာဟ် သွိုင်ယိဗာဟ်',
-    arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
+    arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُولُ اللّٰهِ',
     transliteration: 'La ilaha illallahu Muhammadur Rasulullah.',
     meaning: 'အလ္လာဟ်အရှင်မြတ်မှအပ အခြားကိုးကွယ်ရာအရှင် မရှိပါ။ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်အရှင်မြတ်၏ ရစူလ်တမန်တော် ဖြစ်တော်မူပါသည်။',
   ),
@@ -638,18 +638,62 @@ const List<DuaEntry> rabbanaDuas = [
   ),
 ];
 
+final ValueNotifier<ThemeMode> mentorThemeMode = ValueNotifier<ThemeMode>(ThemeMode.light);
+
 class MentorApp extends StatelessWidget {
   const MentorApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'MENTOR',
-      themeMode: ThemeMode.system,
-      theme: ThemeData(useMaterial3: true, brightness: Brightness.light, scaffoldBackgroundColor: const Color(0xFFF5EEDC), colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF754447), brightness: Brightness.light)),
-      darkTheme: ThemeData(useMaterial3: true, brightness: Brightness.dark, scaffoldBackgroundColor: const Color(0xFF202B29), colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFB99A68), brightness: Brightness.dark)),
-      home: const MentorHome(),
+    final lightColors = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF075B45),
+      brightness: Brightness.light,
+    ).copyWith(
+      primary: const Color(0xFF075B45),
+      secondary: const Color(0xFF8B5E3C),
+      surface: const Color(0xFFFFFBF7),
+      onSurface: const Color(0xFF352B29),
+      outlineVariant: const Color(0xFFE5D9D2),
+    );
+    final darkColors = ColorScheme.fromSeed(
+      seedColor: const Color(0xFFE0C078),
+      brightness: Brightness.dark,
+    ).copyWith(
+      primary: const Color(0xFFE0C078),
+      secondary: const Color(0xFFB9D7C8),
+      surface: const Color(0xFF263631),
+      onSurface: const Color(0xFFF2E6C8),
+      outlineVariant: const Color(0xFF4B6258),
+    );
+
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: mentorThemeMode,
+      builder: (context, mode, _) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'MENTOR',
+        themeMode: mode,
+        theme: ThemeData(
+          useMaterial3: true,
+          colorScheme: lightColors,
+          scaffoldBackgroundColor: const Color(0xFFF5EEDC),
+          navigationBarTheme: const NavigationBarThemeData(
+            backgroundColor: Color(0xFFFFFBF7),
+            indicatorColor: Color(0xFFE4EFE8),
+          ),
+          cardTheme: const CardThemeData(color: Color(0xFFFFFBF7)),
+        ),
+        darkTheme: ThemeData(
+          useMaterial3: true,
+          colorScheme: darkColors,
+          scaffoldBackgroundColor: const Color(0xFF1D2B26),
+          navigationBarTheme: const NavigationBarThemeData(
+            backgroundColor: Color(0xFF263631),
+            indicatorColor: Color(0xFF40594D),
+          ),
+          cardTheme: const CardThemeData(color: Color(0xFF263631)),
+        ),
+        home: const MentorHome(),
+      ),
     );
   }
 }
@@ -718,6 +762,19 @@ class _MentorHomeState extends State<MentorHome> {
     getLocation();
     loadTaskData();
     _loadHijriPreferences();
+    _loadThemePreference();
+  }
+
+  Future<void> _loadThemePreference() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString('mentor_theme_mode') ?? 'light';
+    mentorThemeMode.value = saved == 'dark' ? ThemeMode.dark : ThemeMode.light;
+  }
+
+  Future<void> _setDarkMode(bool enabled) async {
+    mentorThemeMode.value = enabled ? ThemeMode.dark : ThemeMode.light;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('mentor_theme_mode', enabled ? 'dark' : 'light');
   }
 
   void _recalculatePrayerTimesForDate() {
@@ -943,8 +1000,8 @@ class _MentorHomeState extends State<MentorHome> {
             showNamazFromMore = false;
           });
         },
-        backgroundColor: Colors.white,
-        indicatorColor: const Color(0xFFE5EFEA),
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        indicatorColor: Theme.of(context).colorScheme.secondaryContainer,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
@@ -1540,8 +1597,22 @@ class _MentorHomeState extends State<MentorHome> {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        const Text('More', style: TextStyle(color: emerald, fontSize: 25, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 18),
+        Text('More', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 25, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 12),
+        Card(
+          color: Theme.of(context).colorScheme.surface,
+          child: ValueListenableBuilder<ThemeMode>(
+            valueListenable: mentorThemeMode,
+            builder: (context, mode, _) => SwitchListTile(
+              secondary: Icon(mode == ThemeMode.dark ? Icons.dark_mode : Icons.light_mode, color: Theme.of(context).colorScheme.primary),
+              title: Text('Dark Mode', style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w600)),
+              subtitle: Text(mode == ThemeMode.dark ? 'Dark theme is enabled' : 'Light theme is enabled', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+              value: mode == ThemeMode.dark,
+              onChanged: _setDarkMode,
+            ),
+          ),
+        ),
+        const SizedBox(height: 14),
         _moreTile('Qibla Direction', 'Compass and direction to the Kaaba', Icons.explore_outlined, () {
           setState(() { showQiblaFromMore = true; showHijriCalendarFromMore = false; showNamazFromMore = false; });
         }),
@@ -1715,7 +1786,7 @@ class _MentorHomeState extends State<MentorHome> {
         leading: CircleAvatar(backgroundColor: const Color(0xFFEAF2ED), child: Icon(icon, color: emerald)),
         title: Text(title, style: const TextStyle(color: emerald, fontWeight: FontWeight.bold)),
         subtitle: Text(subtitle),
-        trailing: const Icon(Icons.chevron_right, color: gold),
+        trailing: Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.secondary),
       ),
     );
   }
@@ -1766,7 +1837,7 @@ class _MentorHomeState extends State<MentorHome> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFFE3EAE6))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [Icon(icon, color: emerald), const SizedBox(width: 9), Text(title, style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 16))]),
+        Row(children: [Icon(icon, color: emerald), const SizedBox(width: 9), Text(title, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold, fontSize: 16))]),
         const SizedBox(height: 13),
         ...children,
       ]),
@@ -2112,8 +2183,8 @@ class _MentorHomeState extends State<MentorHome> {
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
               child: Row(children: [
-                IconButton(onPressed: () => setState(() => showKalimahs = false), icon: const Icon(Icons.arrow_back, color: emerald)),
-                const Expanded(child: Text('7 Kalimahs', style: TextStyle(color: emerald, fontSize: 22, fontWeight: FontWeight.bold))),
+                IconButton(onPressed: () => setState(() => showKalimahs = false), icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary)),
+                Expanded(child: Text('7 Kalimahs', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 22, fontWeight: FontWeight.bold))),
               ]),
             ),
             Expanded(
@@ -2129,10 +2200,10 @@ class _MentorHomeState extends State<MentorHome> {
                     padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 19),
                     decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: Theme.of(context).colorScheme.outlineVariant)),
                     child: Row(children: [
-                      Container(width: 38, height: 38, alignment: Alignment.center, decoration: BoxDecoration(color: const Color(0xFFEAF2ED), borderRadius: BorderRadius.circular(12)), child: Text('${index + 1}', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 16))),
+                      Container(width: 38, height: 38, alignment: Alignment.center, decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(12)), child: Text('${index + 1}', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold, fontSize: 16))),
                       const SizedBox(width: 14),
-                      Expanded(child: Text(kalimahs[index].title, style: const TextStyle(color: emerald, fontSize: 15, fontWeight: FontWeight.bold))),
-                      const Icon(Icons.chevron_right, color: gold),
+                      Expanded(child: Text(kalimahs[index].title, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 15, fontWeight: FontWeight.bold))),
+                      Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.secondary),
                     ]),
                   ),
                 ),
@@ -2146,23 +2217,23 @@ class _MentorHomeState extends State<MentorHome> {
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
           child: Row(children: [
-            IconButton(onPressed: () => setState(() => selectedKalimah = null), icon: const Icon(Icons.arrow_back, color: emerald)),
-            Expanded(child: Text(item.title, style: const TextStyle(color: emerald, fontSize: 19, fontWeight: FontWeight.bold))),
+            IconButton(onPressed: () => setState(() => selectedKalimah = null), icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary)),
+            Expanded(child: Text(item.title, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 19, fontWeight: FontWeight.bold))),
           ]),
         ),
         Expanded(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(18, 8, 18, 28), child: Container(
           width: double.infinity, padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: Theme.of(context).colorScheme.outlineVariant)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Directionality(textDirection: ui.TextDirection.rtl, child: Text(item.arabic, textAlign: TextAlign.center, style: TextStyle(fontSize: 30, height: 2.25, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w500, fontFamily: arabicFontFamily, fontFamilyFallback: const ['Noto Naskh Arabic', 'serif']))),
+            Directionality(textDirection: ui.TextDirection.rtl, child: Text(item.arabic, textAlign: TextAlign.center, style: TextStyle(fontSize: 30, height: 2.35, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w400, fontFamily: arabicFontFamily))),
             const SizedBox(height: 22),
-            const Text('အသံထွက်', style: TextStyle(color: emerald, fontSize: 13, fontWeight: FontWeight.bold)),
+            Text('အသံထွက်', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 13, fontWeight: FontWeight.bold)),
             const SizedBox(height: 7),
-            Text(item.transliteration, style: const TextStyle(fontSize: 14, height: 1.8, color: Colors.black87)),
+            Text(item.transliteration, style: TextStyle(fontSize: 14, height: 1.8, color: Theme.of(context).colorScheme.onSurface)),
             const SizedBox(height: 18),
-            const Text('မြန်မာအဓိပ္ပာယ်', style: TextStyle(color: emerald, fontSize: 13, fontWeight: FontWeight.bold)),
+            Text('မြန်မာအဓိပ္ပာယ်', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 13, fontWeight: FontWeight.bold)),
             const SizedBox(height: 7),
-            Text(item.meaning, style: const TextStyle(fontSize: 14, height: 1.9, color: Colors.black87)),
+            Text(item.meaning, style: TextStyle(fontSize: 14, height: 1.9, color: Theme.of(context).colorScheme.onSurface)),
           ]),
         ))),
       ]);
@@ -2177,9 +2248,9 @@ class _MentorHomeState extends State<MentorHome> {
             Row(
               children: [
                 const Expanded(
-                  child: Text('Dua', style: TextStyle(color: emerald, fontSize: 27, fontWeight: FontWeight.bold)),
+                  child: Text('Dua', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 27, fontWeight: FontWeight.bold)),
                 ),
-                IconButton(onPressed: () => setState(() { showDuaSearch = true; duaSearchController.clear(); }), icon: const Icon(Icons.search, color: emerald)),
+                IconButton(onPressed: () => setState(() { showDuaSearch = true; duaSearchController.clear(); }), icon: Icon(Icons.search, color: Theme.of(context).colorScheme.primary)),
                   ],
             ),
             const SizedBox(height: 8),
@@ -2238,15 +2309,15 @@ class _MentorHomeState extends State<MentorHome> {
             children: [
               IconButton(
                 onPressed: () => setState(() => duaSection = -1),
-                icon: const Icon(Icons.arrow_back, color: emerald),
+                icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary),
               ),
               Expanded(
                 child: Text(
                   sectionTitle,
-                  style: const TextStyle(color: emerald, fontSize: 22, fontWeight: FontWeight.bold),
+                  style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 22, fontWeight: FontWeight.bold),
                 ),
               ),
-              IconButton(onPressed: () => setState(() { showDuaSearch = true; duaSearchController.clear(); }), icon: const Icon(Icons.search, color: emerald)),
+              IconButton(onPressed: () => setState(() { showDuaSearch = true; duaSearchController.clear(); }), icon: Icon(Icons.search, color: Theme.of(context).colorScheme.primary)),
               ],
           ),
         ),
@@ -2281,8 +2352,8 @@ class _MentorHomeState extends State<MentorHome> {
       Padding(
         padding: const EdgeInsets.fromLTRB(10, 10, 16, 12),
         child: Row(children: [
-          IconButton(onPressed: () => setState(() => showDuaSearch = false), icon: const Icon(Icons.arrow_back, color: emerald)),
-          const Expanded(child: Text('Search Dua', style: TextStyle(color: emerald, fontSize: 21, fontWeight: FontWeight.bold))),
+          IconButton(onPressed: () => setState(() => showDuaSearch = false), icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary)),
+          Expanded(child: Text('Search Dua', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 21, fontWeight: FontWeight.bold))),
         ]),
       ),
       Padding(
@@ -2293,12 +2364,12 @@ class _MentorHomeState extends State<MentorHome> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             hintText: 'ဒုအာအမည်၊ အာရဗီ၊ အသံထွက်၊ အဓိပ္ပာယ် ရှာရန်',
-            prefixIcon: const Icon(Icons.search, color: emerald),
-            suffixIcon: IconButton(icon: const Icon(Icons.clear), onPressed: () { duaSearchController.clear(); setState(() {}); }),
+            prefixIcon: Icon(Icons.search, color: Theme.of(context).colorScheme.primary),
+            suffixIcon: IconButton(icon: Icon(Icons.clear, color: Theme.of(context).colorScheme.primary), onPressed: () { duaSearchController.clear(); setState(() {}); }),
             filled: true,
-            fillColor: Colors.white,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: const BorderSide(color: Color(0xFFE5ECE7))),
-            enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: const BorderSide(color: Color(0xFFE5ECE7))),
+            fillColor: Theme.of(context).colorScheme.surface,
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
+            enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
           ),
         ),
       ),
@@ -2312,7 +2383,7 @@ class _MentorHomeState extends State<MentorHome> {
                     itemCount: results.length,
                     separatorBuilder: (_, __) => const SizedBox(height: 12),
                     itemBuilder: (context, index) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Padding(padding: const EdgeInsets.only(left: 4, bottom: 5), child: Text(results[index].key, style: const TextStyle(color: gold, fontSize: 12, fontWeight: FontWeight.bold))),
+                      Padding(padding: const EdgeInsets.only(left: 4, bottom: 5), child: Text(results[index].key, style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontSize: 12, fontWeight: FontWeight.bold))),
                       _duaEntryCard(results[index].value, index + 1),
                     ]),
                   ),
@@ -2341,21 +2412,21 @@ class _MentorHomeState extends State<MentorHome> {
           children: [
             Container(
               width: 54, height: 54,
-              decoration: BoxDecoration(color: const Color(0xFFEAF2ED), borderRadius: BorderRadius.circular(16)),
-              child: Icon(icon, color: emerald, size: 29),
+              decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(16)),
+              child: Icon(icon, color: Theme.of(context).colorScheme.primary, size: 29),
             ),
             const SizedBox(width: 15),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: const TextStyle(color: emerald, fontSize: 17, fontWeight: FontWeight.bold)),
+                  Text(title, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 17, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 5),
-                  Text(subtitle, style: const TextStyle(color: Colors.black54, fontSize: 12)),
+                  Text(subtitle, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12)),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: gold),
+            Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.secondary),
           ],
         ),
       ),
@@ -2374,27 +2445,27 @@ class _MentorHomeState extends State<MentorHome> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(dua.title.isNotEmpty ? dua.title : 'Dua $number', style: const TextStyle(color: gold, fontSize: 13, fontWeight: FontWeight.bold)),
+          Text(dua.title.isNotEmpty ? dua.title : 'Dua $number', style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontSize: 13, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
           Directionality(
             textDirection: ui.TextDirection.rtl,
             child: Text(
               dua.arabic,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 30, height: 2.25, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w500, fontFamily: arabicFontFamily, fontFamilyFallback: const ['Noto Naskh Arabic', 'serif']),
+              style: TextStyle(fontSize: 30, height: 2.35, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w400, fontFamily: arabicFontFamily),
             ),
           ),
           const SizedBox(height: 18),
-          const Text('အသံထွက်', style: TextStyle(color: emerald, fontSize: 12, fontWeight: FontWeight.bold)),
+          Text('အသံထွက်', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 12, fontWeight: FontWeight.bold)),
           const SizedBox(height: 5),
-          Text(dua.transliteration, style: const TextStyle(fontSize: 14, height: 1.6, color: Colors.black87)),
+          Text(dua.transliteration, style: TextStyle(fontSize: 14, height: 1.6, color: Theme.of(context).colorScheme.onSurface)),
           const SizedBox(height: 14),
-          const Text('မြန်မာအဓိပ္ပာယ်', style: TextStyle(color: emerald, fontSize: 12, fontWeight: FontWeight.bold)),
+          Text('မြန်မာအဓိပ္ပာယ်', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 12, fontWeight: FontWeight.bold)),
           const SizedBox(height: 5),
-          Text(dua.meaning, style: const TextStyle(fontSize: 14, height: 1.8, color: Colors.black87)),
+          Text(dua.meaning, style: TextStyle(fontSize: 14, height: 1.8, color: Theme.of(context).colorScheme.onSurface)),
           if (dua.reference.isNotEmpty) ...[
             const SizedBox(height: 12),
-            Text('ရင်းမြစ်: ${dua.reference}', style: const TextStyle(fontSize: 11, color: Colors.black54, height: 1.5)),
+            Text('ရင်းမြစ်: ${dua.reference}', style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5)),
           ],
         ],
       ),
