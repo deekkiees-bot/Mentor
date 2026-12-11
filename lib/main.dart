@@ -20,14 +20,7 @@ const Color gold = Color(0xFFD4AF37);
 
 // Bundled Arabic fonts. All six are downloaded from the official Google Fonts
 // repository by the GitHub Actions workflow before Flutter builds the APK.
-const Map<String, String> arabicFontOptions = {
-  'Amiri (Traditional Naskh)': 'Amiri',
-  'Noto Naskh Arabic': 'NotoNaskhArabic',
-  'Noto Naskh Arabic UI': 'NotoNaskhArabicUI',
-  'Noto Kufi Arabic': 'NotoKufiArabic',
-  'Cairo': 'Cairo',
-  'Noto Sans Arabic': 'NotoSansArabic',
-};
+const String arabicFontFamily = 'Amiri';
 
 class DuaEntry {
   final String title;
@@ -653,11 +646,9 @@ class MentorApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'MENTOR',
-      theme: ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF7F8F5),
-        colorScheme: ColorScheme.fromSeed(seedColor: emerald),
-      ),
+      themeMode: ThemeMode.system,
+      theme: ThemeData(useMaterial3: true, brightness: Brightness.light, scaffoldBackgroundColor: const Color(0xFFF5EEDC), colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF754447), brightness: Brightness.light)),
+      darkTheme: ThemeData(useMaterial3: true, brightness: Brightness.dark, scaffoldBackgroundColor: const Color(0xFF202B29), colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFB99A68), brightness: Brightness.dark)),
       home: const MentorHome(),
     );
   }
@@ -676,7 +667,6 @@ class _MentorHomeState extends State<MentorHome> {
   DateTime? tomorrowFajr;
   DateTime? yesterdayIsha;
   String prayerDateKey = '';
-  String selectedArabicFont = 'Amiri';
   String city = 'Location not selected';
   String error = '';
   bool loading = false;
@@ -692,6 +682,9 @@ class _MentorHomeState extends State<MentorHome> {
   bool tasksLoaded = false;
   bool showQiblaFromMore = false;
   bool showHijriCalendarFromMore = false;
+  bool showNamazFromMore = false;
+  String hijriCountry = 'Myanmar';
+  int hijriAdjustmentDays = 0;
   bool showDuaSearch = false;
   final TextEditingController duaSearchController = TextEditingController();
   int hijriMonthOffset = 0;
@@ -724,49 +717,7 @@ class _MentorHomeState extends State<MentorHome> {
     });
     getLocation();
     loadTaskData();
-    _loadArabicFontPreference();
-  }
-
-  Future<void> _loadArabicFontPreference() async {
-    final prefs = await SharedPreferences.getInstance();
-    final saved = prefs.getString('mentor_arabic_font');
-    if (saved != null && arabicFontOptions.values.contains(saved) && mounted) {
-      setState(() => selectedArabicFont = saved);
-    }
-  }
-
-  Future<void> _setArabicFont(String family) async {
-    if (!arabicFontOptions.values.contains(family)) return;
-    setState(() => selectedArabicFont = family);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('mentor_arabic_font', family);
-  }
-
-  Widget _arabicFontSelector() {
-    return PopupMenuButton<String>(
-      tooltip: 'Arabic Font',
-      initialValue: selectedArabicFont,
-      onSelected: _setArabicFont,
-      icon: const Icon(Icons.font_download_outlined, color: emerald),
-      itemBuilder: (context) => arabicFontOptions.entries.map((entry) {
-        return PopupMenuItem<String>(
-          value: entry.value,
-          height: 64,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(entry.key, style: const TextStyle(fontSize: 13)),
-              Text(
-                'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
-                textDirection: ui.TextDirection.rtl,
-                style: TextStyle(fontFamily: entry.value, fontSize: 19, color: emerald),
-              ),
-            ],
-          ),
-        );
-      }).toList(),
-    );
+    _loadHijriPreferences();
   }
 
   void _recalculatePrayerTimesForDate() {
@@ -976,7 +927,9 @@ class _MentorHomeState extends State<MentorHome> {
                 ? qiblaPage()
                 : showHijriCalendarFromMore
                     ? hijriCalendarPage()
-                    : morePage(),
+                    : showNamazFromMore
+                        ? namazGuidePage()
+                        : morePage(),
           ],
         ),
       ),
@@ -987,6 +940,7 @@ class _MentorHomeState extends State<MentorHome> {
             selectedIndex = index;
             showQiblaFromMore = false;
             showHijriCalendarFromMore = false;
+            showNamazFromMore = false;
           });
         },
         backgroundColor: Colors.white,
@@ -1017,6 +971,24 @@ class _MentorHomeState extends State<MentorHome> {
     );
   }
 
+
+  Future<void> _loadHijriPreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      hijriCountry = prefs.getString('mentor_hijri_country') ?? 'Myanmar';
+      hijriAdjustmentDays = prefs.getInt('mentor_hijri_adjustment_$hijriCountry') ?? 0;
+    });
+  }
+
+  Future<void> _saveHijriPreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('mentor_hijri_country', hijriCountry);
+    await prefs.setInt('mentor_hijri_adjustment_$hijriCountry', hijriAdjustmentDays);
+  }
+
+  HijriCalendar _hijriFor(DateTime date) =>
+      HijriCalendar.fromDate(date.add(Duration(days: hijriAdjustmentDays)));
 
   String get _todayKey => DateFormat('yyyy-MM-dd').format(now);
   String get _yesterdayKey => DateFormat('yyyy-MM-dd').format(now.subtract(const Duration(days: 1)));
@@ -1070,7 +1042,7 @@ class _MentorHomeState extends State<MentorHome> {
         }
       }
     }
-    for (final name in ['Yaseen', 'Waqiah', 'Mulk', 'Kahf']) {
+    for (final name in ['Yaseen', 'Waqiah', 'Mulk', 'Kahf', 'Muntakhab', 'Hikayat']) {
       if (taskData[name] == null && now.hour == 23 && now.minute >= 59) {
         taskData[name] = false;
         changed = true;
@@ -1143,9 +1115,9 @@ class _MentorHomeState extends State<MentorHome> {
   Widget dailyTasksPage() {
     if (!tasksLoaded) return const Center(child: CircularProgressIndicator());
     final isFriday = now.weekday == DateTime.friday;
-    final completed = ['Fajr','Dhuhr','Asr','Maghrib','Isha','Yaseen','Waqiah','Mulk', if (isFriday) 'Kahf']
+    final completed = ['Fajr','Dhuhr','Asr','Maghrib','Isha','Yaseen','Waqiah','Mulk','Muntakhab','Hikayat', if (isFriday) 'Kahf']
         .where((k) => taskData[k] == true).length;
-    final total = isFriday ? 9 : 8;
+    final total = isFriday ? 11 : 10;
     final previousPage = (taskHistory[_yesterdayKey] as Map?)?['hifzPage'] as num?;
     final pagesRead = (hifzPage != null && previousPage != null)
         ? (hifzPage! - previousPage.toInt()).clamp(0, 604)
@@ -1226,6 +1198,14 @@ class _MentorHomeState extends State<MentorHome> {
           ]),
         ),
         _taskCard(
+          title: 'Taleem',
+          icon: Icons.menu_book_outlined,
+          child: Column(children: [
+            _taskCheckRow('Muntakhab Ahadith (Taleem)', 'Muntakhab'),
+            _taskCheckRow('Hikayat-e-Sahabah (Taleem)', 'Hikayat'),
+          ]),
+        ),
+        _taskCard(
           title: 'Task History',
           icon: Icons.history,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1242,7 +1222,9 @@ class _MentorHomeState extends State<MentorHome> {
                     'ပြီးစီးသော task: $done\n'
                     'Yaseen: ${_historyStatus(data, 'Yaseen')}  •  '
                     'Waqiah: ${_historyStatus(data, 'Waqiah')}  •  '
-                    'Mulk: ${_historyStatus(data, 'Mulk')}',
+                    'Mulk: ${_historyStatus(data, 'Mulk')}  •  '
+                    'Muntakhab: ${_historyStatus(data, 'Muntakhab')}  •  '
+                    'Hikayat: ${_historyStatus(data, 'Hikayat')}',
                     maxLines: 2,
                   ),
                   isThreeLine: true,
@@ -1355,7 +1337,7 @@ class _MentorHomeState extends State<MentorHome> {
                 const Icon(Icons.calendar_month, color: emerald, size: 17),
                 const SizedBox(width: 8),
                 Text(
-                  'Hijri: ${HijriCalendar.fromDate(now).toFormat("dd MMMM yyyy") } AH',
+                  'Hijri: ${_hijriFor(now).toFormat("dd MMMM yyyy") } AH',
                   style: const TextStyle(color: emerald, fontWeight: FontWeight.w600, fontSize: 13),
                 ),
               ]),
@@ -1561,10 +1543,13 @@ class _MentorHomeState extends State<MentorHome> {
         const Text('More', style: TextStyle(color: emerald, fontSize: 25, fontWeight: FontWeight.bold)),
         const SizedBox(height: 18),
         _moreTile('Qibla Direction', 'Compass and direction to the Kaaba', Icons.explore_outlined, () {
-          setState(() { showQiblaFromMore = true; showHijriCalendarFromMore = false; });
+          setState(() { showQiblaFromMore = true; showHijriCalendarFromMore = false; showNamazFromMore = false; });
         }),
         _moreTile('Hijri Calendar', 'Islamic date and Hijri month view', Icons.calendar_month_outlined, () {
-          setState(() { showHijriCalendarFromMore = true; showQiblaFromMore = false; hijriMonthOffset = 0; });
+          setState(() { showHijriCalendarFromMore = true; showQiblaFromMore = false; showNamazFromMore = false; hijriMonthOffset = 0; });
+        }),
+        _moreTile('Namaz', 'Rakah guide for the five daily prayers', Icons.menu_book_outlined, () {
+          setState(() { showNamazFromMore = true; showQiblaFromMore = false; showHijriCalendarFromMore = false; });
         }),
       ],
     );
@@ -1572,84 +1557,151 @@ class _MentorHomeState extends State<MentorHome> {
 
 
   Widget hijriCalendarPage() {
-    final todayHijri = HijriCalendar.now();
+    final todayHijri = _hijriFor(now);
     var targetYear = todayHijri.hYear;
     var targetMonth = todayHijri.hMonth + hijriMonthOffset;
     while (targetMonth > 12) { targetMonth -= 12; targetYear++; }
     while (targetMonth < 1) { targetMonth += 12; targetYear--; }
-    final monthDate = HijriCalendar();
-    monthDate.hYear = targetYear;
-    monthDate.hMonth = targetMonth;
-    monthDate.hDay = 1;
-    final monthLength = monthDate.lengthOfMonth;
-    final firstGregorian = monthDate.hijriToGregorian(targetYear, targetMonth, 1);
-    final leadingBlanks = firstGregorian.weekday - 1;
-    final monthName = monthDate.getLongMonthName();
 
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(8, 10, 16, 12),
-          child: Row(children: [
-            IconButton(
-              onPressed: () => setState(() => showHijriCalendarFromMore = false),
-              icon: const Icon(Icons.arrow_back, color: emerald),
-            ),
-            const Expanded(child: Text('Hijri Calendar', style: TextStyle(color: emerald, fontSize: 21, fontWeight: FontWeight.bold))),
-            IconButton(onPressed: () => setState(() => hijriMonthOffset--), icon: const Icon(Icons.chevron_left, color: emerald)),
-            IconButton(onPressed: () => setState(() => hijriMonthOffset++), icon: const Icon(Icons.chevron_right, color: emerald)),
-          ]),
+    // Build the selected Hijri month by scanning Gregorian dates. This avoids
+    // the package conversion path that could leave the old calendar blank.
+    final matches = <DateTime>[];
+    final scanStart = DateTime(now.year - 2, 1, 1);
+    final scanEnd = DateTime(now.year + 3, 1, 1);
+    for (var d = scanStart; d.isBefore(scanEnd); d = d.add(const Duration(days: 1))) {
+      final h = _hijriFor(d);
+      if (h.hYear == targetYear && h.hMonth == targetMonth) matches.add(d);
+    }
+    final monthLength = matches.length;
+    final firstGregorian = monthLength > 0 ? matches.first : null;
+    final leadingBlanks = firstGregorian == null ? 0 : firstGregorian.weekday - 1;
+    final monthName = monthLength > 0
+        ? _hijriFor(firstGregorian!).getLongMonthName()
+        : 'Hijri month';
+
+    return Column(children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(8, 10, 16, 12),
+        child: Row(children: [
+          IconButton(onPressed: () => setState(() => showHijriCalendarFromMore = false), icon: const Icon(Icons.arrow_back)),
+          const Expanded(child: Text('Hijri Calendar', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold))),
+          IconButton(onPressed: () => setState(() => hijriMonthOffset--), icon: const Icon(Icons.chevron_left)),
+          IconButton(onPressed: () => setState(() => hijriMonthOffset++), icon: const Icon(Icons.chevron_right)),
+        ]),
+      ),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: DropdownButtonFormField<String>(
+          value: hijriCountry,
+          decoration: const InputDecoration(labelText: 'Country / moon-sighting region', border: OutlineInputBorder()),
+          items: const [
+            DropdownMenuItem(value: 'Myanmar', child: Text('Myanmar')),
+            DropdownMenuItem(value: 'Saudi Arabia', child: Text('Saudi Arabia')),
+            DropdownMenuItem(value: 'Malaysia', child: Text('Malaysia')),
+            DropdownMenuItem(value: 'Indonesia', child: Text('Indonesia')),
+          ],
+          onChanged: (v) async {
+            if (v == null) return;
+            final prefs = await SharedPreferences.getInstance();
+            await prefs.setString('mentor_hijri_country', v);
+            setState(() {
+              hijriCountry = v;
+              hijriMonthOffset = 0;
+              hijriAdjustmentDays = prefs.getInt('mentor_hijri_adjustment_$v') ?? 0;
+            });
+          },
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [emerald, Color(0xFF087F5B)]),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Column(children: [
-              Text('$monthName $targetYear AH', style: const TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 7),
-              Text('Today • ${todayHijri.hDay} ${todayHijri.getLongMonthName()} ${todayHijri.hYear} AH', style: const TextStyle(color: Colors.white70, fontSize: 13)),
-            ]),
-          ),
-        ),
-        const SizedBox(height: 18),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Row(children: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d) => Expanded(child: Center(child: Text(d, style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 12))))).toList()),
-        ),
-        const SizedBox(height: 8),
-        Expanded(
-          child: GridView.builder(
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+        child: Row(children: [
+          const Text('Manual date adjustment', style: TextStyle(fontWeight: FontWeight.w600)),
+          const Spacer(),
+          IconButton(onPressed: hijriAdjustmentDays > -2 ? () async { setState(() => hijriAdjustmentDays--); await _saveHijriPreferences(); } : null, icon: const Icon(Icons.remove_circle_outline)),
+          Text('${hijriAdjustmentDays > 0 ? '+' : ''}$hijriAdjustmentDays day(s)'),
+          IconButton(onPressed: hijriAdjustmentDays < 2 ? () async { setState(() => hijriAdjustmentDays++); await _saveHijriPreferences(); } : null, icon: const Icon(Icons.add_circle_outline)),
+        ]),
+      ),
+      Container(
+        margin: const EdgeInsets.all(16), padding: const EdgeInsets.all(16), width: double.infinity,
+        decoration: BoxDecoration(color: const Color(0xFF344943), borderRadius: BorderRadius.circular(18)),
+        child: Column(children: [
+          Text('$monthName $targetYear AH', style: const TextStyle(color: Color(0xFFF1E4C8), fontSize: 21, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 6),
+          Text('Today • ${todayHijri.hDay} ${todayHijri.getLongMonthName()} ${todayHijri.hYear} AH', style: const TextStyle(color: Color(0xFFE3D9C6), fontSize: 13)),
+        ]),
+      ),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Row(children: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d) => Expanded(child: Center(child: Text(d, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12))))).toList()),
+      ),
+      const SizedBox(height: 8),
+      Expanded(child: monthLength == 0
+        ? const Center(child: Text('Calendar data is unavailable for this month.'))
+        : GridView.builder(
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 18),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 7, childAspectRatio: 0.9),
-            itemCount: 42,
+            itemCount: leadingBlanks + monthLength,
             itemBuilder: (context, index) {
-              final day = index - leadingBlanks + 1;
-              if (day < 1 || day > monthLength) return const SizedBox.shrink();
-              final isToday = targetYear == todayHijri.hYear && targetMonth == todayHijri.hMonth && day == todayHijri.hDay;
+              if (index < leadingBlanks) return const SizedBox.shrink();
+              final date = matches[index - leadingBlanks];
+              final h = _hijriFor(date);
+              final isToday = DateUtils.isSameDay(date, now);
               return Container(
                 margin: const EdgeInsets.all(3),
                 decoration: BoxDecoration(
-                  color: isToday ? emerald : Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: isToday ? emerald : const Color(0xFFE5ECE7)),
+                  color: isToday ? const Color(0xFF344943) : const Color(0xFFF4EEDC),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: isToday ? const Color(0xFF344943) : const Color(0xFFE1D8C5)),
                 ),
                 alignment: Alignment.center,
-                child: Text('$day', style: TextStyle(color: isToday ? Colors.white : emerald, fontWeight: isToday ? FontWeight.bold : FontWeight.w500, fontSize: 15)),
+                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Text('${h.hDay}', style: TextStyle(color: isToday ? const Color(0xFFFFE8B7) : const Color(0xFF754447), fontWeight: FontWeight.bold, fontSize: 15)),
+                  Text('${date.day}', style: TextStyle(color: isToday ? Colors.white70 : Colors.black45, fontSize: 9)),
+                ]),
               );
             },
-          ),
+          )),
+      const Padding(padding: EdgeInsets.fromLTRB(16, 0, 16, 12), child: Text('Estimated calendar. Local moon-sighting announcements may differ. Use manual adjustment to match your local announcement.', textAlign: TextAlign.center, style: TextStyle(color: Colors.grey, fontSize: 11))),
+    ]);
+  }
+
+  Widget namazGuidePage() {
+    final rows = <List<String>>[
+      ['Fajr', '2 Sunnah Muakkadah', '2 Fard', '—', '—'],
+      ['Dhuhr', '4 Sunnah Muakkadah', '4 Fard', '2 Sunnah', '—'],
+      ['Asr', '4 Sunnah Ghair Muakkadah', '4 Fard', '—', '—'],
+      ['Maghrib', '—', '3 Fard', '2 Sunnah', '—'],
+      ['Isha', '4 Sunnah Ghair Muakkadah', '4 Fard', '2 Sunnah', '3 Witr Wajib'],
+    ];
+    return ListView(padding: const EdgeInsets.all(16), children: [
+      Row(children: [
+        IconButton(onPressed: () => setState(() => showNamazFromMore = false), icon: const Icon(Icons.arrow_back)),
+        const Text('Namaz', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+      ]),
+      const SizedBox(height: 8),
+      const Text('Hanafi • နေ့စဉ် နမားဇ် ရကအတ်ဇယား', style: TextStyle(color: Colors.grey)),
+      const SizedBox(height: 12),
+      SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Table(
+          defaultColumnWidth: const IntrinsicColumnWidth(),
+          border: TableBorder.all(color: const Color(0xFFD8D0C0)),
+          children: [
+            const TableRow(decoration: BoxDecoration(color: Color(0xFFEDE4D1)), children: [
+              Padding(padding: EdgeInsets.all(9), child: Text('နမားဇ်', style: TextStyle(fontWeight: FontWeight.bold))),
+              Padding(padding: EdgeInsets.all(9), child: Text('အရင်စွန္နသ်', style: TextStyle(fontWeight: FontWeight.bold))),
+              Padding(padding: EdgeInsets.all(9), child: Text('ဖရဇ်', style: TextStyle(fontWeight: FontWeight.bold))),
+              Padding(padding: EdgeInsets.all(9), child: Text('နောက်စွန္နသ်', style: TextStyle(fontWeight: FontWeight.bold))),
+              Padding(padding: EdgeInsets.all(9), child: Text('ဝိသ်ရ်', style: TextStyle(fontWeight: FontWeight.bold))),
+            ]),
+            ...rows.map((r) => TableRow(children: r.map((v) => Padding(padding: const EdgeInsets.all(9), child: Text(v))).toList())),
+          ],
         ),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(16, 0, 16, 14),
-          child: Text('Hijri date may differ by one day depending on local moon sighting.', textAlign: TextAlign.center, style: TextStyle(color: Colors.grey, fontSize: 11)),
-        ),
-      ],
-    );
+      ),
+      const SizedBox(height: 12),
+      const Text('ဤဇယားသည် ဟနဖီ မဇ်ဟဗ်အတွက် အထွေထွေ လမ်းညွှန်ဖြစ်သည်။ အချို့စွန္နသ် ရကအတ်များ၏ အဆင့်အတန်းနှင့် ဖတ်ပုံကို မိမိသင်ကြားသူထံ အတည်ပြုပါ။', style: TextStyle(fontSize: 12, color: Colors.grey)),
+    ]);
   }
 
   Widget _moreTile(String title, String subtitle, IconData icon, VoidCallback onTap) {
@@ -2075,7 +2127,7 @@ class _MentorHomeState extends State<MentorHome> {
                   child: Container(
                     width: double.infinity,
                     padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 19),
-                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFFE5ECE7))),
+                    decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: Theme.of(context).colorScheme.outlineVariant)),
                     child: Row(children: [
                       Container(width: 38, height: 38, alignment: Alignment.center, decoration: BoxDecoration(color: const Color(0xFFEAF2ED), borderRadius: BorderRadius.circular(12)), child: Text('${index + 1}', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 16))),
                       const SizedBox(width: 14),
@@ -2096,14 +2148,13 @@ class _MentorHomeState extends State<MentorHome> {
           child: Row(children: [
             IconButton(onPressed: () => setState(() => selectedKalimah = null), icon: const Icon(Icons.arrow_back, color: emerald)),
             Expanded(child: Text(item.title, style: const TextStyle(color: emerald, fontSize: 19, fontWeight: FontWeight.bold))),
-            _arabicFontSelector(),
           ]),
         ),
         Expanded(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(18, 8, 18, 28), child: Container(
           width: double.infinity, padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFE5ECE7))),
+          decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: Theme.of(context).colorScheme.outlineVariant)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Directionality(textDirection: ui.TextDirection.rtl, child: Text(item.arabic, textAlign: TextAlign.center, style: TextStyle(fontSize: 30, height: 2.25, color: const Color(0xFF183C30), fontWeight: FontWeight.w500, fontFamily: selectedArabicFont, fontFamilyFallback: ['NotoNaskhArabic', 'Amiri']))),
+            Directionality(textDirection: ui.TextDirection.rtl, child: Text(item.arabic, textAlign: TextAlign.center, style: TextStyle(fontSize: 30, height: 2.25, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w500, fontFamily: arabicFontFamily, fontFamilyFallback: const ['Noto Naskh Arabic', 'serif']))),
             const SizedBox(height: 22),
             const Text('အသံထွက်', style: TextStyle(color: emerald, fontSize: 13, fontWeight: FontWeight.bold)),
             const SizedBox(height: 7),
@@ -2129,8 +2180,7 @@ class _MentorHomeState extends State<MentorHome> {
                   child: Text('Dua', style: TextStyle(color: emerald, fontSize: 27, fontWeight: FontWeight.bold)),
                 ),
                 IconButton(onPressed: () => setState(() { showDuaSearch = true; duaSearchController.clear(); }), icon: const Icon(Icons.search, color: emerald)),
-                _arabicFontSelector(),
-              ],
+                  ],
             ),
             const SizedBox(height: 8),
             const Text(
@@ -2197,8 +2247,7 @@ class _MentorHomeState extends State<MentorHome> {
                 ),
               ),
               IconButton(onPressed: () => setState(() { showDuaSearch = true; duaSearchController.clear(); }), icon: const Icon(Icons.search, color: emerald)),
-              _arabicFontSelector(),
-            ],
+              ],
           ),
         ),
         Expanded(
@@ -2234,7 +2283,6 @@ class _MentorHomeState extends State<MentorHome> {
         child: Row(children: [
           IconButton(onPressed: () => setState(() => showDuaSearch = false), icon: const Icon(Icons.arrow_back, color: emerald)),
           const Expanded(child: Text('Search Dua', style: TextStyle(color: emerald, fontSize: 21, fontWeight: FontWeight.bold))),
-          _arabicFontSelector(),
         ]),
       ),
       Padding(
@@ -2285,9 +2333,9 @@ class _MentorHomeState extends State<MentorHome> {
         width: double.infinity,
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: const Color(0xFFE5ECE7)),
+          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         ),
         child: Row(
           children: [
@@ -2319,9 +2367,9 @@ class _MentorHomeState extends State<MentorHome> {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE8EEE9)),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2333,7 +2381,7 @@ class _MentorHomeState extends State<MentorHome> {
             child: Text(
               dua.arabic,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 30, height: 2.25, color: const Color(0xFF183C30), fontWeight: FontWeight.w500, fontFamily: selectedArabicFont, fontFamilyFallback: ['NotoNaskhArabic', 'Amiri']),
+              style: TextStyle(fontSize: 30, height: 2.25, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w500, fontFamily: arabicFontFamily, fontFamilyFallback: const ['Noto Naskh Arabic', 'serif']),
             ),
           ),
           const SizedBox(height: 18),
