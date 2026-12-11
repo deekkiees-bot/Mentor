@@ -9,7 +9,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
   cupertino_icons: ^1.0.8
   intl: ^0.20.2
   adhan: ^2.0.0+1
@@ -26,24 +25,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  assets:
-    - assets/fonts/licenses/
   fonts:
     - family: Amiri
       fonts:
         - asset: assets/fonts/Amiri-Regular.ttf
-    - family: NotoNaskhArabic
-      fonts:
-        - asset: assets/fonts/NotoNaskhArabic.ttf
-    - family: NotoNaskhArabicUI
-      fonts:
-        - asset: assets/fonts/NotoNaskhArabicUI.ttf
-    - family: NotoKufiArabic
-      fonts:
-        - asset: assets/fonts/NotoKufiArabic.ttf
-    - family: Cairo
-      fonts:
-        - asset: assets/fonts/Cairo.ttf
-    - family: NotoSansArabic
-      fonts:
-        - asset: assets/fonts/NotoSansArabic.ttf
