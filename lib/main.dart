@@ -28,10 +28,12 @@ class DuaEntry {
   final String arabic;
   final String transliteration;
   final String meaning;
+  final String category;
 
   const DuaEntry({
     this.title = '',
     this.reference = '',
+    this.category = '',
     required this.arabic,
     required this.transliteration,
     required this.meaning,
@@ -50,49 +52,49 @@ class KalimahEntry {
 const List<KalimahEntry> kalimahs = [
   KalimahEntry(
     title: 'ကလိမာဟ် သွိုင်ယိဗာဟ်',
-    arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُولُ اللّٰهِ',
-    transliteration: 'La ilaha illallahu Muhammadur Rasulullah.',
+    arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
+    transliteration: '',
     meaning: 'အလ္လာဟ်အရှင်မြတ်မှအပ အခြားကိုးကွယ်ရာအရှင် မရှိပါ။ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်အရှင်မြတ်၏ ရစူလ်တမန်တော် ဖြစ်တော်မူပါသည်။',
   ),
   KalimahEntry(
     title: 'ကလိမာဟ် ရှဟာဒတ်',
-    arabic: 'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
-    transliteration: 'Ash-hadu an la ilaha illallahu wahdahu la sharika lahu wa ash-hadu anna Muhammadan abduhu wa rasuluh.',
+    arabic: 'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
+    transliteration: '',
     meaning: 'အလ္လာဟ်အရှင်မြတ်မှအပ အခြားကိုးကွယ်ထိုက်သောအရှင် မရှိကြောင်း ကျွန်ုပ် သက်သေခံပါ၏။ မုဟမ္မဒ် ﷺ သည် အရှင်မြတ်၏ ကျွန်တော်နှင့် ရစူလ်တမန်တော် ဖြစ်တော်မူကြောင်းလည်း သက်သေခံပါ၏။',
   ),
   KalimahEntry(
     title: 'ကလိမာဟ် တမ်ဂျီးဒ်',
     arabic: 'سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيمِ',
-    transliteration: 'Subhanallahi walhamdu lillahi wa la ilaha illallahu wallahu akbar. Wa la hawla wa la quwwata illa billahil-Aliyyil-Azim.',
+    transliteration: '',
     meaning: 'အလ္လာဟ်အရှင်မြတ်သည် အပြစ်အနာအဆာကင်းစင်တော်မူပါ၏။ ချီးမွမ်းခြင်းအပေါင်းသည် အရှင်မြတ်အတွက်သာ ဖြစ်ပါ၏။ အရှင်မြတ်မှအပ ကိုးကွယ်ရာမရှိပါ။ အလ္လာဟ်အရှင်မြတ်သည် အကြီးမြတ်ဆုံး ဖြစ်တော်မူပါ၏။ အမြင့်မြတ်ဆုံး၊ အလွန်ကြီးမြတ်တော်မူသော အလ္လာဟ်အရှင်မြတ်၏ အကူအညီမပါဘဲ အင်အားနှင့် စွမ်းအားမရှိပါ။',
-  ),
-  KalimahEntry(
-    title: 'ကလိမာဟ် သောင်ဟီးဒ်',
-    arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا ذُو الْجَلَالِ وَالْإِكْرَامِ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
-    transliteration: 'La ilaha illallahu wahdahu la sharika lah. Lahul-mulku wa lahul-hamd. Yuhyi wa yumit, wa huwa hayyun la yamutu abadan abada. Dhul-jalali wal-ikram. Biyadihil-khayr, wa huwa ala kulli shay-in qadir.',
-    meaning: 'အလ္လာဟ်အရှင်မြတ်မှအပ အခြားကိုးကွယ်ထိုက်သောအရှင် မရှိပါ။ အရှင်မြတ်သည် တစ်ပါးတည်းဖြစ်ပြီး မိတ်ဖက်မရှိပါ။ အုပ်စိုးမှုအပေါင်းနှင့် ချီးမွမ်းခြင်းအပေါင်းသည် အရှင်မြတ်အတွက်သာ ဖြစ်ပါသည်။ အရှင်မြတ်သည် အသက်ပေးတော်မူပြီး သေစေတော်မူပါသည်။ ကောင်းမြတ်မှုအပေါင်းသည် အရှင်မြတ်၏ လက်တော်၌ရှိပြီး အရှင်မြတ်သည် အရာခပ်သိမ်းအပေါ် စွမ်းဆောင်နိုင်တော်မူပါသည်။',
-  ),
-  KalimahEntry(
-    title: 'ကလိမာဟ် ရဒ်ဒေကုဖ်ရ်',
-    arabic: 'اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا وَأَسْلَمْتُ وَأَقُولُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
-    transliteration: 'Allahumma inni audhu bika min an ushrika bika shay-an wa ana alamu bih, wa astaghfiruka lima la alamu bih. Tubtu anhu wa tabarra-tu minal-kufri wash-shirki wal-kidhibi wal-ghibati wal-bidati wan-namimati wal-fawahishi wal-buhtani wal-maasi kulliha, wa aslamtu wa aqulu la ilaha illallahu Muhammadur Rasulullah.',
-    meaning: 'အို အလ္လာဟ်အရှင်၊ သိလျက်နှင့် အရှင်မြတ်နှင့် တစ်စုံတစ်ရာကို တွဲဖက်ကိုးကွယ်မိခြင်းမှ အရှင့်ထံ ခိုလှုံပါ၏။ မသိဘဲ ပြုမိသောအရာများအတွက်လည်း ခွင့်လွှတ်တော်မူရန် တောင်းခံပါ၏။ ကုဖ်ရ်၊ ရှိရ်က်၊ မုသား၊ နောက်ကွယ်တွင် မကောင်းပြောခြင်း၊ ဘိဒ်အဟ်၊ အတင်းအဖျင်း၊ မဖွယ်မရာအမှုများ၊ မဟုတ်မမှန်စွပ်စွဲခြင်းနှင့် အပြစ်များအားလုံးမှ နောင်တရ၍ ကင်းရှင်းပါ၏။ အစ္စလာမ်ကို လက်ခံယုံကြည်ပြီး အလ္လာဟ်မှအပ ကိုးကွယ်ထိုက်သောအရှင် မရှိ၊ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်အရှင်မြတ်၏ ရစူလ်ဖြစ်တော်မူကြောင်း ပြောဆိုပါ၏။',
-  ),
-  KalimahEntry(
-    title: 'အီမာန် မုဂျ်မလ်',
-    arabic: 'آمَنْتُ بِاللّٰهِ كَمَا هُوَ بِأَسْمَائِهِ وَصِفَاتِهِ وَقَبِلْتُ جَمِيعَ أَحْكَامِهِ',
-    transliteration: 'Amantu billahi kama huwa bi-asma-ihi wa sifatihi wa qabiltu jami-a ahkamih.',
-    meaning: 'အလ္လာဟ်အရှင်မြတ်သည် မိမိ၏ နာမတော်များနှင့် ဂုဏ်တော်များအတိုင်း ရှိတော်မူကြောင်း ယုံကြည်ပါ၏။ အရှင်၏ အမိန့်တော်အားလုံးကို လက်ခံပါ၏။',
   ),
   KalimahEntry(
     title: 'အီမာန် မုဖက်ဆ်ဆွရ်',
     arabic: 'آمَنْتُ بِاللّٰهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآخِرِ وَالْقَدَرِ خَيْرِهِ وَشَرِّهِ مِنَ اللّٰهِ تَعَالَىٰ وَالْبَعْثِ بَعْدَ الْمَوْتِ',
-    transliteration: 'Amantu billahi wa mala-ikatihi wa kutubihi wa rusulihi wal-yawmil-akhiri wal-qadari khayrihi wa sharrihi minallahi taala wal-ba-thi badal-mawt.',
+    transliteration: '',
     meaning: 'အလ္လာဟ်အရှင်မြတ်၊ မလာအိကာဟ်များ၊ ကျမ်းဂန်များ၊ ရစူလ်တမန်တော်များ၊ နောက်ဆုံးနေ့၊ ကောင်းခြင်းနှင့် မကောင်းခြင်းပါဝင်သော ကဒါရ်တရားသည် အလ္လာဟ်ထံတော်မှ ဖြစ်ကြောင်းနှင့် သေဆုံးပြီးနောက် ပြန်လည်ထမြောက်ရမည်ကို ယုံကြည်ပါ၏။',
+  ),
+  KalimahEntry(
+    title: 'အီမာန် မုဂျ်မလ်',
+    arabic: 'آمَنْتُ بِاللّٰهِ كَمَا هُوَ بِأَسْمَائِهِ وَصِفَاتِهِ وَقَبِلْتُ جَمِيعَ أَحْكَامِهِ',
+    transliteration: '',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်သည် မိမိ၏ နာမတော်များနှင့် ဂုဏ်တော်များအတိုင်း ရှိတော်မူကြောင်း ယုံကြည်ပါ၏။ အရှင်၏ အမိန့်တော်အားလုံးကို လက်ခံပါ၏။',
+  ),
+  KalimahEntry(
+    title: 'ကလိမာဟ် သောင်ဟီးဒ်',
+    arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا ذُو الْجَلَالِ وَالْإِكْرَامِ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
+    transliteration: '',
+    meaning: 'အလ္လာဟ်အရှင်မြတ်မှအပ အခြားကိုးကွယ်ထိုက်သောအရှင် မရှိပါ။ အရှင်မြတ်သည် တစ်ပါးတည်းဖြစ်ပြီး မိတ်ဖက်မရှိပါ။ အုပ်စိုးမှုအပေါင်းနှင့် ချီးမွမ်းခြင်းအပေါင်းသည် အရှင်မြတ်အတွက်သာ ဖြစ်ပါသည်။ အရှင်မြတ်သည် အသက်ပေးတော်မူပြီး သေစေတော်မူပါသည်။ ကောင်းမြတ်မှုအပေါင်းသည် အရှင်မြတ်၏ လက်တော်၌ရှိပြီး အရှင်မြတ်သည် အရာခပ်သိမ်းအပေါ် စွမ်းဆောင်နိုင်တော်မူပါသည်။',
+  ),
+  KalimahEntry(
+    title: 'ကလိမာဟ် ရဒ်ဒေကုဖ်ရ်',
+    arabic: 'اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكَذِبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا أَسْلَمْتُ وَآمَنْتُ وَأَقُولُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
+    transliteration: '',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ သိလျက်နှင့် အရှင်မြတ်နှင့် တစ်စုံတစ်ရာကို တွဲဖက်ကိုးကွယ်မိခြင်းမှ အရှင့်ထံ ခိုလှုံပါ၏။ မသိဘဲ ပြုမိသောအရာများအတွက်လည်း ခွင့်လွှတ်တော်မူရန် တောင်းခံပါ၏။ ကုဖ်ရ်၊ ရှိရ်က်၊ မုသား၊ နောက်ကွယ်တွင် မကောင်းပြောခြင်း၊ ဘိဒ်အဟ်၊ အတင်းအဖျင်း၊ မဖွယ်မရာအမှုများ၊ မဟုတ်မမှန်စွပ်စွဲခြင်းနှင့် အပြစ်များအားလုံးမှ နောင်တရ၍ ကင်းရှင်းပါ၏။ အစ္စလာမ်ကို လက်ခံယုံကြည်ပြီး အလ္လာဟ်မှအပ ကိုးကွယ်ထိုက်သောအရှင် မရှိ၊ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်အရှင်မြတ်၏ ရစူလ်ဖြစ်တော်မူကြောင်း ပြောဆိုပါ၏။',
   ),
 ];
 
-const List<DuaEntry> masnoonDuas = [
+const List<DuaEntry> _baseMasnoonDuas = [
   DuaEntry(
     title: 'စားသောက်ခြင်း မစတင်မီ ဖတ်ရန် ဒုအာ',
     arabic: 'بِسْمِ اللَّهِ',
@@ -638,6 +640,101 @@ const List<DuaEntry> rabbanaDuas = [
   ),
 ];
 
+
+const List<String> _hadithMasnoonTitles = [
+  'တစ်ပါးတည်းသော အလ္လာဟ်အရှင်ထံ တောင်းခံသော ဒုအာ',
+  'အလွန်ပေးကမ်းတော်မူသော အရှင်ထံ တောင်းခံသော ဒုအာ',
+  'လမ်းမှန်၊ သက္ကဝါနှင့် စင်ကြယ်မှုအတွက် ဒုအာ',
+  'လောကီနှင့် နောင်တမလွန်ဘဝ ဘေးကင်းမှုအတွက် ဒုအာ',
+  'သာသနာ၊ မိသားစုနှင့် ဥစ္စာအတွက် ဘေးကင်းမှု ဒုအာ',
+  'စိုးရိမ်မှု၊ ဝမ်းနည်းမှုနှင့် အကြွေးမှ ခိုလှုံရန် ဒုအာ',
+  'စိတ်ဝိညာဉ်ကို သန့်စင်စေဖို့ ဒုအာ',
+  'အကျိုးမရှိသော ပညာမှ ခိုလှုံရန် ဒုအာ',
+  'နှလုံးသားကို သာသနာပေါ် တည်မြဲစေဖို့ ဒုအာ',
+  'နှလုံးသားများကို နာခံမှုဘက် ဦးတည်စေဖို့ ဒုအာ',
+  'ဇိကိရ်၊ ကျေးဇူးတင်မှုနှင့် ဝတ်ပြုမှုအတွက် ဒုအာ',
+  'လမ်းမှန်နှင့် မှန်ကန်မှုအတွက် ဒုအာ',
+  'အပြစ်အားလုံး ခွင့်လွှတ်ရန် ဒုအာ',
+  'နောင်တလက်ခံရန် ဒုအာ',
+  'ခွင့်လွှတ်မှု၊ ကရုဏာနှင့် ရိက္ခာအတွက် ဒုအာ',
+  'ဂျန္နသ်တောင်းခံပြီး ငရဲမီးမှ ခိုလှုံရန် ဒုအာ',
+  'ကဗရ်ပြစ်ဒဏ်နှင့် ဒဂျ်ဂျာလ်၏ စမ်းသပ်မှုမှ ခိုလှုံရန် ဒုအာ',
+  'မိမိလုပ်ရပ်များ၏ မကောင်းမှုမှ ခိုလှုံရန် ဒုအာ',
+  'ကျေးဇူးတော် ပျောက်ကွယ်ခြင်းမှ ခိုလှုံရန် ဒုအာ',
+  'ပြင်းထန်သော စမ်းသပ်မှုများမှ ခိုလှုံရန် ဒုအာ',
+  'ဆိုးရွားသော ရောဂါများမှ ခိုလှုံရန် ဒုအာ',
+  'နား၊ မျက်စိ၊ လျှာနှင့် နှလုံးသား၏ မကောင်းမှုမှ ခိုလှုံရန် ဒုအာ',
+  'အကျိုးရှိသော ပညာနှင့် ကောင်းမွန်သော ရိက္ခာအတွက် ဒုအာ',
+  'ပညာတိုးပွားစေဖို့ ဒုအာ',
+  'အလ္လာဟ်အရှင်၏ ချစ်ခြင်းကို တောင်းခံသော ဒုအာ',
+  'အရေးကိစ္စများတွင် တည်ကြည်စေဖို့ ဒုအာ',
+  'ကောင်းမှုများ ပြုလုပ်နိုင်စေဖို့ ဒုအာ',
+  'မကောင်းသော ကိုယ်ကျင့်တရားများမှ ခိုလှုံရန် ဒုအာ',
+  'အားနည်းမှုနှင့် ပျင်းရိမှုမှ ခိုလှုံရန် ဒုအာ',
+  'အသက်ရှင်ခြင်းနှင့် သေဆုံးခြင်း၏ စမ်းသပ်မှုမှ ခိုလှုံရန် ဒုအာ',
+  'အရှင်၏ အမျက်တော်မှ ခိုလှုံရန် ဒုအာ',
+  'အရှင်ထံ အညံ့ခံယုံကြည်အားကိုးသော ဒုအာ',
+  'ကောင်းကျိုးအားလုံးကို တောင်းခံသော ဒုအာ',
+  'မကောင်းမှုအားလုံးမှ ခိုလှုံသော ဒုအာ',
+  'သာသနာ၊ လောကီနှင့် နောင်တမလွန်ဘဝ ပြုပြင်ပေးရန် ဒုအာ',
+  'အရေးကိစ္စအားလုံး ပြုပြင်ပေးရန် ဒုအာ',
+  'ဟလာလ်ရိက္ခာဖြင့် လုံလောက်စေဖို့ ဒုအာ',
+  'အမြဲတည်မြဲသော ဘေးကင်းချမ်းသာမှုအတွက် ဒုအာ',
+  'နှလုံးသားနှင့် ကိုယ်ခန္ဓာအတွက် အလင်းရောင် ဒုအာ',
+  'စိုင်ယိဒ်ဒုလ် အစ်စ်တိဂ်ဖာရ်',
+];
+const List<String> _hadithMasnoonCategories = [
+  'ယုံကြည်ခြင်းနှင့် လမ်းညွှန်မှု','ယုံကြည်ခြင်းနှင့် လမ်းညွှန်မှု','ယုံကြည်ခြင်းနှင့် လမ်းညွှန်မှု','ဘေးကင်းရေးနှင့် ကာကွယ်မှု','ဘေးကင်းရေးနှင့် ကာကွယ်မှု',
+  'စိတ်ပူပန်မှုနှင့် အခက်အခဲ','နှလုံးသားနှင့် ကိုယ်ကျင့်တရား','ပညာနှင့် သင်ယူမှု','နှလုံးသားနှင့် ကိုယ်ကျင့်တရား','နှလုံးသားနှင့် ကိုယ်ကျင့်တရား',
+  'ဝတ်ပြုခြင်းနှင့် ဇိကိရ်','ယုံကြည်ခြင်းနှင့် လမ်းညွှန်မှု','ခွင့်လွှတ်ခြင်းနှင့် နောင်တ','ခွင့်လွှတ်ခြင်းနှင့် နောင်တ','ရိက္ခာနှင့် ကောင်းကျိုး',
+  'နောင်တမလွန်ဘဝ','ဘေးကင်းရေးနှင့် ကာကွယ်မှု','ဘေးကင်းရေးနှင့် ကာကွယ်မှု','ဘေးကင်းရေးနှင့် ကာကွယ်မှု','စိတ်ပူပန်မှုနှင့် အခက်အခဲ',
+  'ကျန်းမာရေး','ဘေးကင်းရေးနှင့် ကာကွယ်မှု','ပညာနှင့် သင်ယူမှု','ပညာနှင့် သင်ယူမှု','နှလုံးသားနှင့် ကိုယ်ကျင့်တရား',
+  'ယုံကြည်ခြင်းနှင့် လမ်းညွှန်မှု','နှလုံးသားနှင့် ကိုယ်ကျင့်တရား','နှလုံးသားနှင့် ကိုယ်ကျင့်တရား','ဘေးကင်းရေးနှင့် ကာကွယ်မှု','ဘေးကင်းရေးနှင့် ကာကွယ်မှု',
+  'ဘေးကင်းရေးနှင့် ကာကွယ်မှု','ယုံကြည်ခြင်းနှင့် လမ်းညွှန်မှု','ရိက္ခာနှင့် ကောင်းကျိုး','ဘေးကင်းရေးနှင့် ကာကွယ်မှု','ဘဝအထွေထွေ',
+  'စိတ်ပူပန်မှုနှင့် အခက်အခဲ','ရိက္ခာနှင့် ကောင်းကျိုး','ဘေးကင်းရေးနှင့် ကာကွယ်မှု','ဝတ်ပြုခြင်းနှင့် ဇိကိရ်','ခွင့်လွှတ်ခြင်းနှင့် နောင်တ',
+];
+String _categoryForBaseMasnoon(String title) {
+  if (title.contains('စား') || title.contains('အစား')) return 'စားသောက်ခြင်း';
+  if (title.contains('အိပ်ရာ')) return 'အိပ်စက်ခြင်းနှင့် နိုးထခြင်း';
+  if (title.contains('အိမ်သာ') || title.contains('အိမ်သို့') || title.contains('အိမ်မှ')) return 'အိမ်နှင့် နေ့စဉ်ဘဝ';
+  if (title.contains('ဗလီ') || title.contains('အဇာန်')) return 'ဗလီနှင့် နမားဇ်';
+  if (title.contains('ယာဉ်')) return 'ခရီးသွားခြင်း';
+  if (title.contains('မိုး')) return 'ရာသီဥတု';
+  if (title.contains('နှာချေ')) return 'တွေ့ဆုံဆက်ဆံရေး';
+  if (title.contains('အဝတ်')) return 'အဝတ်အစား';
+  return 'နေ့စဉ်ဘဝ';
+}
+
+// 21 existing daily supplications + 40 existing hadith supplications + 9
+// additional Hisn al-Muslim supplications = exactly 70 entries.
+final List<DuaEntry> masnoonDuas = [
+  ..._baseMasnoonDuas.map((d) => DuaEntry(
+    title: d.title.isEmpty ? 'သက်သေခံခြင်း ဒုအာ' : d.title,
+    category: _categoryForBaseMasnoon(d.title),
+    reference: d.reference,
+    arabic: d.arabic,
+    transliteration: '',
+    meaning: '',
+  )),
+  ...List.generate(hadithDuas.length, (i) => DuaEntry(
+    title: _hadithMasnoonTitles[i],
+    category: _hadithMasnoonCategories[i],
+    reference: hadithDuas[i].reference,
+    arabic: hadithDuas[i].arabic,
+    transliteration: '',
+    meaning: '',
+  )),
+  const DuaEntry(title: 'မိုးခြိမ်းသံကြားသောအခါ ဖတ်ရန် ဒုအာ', category: 'ရာသီဥတု', reference: 'Al-Muwatta 2/992', arabic: 'سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ', transliteration: '', meaning: ''),
+  const DuaEntry(title: 'လေပြင်းတိုက်သောအခါ ဖတ်ရန် ဒုအာ', category: 'ရာသီဥတု', reference: 'Sunan Abi Dawud 5099; Sahih Muslim 899', arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَأَعُوذُ بِكَ مِنْ شَرِّهَا', transliteration: '', meaning: ''),
+  const DuaEntry(title: 'မိုးရွာပြီးနောက် ဖတ်ရန် ဒုအာ', category: 'ရာသီဥတု', reference: 'Al-Bukhari 1/205; Muslim 1/83', arabic: 'مُطِرْنَا بِفَضْلِ اللهِ وَرَحْمَتِهِ', transliteration: '', meaning: ''),
+  const DuaEntry(title: 'လဆန်းလကို မြင်သောအခါ ဖတ်ရန် ဒုအာ', category: 'ရာသီဥတုနှင့် လပြက္ခဒိန်', reference: 'At-Tirmidhi 5/504; Ad-Darimi 1/336', arabic: 'اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ وَالسَّلَامَةِ وَالْإِسْلَامِ وَالتَّوْفِيقِ لِمَا تُحِبُّ رَبَّنَا وَتَرْضَى رَبُّنَا وَرَبُّكَ اللَّهُ', transliteration: '', meaning: ''),
+  const DuaEntry(title: 'ဧည့်သည်အဖြစ် စားသောက်ပြီး အိမ်ရှင်အတွက် ဆုတောင်းရန်', category: 'စားသောက်ခြင်းနှင့် ဧည့်ခံခြင်း', reference: 'Muslim 3/1626', arabic: 'اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ', transliteration: '', meaning: ''),
+  const DuaEntry(title: 'အစားအစာ သို့မဟုတ် သောက်စရာ ပေးသူအတွက် ဒုအာ', category: 'စားသောက်ခြင်းနှင့် ဧည့်ခံခြင်း', reference: 'Muslim 3/26', arabic: 'اللَّهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِي وَأَسْقِ مَنْ سَقَانِي', transliteration: '', meaning: ''),
+  const DuaEntry(title: 'ဈေးသို့ ဝင်သောအခါ ဖတ်ရန် ဒုအာ', category: 'ဈေးဝယ်ခြင်းနှင့် နေ့စဉ်ဘဝ', reference: 'At-Tirmidhi 5/491; Sahih Ibn Majah 2/21', arabic: 'لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', transliteration: '', meaning: ''),
+  const DuaEntry(title: 'စုဝေးပွဲမှ ထွက်ခွာမီ ဖတ်ရန် ဒုအာ', category: 'တွေ့ဆုံဆက်ဆံရေးနှင့် စုဝေးပွဲ', reference: 'Sahih at-Tirmidhi 3/153; Sahih Ibn Majah 2/321', arabic: 'رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الْغَفُورُ', transliteration: '', meaning: ''),
+  const DuaEntry(title: 'ကိုယ်ခန္ဓာ နာကျင်သောအခါ ဖတ်ရန် ဒုအာ', category: 'ကျန်းမာရေး', reference: 'Muslim 4/1728', arabic: 'بِسْمِ اللهِ أَعُوذُ بِاللهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ', transliteration: '', meaning: ''),
+];
+
 final ValueNotifier<ThemeMode> mentorThemeMode = ValueNotifier<ThemeMode>(ThemeMode.light);
 
 class MentorApp extends StatelessWidget {
@@ -718,6 +815,9 @@ class _MentorHomeState extends State<MentorHome> {
   int duaSection = -1;
   bool showKalimahs = false;
   int? selectedKalimah;
+  int? selectedDuaIndex;
+  PageController? duaPageController;
+  PageController? kalimahPageController;
   Timer? timer;
   DateTime now = DateTime.now();
   Map<String, dynamic> taskData = {};
@@ -809,6 +909,8 @@ class _MentorHomeState extends State<MentorHome> {
       controller.dispose();
     }
     duaSearchController.dispose();
+    duaPageController?.dispose();
+    kalimahPageController?.dispose();
     super.dispose();
   }
 
@@ -969,9 +1071,41 @@ class _MentorHomeState extends State<MentorHome> {
         '${seconds.toString().padLeft(2, '0')}';
   }
 
+  Future<bool> _handleSystemBack() async {
+    if (selectedIndex == 2) {
+      if (showDuaSearch) {
+        setState(() => showDuaSearch = false);
+        return false;
+      }
+      if (showKalimahs) {
+        if (selectedKalimah != null) {
+          setState(() { selectedKalimah = null; kalimahPageController?.dispose(); kalimahPageController = null; });
+          return false;
+        }
+        setState(() => showKalimahs = false);
+        return false;
+      }
+      if (selectedDuaIndex != null) {
+        setState(() => selectedDuaIndex = null);
+        return false;
+      }
+      if (duaSection != -1) {
+        setState(() => duaSection = -1);
+        return false;
+      }
+    }
+    if (selectedIndex == 4 && (showQiblaFromMore || showHijriCalendarFromMore || showNamazFromMore)) {
+      setState(() { showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; });
+      return false;
+    }
+    return true;
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WillPopScope(
+      onWillPop: _handleSystemBack,
+      child: Scaffold(
       body: SafeArea(
         child: IndexedStack(
           index: selectedIndex,
@@ -1025,7 +1159,7 @@ class _MentorHomeState extends State<MentorHome> {
           ),
         ],
       ),
-    );
+    ));
   }
 
 
@@ -1218,7 +1352,6 @@ class _MentorHomeState extends State<MentorHome> {
             Text('မနေ့က နောက်ဆုံးစာမျက်နှာ: ${previousPage?.toInt() ?? '-'}'),
             const SizedBox(height: 8),
             TextFormField(
-              key: ValueKey('hifz-${hifzPage ?? 0}'),
               initialValue: hifzPage?.toString() ?? '',
               keyboardType: TextInputType.number,
               decoration: const InputDecoration(
@@ -2199,7 +2332,7 @@ class _MentorHomeState extends State<MentorHome> {
                 itemCount: kalimahs.length,
                 separatorBuilder: (_, __) => const SizedBox(height: 10),
                 itemBuilder: (context, index) => InkWell(
-                  onTap: () => setState(() => selectedKalimah = index),
+                  onTap: () => setState(() { selectedKalimah = index; kalimahPageController?.dispose(); kalimahPageController = PageController(initialPage: index); }),
                   borderRadius: BorderRadius.circular(16),
                   child: Container(
                     width: double.infinity,
@@ -2223,41 +2356,34 @@ class _MentorHomeState extends State<MentorHome> {
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
           child: Row(children: [
-            IconButton(onPressed: () => setState(() => selectedKalimah = null), icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary)),
+            IconButton(onPressed: () => setState(() { selectedKalimah = null; kalimahPageController?.dispose(); kalimahPageController = null; }), icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary)),
             Expanded(child: Text(item.title, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 19, fontWeight: FontWeight.bold))),
           ]),
         ),
-        Expanded(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(18, 8, 18, 28), child: Container(
-          width: double.infinity, padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: Theme.of(context).colorScheme.outlineVariant)),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text('မူရင်း PDF အတိုင်း', textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 13, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 10),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: InteractiveViewer(
-                minScale: 1,
-                maxScale: 4,
-                child: Image.asset(
-                  'assets/images/kalimah/page-${selectedKalimah! + 1}.png',
-                  width: double.infinity,
-                  fit: BoxFit.contain,
-                  filterQuality: FilterQuality.high,
-                  errorBuilder: (context, error, stackTrace) => const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Text('PDF စာမျက်နှာကို ဖွင့်မရပါ။ assets ဖိုင်များကို စစ်ဆေးပါ။'),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'မူရင်းစာမျက်နှာတွင် မြန်မာဘာသာပြန် ပါဝင်ပြီးဖြစ်သည်။',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
-            ),
-          ]),
-        ))),
+        Expanded(child: PageView.builder(
+          controller: kalimahPageController ??= PageController(initialPage: selectedKalimah!),
+          itemCount: kalimahs.length,
+          onPageChanged: (index) => setState(() => selectedKalimah = index),
+          itemBuilder: (context, index) {
+            final current = kalimahs[index];
+            return SingleChildScrollView(padding: const EdgeInsets.fromLTRB(18, 8, 18, 10), child: Container(
+              width: double.infinity, padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: Theme.of(context).colorScheme.outlineVariant)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Directionality(textDirection: ui.TextDirection.rtl, child: Text(current.arabic, textAlign: TextAlign.center, style: TextStyle(fontFamily: arabicFontFamily, fontSize: 30, height: 2.35, color: Theme.of(context).colorScheme.onSurface))),
+                const SizedBox(height: 22),
+                Text('မြန်မာအဓိပ္ပာယ်', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 13, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 7),
+                Text(current.meaning, style: TextStyle(fontSize: 14, height: 1.9, color: Theme.of(context).colorScheme.onSurface)),
+              ]),
+            ));
+          },
+        )),
+        Padding(padding: const EdgeInsets.fromLTRB(18, 4, 18, 14), child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          OutlinedButton.icon(onPressed: selectedKalimah! > 0 ? () => kalimahPageController?.previousPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_left), label: const Text('ရှေ့')),
+          Text('${selectedKalimah! + 1} / ${kalimahs.length}', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold)),
+          OutlinedButton.icon(onPressed: selectedKalimah! < kalimahs.length - 1 ? () => kalimahPageController?.nextPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_right), label: const Text('နောက်')),
+        ])),
       ]);
     }
     if (duaSection == -1) {
@@ -2283,7 +2409,7 @@ class _MentorHomeState extends State<MentorHome> {
             const SizedBox(height: 24),
             _duaCategoryCard(
               title: 'Masnoon Dua',
-              subtitle: 'တမန်တော်မြတ် ﷺ ထံမှ ဆင့်ပြန်လာသော ဒုအာများ',
+              subtitle: 'အမျိုးအစားခွဲထားသော ဒုအာ ၇၀',
               icon: Icons.auto_stories_outlined,
               onTap: () => setState(() => duaSection = 0),
             ),
@@ -2323,6 +2449,7 @@ class _MentorHomeState extends State<MentorHome> {
         : duaSection == 1
             ? rabbanaDuas
             : hadithDuas;
+    if (selectedDuaIndex != null) return _duaDetailPage(entries);
     return Column(
       children: [
         Padding(
@@ -2348,13 +2475,52 @@ class _MentorHomeState extends State<MentorHome> {
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
             itemCount: entries.length,
             separatorBuilder: (_, __) => const SizedBox(height: 14),
-            itemBuilder: (context, index) => _duaEntryCard(entries[index], index + 1),
+            itemBuilder: (context, index) {
+              final dua = entries[index];
+              final showGroup = duaSection == 0 && (index == 0 || entries[index - 1].category != dua.category);
+              return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                if (showGroup) Padding(
+                  padding: EdgeInsets.only(bottom: 9, top: index == 0 ? 0 : 10),
+                  child: Text(dua.category, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 15, fontWeight: FontWeight.bold)),
+                ),
+                _duaEntryCard(dua, index + 1, onTap: () {
+                  setState(() {
+                    selectedDuaIndex = index;
+                    duaPageController?.dispose();
+                    duaPageController = PageController(initialPage: index);
+                  });
+                }),
+              ]);
+            },
           ),
         ),
       ],
     );
   }
 
+
+  Widget _duaDetailPage(List<DuaEntry> entries) {
+    final controller = duaPageController ??= PageController(initialPage: selectedDuaIndex ?? 0);
+    return Column(children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 8, 16, 8),
+        child: Row(children: [
+          IconButton(onPressed: () => setState(() => selectedDuaIndex = null), icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary)),
+          Expanded(child: Text('${selectedDuaIndex! + 1} / ${entries.length}', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold, fontSize: 18))),
+        ]),
+      ),
+      Expanded(child: PageView.builder(
+        controller: controller,
+        itemCount: entries.length,
+        onPageChanged: (index) => setState(() => selectedDuaIndex = index),
+        itemBuilder: (context, index) => SingleChildScrollView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 16), child: _duaEntryCard(entries[index], index + 1)),
+      )),
+      Padding(padding: const EdgeInsets.fromLTRB(18, 4, 18, 14), child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+        OutlinedButton.icon(onPressed: selectedDuaIndex! > 0 ? () => controller.previousPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_left), label: const Text('ရှေ့')), 
+        OutlinedButton.icon(onPressed: selectedDuaIndex! < entries.length - 1 ? () => controller.nextPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_right), label: const Text('နောက်')),
+      ])),
+    ]);
+  }
 
   Widget duaSearchPage() {
     final query = duaSearchController.text.trim().toLowerCase();
@@ -2455,8 +2621,11 @@ class _MentorHomeState extends State<MentorHome> {
     );
   }
 
-  Widget _duaEntryCard(DuaEntry dua, int number) {
-    return Container(
+  Widget _duaEntryCard(DuaEntry dua, int number, {VoidCallback? onTap}) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(18),
+      child: Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -2477,21 +2646,25 @@ class _MentorHomeState extends State<MentorHome> {
               style: TextStyle(fontSize: 30, height: 2.35, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w400, fontFamily: arabicFontFamily),
             ),
           ),
-          const SizedBox(height: 18),
-          Text('အသံထွက်', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 12, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 5),
-          Text(dua.transliteration, style: TextStyle(fontSize: 14, height: 1.6, color: Theme.of(context).colorScheme.onSurface)),
-          const SizedBox(height: 14),
-          Text('မြန်မာအဓိပ္ပာယ်', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 12, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 5),
-          Text(dua.meaning, style: TextStyle(fontSize: 14, height: 1.8, color: Theme.of(context).colorScheme.onSurface)),
-          if (dua.reference.isNotEmpty) ...[
+          if (dua.category.isEmpty && !rabbanaDuas.contains(dua)) ...[
+            const SizedBox(height: 18),
+            Text('အသံထွက်', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 12, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 5),
+            Text(dua.transliteration, style: TextStyle(fontSize: 14, height: 1.6, color: Theme.of(context).colorScheme.onSurface)),
+          ],
+          if (dua.category.isEmpty) ...[
+            const SizedBox(height: 14),
+            Text('မြန်မာအဓိပ္ပာယ်', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 12, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 5),
+            Text(dua.meaning, style: TextStyle(fontSize: 14, height: 1.8, color: Theme.of(context).colorScheme.onSurface)),
+          ],
+          if (dua.reference.isNotEmpty && dua.category.isEmpty) ...[
             const SizedBox(height: 12),
             Text('ရင်းမြစ်: ${dua.reference}', style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5)),
           ],
         ],
       ),
-    );
+    ));
   }
 
   Widget featureCard(String title, IconData icon, int index) {
