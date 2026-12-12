@@ -1619,7 +1619,7 @@ class _MentorHomeState extends State<MentorHome> {
         _moreTile('Hijri Calendar', 'Islamic date and Hijri month view', Icons.calendar_month_outlined, () {
           setState(() { showHijriCalendarFromMore = true; showQiblaFromMore = false; showNamazFromMore = false; hijriMonthOffset = 0; });
         }),
-        _moreTile('Namaz', 'Rakah guide for the five daily prayers', Icons.menu_book_outlined, () {
+        _moreTile('Namaz Rakats', 'နမားဇ်ရကအသ်ဇယား', Icons.menu_book_outlined, () {
           setState(() { showNamazFromMore = true; showQiblaFromMore = false; showHijriCalendarFromMore = false; });
         }),
       ],
@@ -1748,7 +1748,7 @@ class _MentorHomeState extends State<MentorHome> {
               icon: const Icon(Icons.arrow_back),
             ),
             const Expanded(
-              child: Text('Namaz', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+              child: Text('Namaz Rakats', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
             ),
           ]),
         ),
@@ -2250,14 +2250,12 @@ class _MentorHomeState extends State<MentorHome> {
                 ),
               ),
             ),
-            const SizedBox(height: 22),
-            Text('အသံထွက်', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 13, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 7),
-            Text(item.transliteration, style: TextStyle(fontSize: 14, height: 1.8, color: Theme.of(context).colorScheme.onSurface)),
-            const SizedBox(height: 18),
-            Text('မြန်မာအဓိပ္ပာယ်', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 13, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 7),
-            Text(item.meaning, style: TextStyle(fontSize: 14, height: 1.9, color: Theme.of(context).colorScheme.onSurface)),
+            const SizedBox(height: 8),
+            Text(
+              'မူရင်းစာမျက်နှာတွင် မြန်မာဘာသာပြန် ပါဝင်ပြီးဖြစ်သည်။',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
+            ),
           ]),
         ))),
       ]);
