@@ -790,6 +790,7 @@ class _MentorHomeState extends State<MentorHome> {
   final TextEditingController duaSearchController = TextEditingController();
   int hijriMonthOffset = 0;
   bool zakatHawlCompleted = false;
+  bool zakatCalculated = false;
   List<Map<String, dynamic>> zakatPayments = [];
   final Map<String, TextEditingController> zakatInputs = {
     'cash': TextEditingController(),
@@ -2104,7 +2105,7 @@ class _MentorHomeState extends State<MentorHome> {
       child: TextField(
         controller: zakatInputs[key],
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        onChanged: (_) => setState(() {}),
+        onChanged: (_) => setState(() => zakatCalculated = false),
         decoration: InputDecoration(
           labelText: label,
           hintText: hint ?? '0',
@@ -2122,7 +2123,7 @@ class _MentorHomeState extends State<MentorHome> {
       child: TextField(
         controller: zakatInputs[key],
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        onChanged: (_) => setState(() {}),
+        onChanged: (_) => setState(() => zakatCalculated = false),
         decoration: InputDecoration(
           labelText: label,
           suffixText: suffix,
@@ -2202,7 +2203,10 @@ class _MentorHomeState extends State<MentorHome> {
             contentPadding: EdgeInsets.zero,
             value: zakatHawlCompleted,
             activeColor: emerald,
-            onChanged: (v) => setState(() => zakatHawlCompleted = v ?? false),
+            onChanged: (v) => setState(() {
+              zakatHawlCompleted = v ?? false;
+              zakatCalculated = false;
+            }),
             title: const Text('Nisab ပမာဏပြည့်ပြီး ဟိဂျရီတစ်နှစ်ပြည့်ပြီ'),
             controlAffinity: ListTileControlAffinity.leading,
           ),
@@ -2224,20 +2228,43 @@ class _MentorHomeState extends State<MentorHome> {
         ),
         const SizedBox(height: 14),
         _zakatSection('စုစုပေါင်းပေးရမည့် ဇကားသ် Amount', Icons.account_balance_wallet, [
-          Text('ဇကားသ်နှုန်း: ၄၀ ပုံ ၁ ပုံ (၂.၅%)', style: const TextStyle(color: Colors.black54)),
-          const SizedBox(height: 5),
-          Text(_mmk(due), style: const TextStyle(color: emerald, fontSize: 24, fontWeight: FontWeight.bold)),
-          Text(eligible ? 'တွက်ချက်ထားသော ဇကားသ်ပမာဏ' : 'Nisab နှင့် Hawl သတ်မှတ်ချက် မပြည့်မီသေးပါ။', style: const TextStyle(color: Colors.black54, fontSize: 12)),
+          const Text('ဇကားသ်နှုန်း: ၄၀ ပုံ ၁ ပုံ (၂.၅%)', style: TextStyle(color: Colors.black54)),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(backgroundColor: emerald, padding: const EdgeInsets.symmetric(vertical: 13)),
+              onPressed: () => setState(() => zakatCalculated = true),
+              icon: const Icon(Icons.calculate_outlined),
+              label: const Text('တွက်ချက်မည် (Calculate)'),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            zakatCalculated ? _mmk(due) : '— MMK',
+            style: const TextStyle(color: emerald, fontSize: 24, fontWeight: FontWeight.bold),
+          ),
+          Text(
+            !zakatCalculated
+                ? 'ပိုင်ဆိုင်မှုများထည့်ပြီး တွက်ချက်မည်ကို နှိပ်ပါ။'
+                : (eligible ? 'တွက်ချက်ထားသော ဇကားသ်ပမာဏ (၂.၅%)' : (!zakatHawlCompleted ? 'ဟိဂျရီတစ်နှစ်ပြည့်ကြောင်း အမှန်ခြစ်ပါ။' : 'Nisab ပမာဏ မပြည့်မီသေးပါ။')),
+            style: const TextStyle(color: Colors.black54, fontSize: 12),
+          ),
         ]),
         _zakatSection('ဇကားသ်ရှင်းတမ်း', Icons.receipt_long, [
           _ledgerAmountLine('ပေးပြီးငွေ', _zakatPaidTotal()),
-          _ledgerAmountLine('ကျန်ငွေ', math.max(0.0, due - _zakatPaidTotal()).toDouble(), bold: true),
+          _ledgerAmountLine('ကျန်ငွေ', math.max(0.0, (zakatCalculated ? due : 0.0) - _zakatPaidTotal()).toDouble(), bold: true),
           const SizedBox(height: 8),
           SizedBox(width: double.infinity, child: FilledButton.icon(
             style: FilledButton.styleFrom(backgroundColor: emerald),
-            onPressed: () => _showZakatLedger(due),
+            onPressed: zakatCalculated ? () => _showZakatLedger(due) : null,
             icon: const Icon(Icons.list_alt), label: const Text('ဇကားသ်ရှင်းတမ်း ကြည့်ရန်'),
           )),
+          if (!zakatCalculated)
+            const Padding(
+              padding: EdgeInsets.only(top: 6),
+              child: Text('ဇကားသ်ပမာဏကို အရင်တွက်ချက်ပါ။', style: TextStyle(color: Colors.black54, fontSize: 12)),
+            ),
         ]),
         const SizedBox(height: 12),
         const Text('မှတ်ချက်: ရွှေဝတ်ဆင်အသုံးပြုမှု၊ အကြွေး၊ အစုရှယ်ယာနှင့် ပိုင်ဆိုင်မှုအမျိုးအစားအလိုက် ပညာရှင်များအကြား သဘောထားကွဲပြားနိုင်သည်။ ဤရလဒ်သည် ကိုယ်တိုင်ထည့်သွင်းသော ဈေးနှုန်းများအပေါ် အခြေခံသည့် ခန့်မှန်းတွက်ချက်မှုသာဖြစ်ပြီး အတည်ပြု Fatwa မဟုတ်ပါ။', style: TextStyle(color: Colors.black54, fontSize: 12, height: 1.6)),
