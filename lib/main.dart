@@ -790,6 +790,7 @@ class _MentorHomeState extends State<MentorHome> {
   final TextEditingController duaSearchController = TextEditingController();
   int hijriMonthOffset = 0;
   bool zakatHawlCompleted = false;
+  List<Map<String, dynamic>> zakatPayments = [];
   final Map<String, TextEditingController> zakatInputs = {
     'cash': TextEditingController(),
     'bank': TextEditingController(),
@@ -820,7 +821,214 @@ class _MentorHomeState extends State<MentorHome> {
     loadTaskData();
     _loadHijriPreferences();
     _loadThemePreference();
+    _loadZakatPayments();
   }
+
+  Future<void> _loadZakatPayments() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString('mentor_zakat_payments') ?? '[]';
+    List<Map<String, dynamic>> loaded = [];
+    try {
+      loaded = (jsonDecode(raw) as List)
+          .map((item) => Map<String, dynamic>.from(item as Map))
+          .toList();
+    } catch (_) {}
+    if (!mounted) return;
+    setState(() => zakatPayments = loaded);
+  }
+
+  Future<void> _saveZakatPayments() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('mentor_zakat_payments', jsonEncode(zakatPayments));
+  }
+
+  double _zakatPaidTotal() => zakatPayments.fold<double>(
+      0, (sum, item) => sum + ((item['amount'] as num?)?.toDouble() ?? 0));
+
+  Future<void> _editZakatPayment({int? index}) async {
+    final old = index == null ? null : zakatPayments[index];
+    final nameController = TextEditingController(text: old?['name']?.toString() ?? '');
+    final amountController = TextEditingController(
+        text: old == null ? '' : NumberFormat('0.##').format((old['amount'] as num).toDouble()));
+    DateTime pickedDate = old == null
+        ? DateTime.now()
+        : DateTime.tryParse(old['date']?.toString() ?? '') ?? DateTime.now();
+    final formKey = GlobalKey<FormState>();
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, refreshDialog) => AlertDialog(
+          title: Text(old == null ? 'ဇကားသ် ပေးချေမှုထည့်ရန်' : 'စာရင်းပြင်ရန်'),
+          content: SingleChildScrollView(
+            child: Form(
+              key: formKey,
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                TextFormField(
+                  controller: nameController,
+                  decoration: const InputDecoration(labelText: 'လက်ခံသူအမည်'),
+                  validator: (v) => (v == null || v.trim().isEmpty) ? 'အမည်ထည့်ပါ' : null,
+                ),
+                const SizedBox(height: 10),
+                TextFormField(
+                  controller: amountController,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  decoration: const InputDecoration(labelText: 'ပေးချေသည့်ငွေ', suffixText: 'MMK'),
+                  validator: (v) {
+                    final n = double.tryParse((v ?? '').replaceAll(',', '').trim());
+                    return n == null || n <= 0 ? 'မှန်ကန်သောငွေပမာဏထည့်ပါ' : null;
+                  },
+                ),
+                const SizedBox(height: 12),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.calendar_month, color: emerald),
+                  title: const Text('ပေးချေသည့်နေ့'),
+                  subtitle: Text(DateFormat('dd-MM-yyyy').format(pickedDate)),
+                  onTap: () async {
+                    final chosen = await showDatePicker(
+                      context: context,
+                      initialDate: pickedDate,
+                      firstDate: DateTime(2000),
+                      lastDate: DateTime(2100),
+                    );
+                    if (chosen != null) refreshDialog(() => pickedDate = chosen);
+                  },
+                ),
+              ]),
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('မလုပ်တော့ပါ')),
+            FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: emerald),
+              onPressed: () {
+                if (formKey.currentState!.validate()) Navigator.pop(dialogContext, true);
+              },
+              child: const Text('သိမ်းမည်'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (result == true && mounted) {
+      final entry = <String, dynamic>{
+        'name': nameController.text.trim(),
+        'amount': double.parse(amountController.text.replaceAll(',', '').trim()),
+        'date': DateFormat('yyyy-MM-dd').format(pickedDate),
+      };
+      setState(() {
+        if (index == null) {
+          zakatPayments.add(entry);
+        } else {
+          zakatPayments[index] = entry;
+        }
+      });
+      await _saveZakatPayments();
+    }
+    nameController.dispose();
+    amountController.dispose();
+  }
+
+  Future<void> _deleteZakatPayment(int index) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('စာရင်းဖျက်မလား?'),
+        content: const Text('ဒီပေးချေမှုမှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား။'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('မဖျက်ပါ')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('ဖျက်မည်')),
+        ],
+      ),
+    );
+    if (confirmed == true && mounted) {
+      setState(() => zakatPayments.removeAt(index));
+      await _saveZakatPayments();
+    }
+  }
+
+  Future<void> _showZakatLedger(double zakatDue) async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, refreshDialog) {
+          final paid = _zakatPaidTotal();
+          final remaining = math.max(0.0, zakatDue - paid);
+          return AlertDialog(
+            title: const Text('ဇကားသ်ရှင်းတမ်း'),
+            content: SizedBox(
+              width: double.maxFinite,
+              height: 480,
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(color: const Color(0xFFEAF2ED), borderRadius: BorderRadius.circular(12)),
+                  child: Column(children: [
+                    _ledgerAmountLine('ပေးရမည့်စုစုပေါင်း', zakatDue),
+                    _ledgerAmountLine('ပေးပြီးငွေ', paid),
+                    const Divider(),
+                    _ledgerAmountLine('ကျန်ငွေ', remaining, bold: true),
+                  ]),
+                ),
+                const SizedBox(height: 12),
+                Align(alignment: Alignment.centerRight, child: FilledButton.icon(
+                  style: FilledButton.styleFrom(backgroundColor: emerald),
+                  onPressed: () async {
+                    await _editZakatPayment();
+                    refreshDialog(() {});
+                  },
+                  icon: const Icon(Icons.add), label: const Text('စာရင်းထည့်ရန်'),
+                )),
+                const SizedBox(height: 6),
+                Flexible(
+                  child: zakatPayments.isEmpty
+                      ? const Padding(padding: EdgeInsets.all(18), child: Text('ပေးချေမှုစာရင်း မရှိသေးပါ။'))
+                      : ListView.separated(
+                          shrinkWrap: true,
+                          itemCount: zakatPayments.length,
+                          separatorBuilder: (_, __) => const Divider(height: 1),
+                          itemBuilder: (context, i) {
+                            final item = zakatPayments[i];
+                            final date = DateTime.tryParse(item['date']?.toString() ?? '') ?? DateTime.now();
+                            final amount = (item['amount'] as num?)?.toDouble() ?? 0;
+                            return ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              title: Text(item['name']?.toString() ?? ''),
+                              subtitle: Text(DateFormat('dd-MM-yyyy').format(date)),
+                              trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                                Text(_mmk(amount), style: const TextStyle(fontWeight: FontWeight.bold, color: emerald)),
+                                PopupMenuButton<String>(
+                                  onSelected: (choice) async {
+                                    if (choice == 'edit') await _editZakatPayment(index: i);
+                                    if (choice == 'delete') await _deleteZakatPayment(i);
+                                    refreshDialog(() {});
+                                  },
+                                  itemBuilder: (_) => const [
+                                    PopupMenuItem(value: 'edit', child: Text('ပြင်ရန်')),
+                                    PopupMenuItem(value: 'delete', child: Text('ဖျက်ရန်')),
+                                  ],
+                                ),
+                              ]),
+                            );
+                          },
+                        ),
+                ),
+              ]),
+            ),
+            actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('ပိတ်မည်'))],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _ledgerAmountLine(String label, double amount, {bool bold = false}) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 3),
+    child: Row(children: [
+      Expanded(child: Text(label, style: TextStyle(fontWeight: bold ? FontWeight.bold : FontWeight.normal))),
+      Text(_mmk(amount), style: TextStyle(fontWeight: FontWeight.bold, color: bold ? emerald : Colors.black87)),
+    ]),
+  );
 
   Future<void> _loadThemePreference() async {
     final prefs = await SharedPreferences.getInstance();
@@ -2014,6 +2222,23 @@ class _MentorHomeState extends State<MentorHome> {
             Text(!zakatHawlCompleted ? 'ဟိဂျရီတစ်နှစ်ပြည့်ကြောင်း အမှန်ခြစ်ပါ။' : (netAssets < nisabValue ? 'Nisab မပြည့်သေးပါ။' : 'Nisab နှင့် Hawl ပြည့်မီပါသည်။'), style: const TextStyle(color: Colors.white70, fontSize: 12)),
           ]),
         ),
+        const SizedBox(height: 14),
+        _zakatSection('စုစုပေါင်းပေးရမည့် ဇကားသ် Amount', Icons.account_balance_wallet, [
+          Text('ဇကားသ်နှုန်း: ၄၀ ပုံ ၁ ပုံ (၂.၅%)', style: const TextStyle(color: Colors.black54)),
+          const SizedBox(height: 5),
+          Text(_mmk(due), style: const TextStyle(color: emerald, fontSize: 24, fontWeight: FontWeight.bold)),
+          Text(eligible ? 'တွက်ချက်ထားသော ဇကားသ်ပမာဏ' : 'Nisab နှင့် Hawl သတ်မှတ်ချက် မပြည့်မီသေးပါ။', style: const TextStyle(color: Colors.black54, fontSize: 12)),
+        ]),
+        _zakatSection('ဇကားသ်ရှင်းတမ်း', Icons.receipt_long, [
+          _ledgerAmountLine('ပေးပြီးငွေ', _zakatPaidTotal()),
+          _ledgerAmountLine('ကျန်ငွေ', math.max(0.0, due - _zakatPaidTotal()).toDouble(), bold: true),
+          const SizedBox(height: 8),
+          SizedBox(width: double.infinity, child: FilledButton.icon(
+            style: FilledButton.styleFrom(backgroundColor: emerald),
+            onPressed: () => _showZakatLedger(due),
+            icon: const Icon(Icons.list_alt), label: const Text('ဇကားသ်ရှင်းတမ်း ကြည့်ရန်'),
+          )),
+        ]),
         const SizedBox(height: 12),
         const Text('မှတ်ချက်: ရွှေဝတ်ဆင်အသုံးပြုမှု၊ အကြွေး၊ အစုရှယ်ယာနှင့် ပိုင်ဆိုင်မှုအမျိုးအစားအလိုက် ပညာရှင်များအကြား သဘောထားကွဲပြားနိုင်သည်။ ဤရလဒ်သည် ကိုယ်တိုင်ထည့်သွင်းသော ဈေးနှုန်းများအပေါ် အခြေခံသည့် ခန့်မှန်းတွက်ချက်မှုသာဖြစ်ပြီး အတည်ပြု Fatwa မဟုတ်ပါ။', style: TextStyle(color: Colors.black54, fontSize: 12, height: 1.6)),
       ],
