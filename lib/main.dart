@@ -791,6 +791,7 @@ class _MentorHomeState extends State<MentorHome> {
   int hijriMonthOffset = 0;
   bool zakatHawlCompleted = false;
   bool zakatCalculated = false;
+  final TextEditingController zakatNisabController = TextEditingController(text: '7500000');
   List<Map<String, dynamic>> zakatPayments = [];
   final Map<String, TextEditingController> zakatInputs = {
     'cash': TextEditingController(),
@@ -823,6 +824,23 @@ class _MentorHomeState extends State<MentorHome> {
     _loadHijriPreferences();
     _loadThemePreference();
     _loadZakatPayments();
+    _loadZakatNisab();
+  }
+
+  Future<void> _loadZakatNisab() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getDouble('mentor_zakat_nisab_mmk');
+    if (saved != null && mounted) {
+      setState(() {
+        zakatNisabController.text = NumberFormat('0.##').format(saved);
+        zakatCalculated = false;
+      });
+    }
+  }
+
+  Future<void> _saveZakatNisab(double value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setDouble('mentor_zakat_nisab_mmk', value);
   }
 
   Future<void> _loadZakatPayments() async {
@@ -1074,6 +1092,7 @@ class _MentorHomeState extends State<MentorHome> {
     for (final controller in zakatInputs.values) {
       controller.dispose();
     }
+    zakatNisabController.dispose();
     duaSearchController.dispose();
     duaPageController?.dispose();
     kalimahPageController?.dispose();
@@ -2161,9 +2180,8 @@ class _MentorHomeState extends State<MentorHome> {
     final totalAssets = otherAssets + goldValue + silverValue;
     final shortDebts = _zakatValue('shortDebts');
     final netAssets = math.max(0.0, totalAssets - shortDebts);
-    final mixedAssets = otherAssets > 0 || silverGrams > 0 || (goldGrams > 0 && silverGrams > 0);
-    final nisabValue = mixedAssets ? 612.36 * silverPrice : 87.48 * goldPrice;
-    final eligible = (mixedAssets ? silverPrice > 0 : goldPrice > 0) && netAssets >= nisabValue && zakatHawlCompleted;
+    final nisabValue = double.tryParse(zakatNisabController.text.replaceAll(',', '').trim()) ?? 0;
+    final eligible = nisabValue > 0 && netAssets >= nisabValue && zakatHawlCompleted;
     final due = eligible ? netAssets * 0.025 : 0.0;
 
     return ListView(
@@ -2173,6 +2191,38 @@ class _MentorHomeState extends State<MentorHome> {
         const SizedBox(height: 6),
         const Text('Hanafi estimate • MMK', style: TextStyle(color: Colors.black54)),
         const SizedBox(height: 16),
+        _zakatSection('ယခုနှစ် Zakat Nisab သတ်မှတ်ပမာဏ', Icons.tune, [
+          const Text('အိုလမာများ ကြေညာထားသော ယခုနှစ် Nisab ပမာဏကို ဤနေရာတွင် ကိုယ်တိုင်ပြင်ဆင်ထည့်နိုင်ပါသည်။ ဥပမာ ၇၅ သိန်း သို့မဟုတ် ၈၀ သိန်း။', style: TextStyle(color: Colors.black54, fontSize: 12, height: 1.5)),
+          const SizedBox(height: 10),
+          TextField(
+            controller: zakatNisabController,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            onChanged: (_) => setState(() => zakatCalculated = false),
+            decoration: InputDecoration(
+              labelText: 'Zakat Nisab ပမာဏ',
+              hintText: 'ဥပမာ 8000000',
+              suffixText: 'MMK',
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+              isDense: true,
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(width: double.infinity, child: OutlinedButton.icon(
+            onPressed: () async {
+              final value = double.tryParse(zakatNisabController.text.replaceAll(',', '').trim()) ?? 0;
+              if (value <= 0) {
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Nisab ပမာဏကို မှန်ကန်စွာ ထည့်ပါ။')));
+                return;
+              }
+              await _saveZakatNisab(value);
+              if (!mounted) return;
+              setState(() => zakatCalculated = false);
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('ယခုနှစ် Nisab ပမာဏကို သိမ်းဆည်းပြီးပါပြီ။')));
+            },
+            icon: const Icon(Icons.save_outlined),
+            label: const Text('Nisab ပမာဏ သိမ်းမည်'),
+          )),
+        ]),
         _zakatSection('Cash & Savings', Icons.account_balance_wallet, [
           _moneyField('cash', 'လက်ထဲရှိ ငွေသား'),
           _moneyField('bank', 'ဘဏ် / Mobile Wallet ငွေ'),
@@ -2196,9 +2246,9 @@ class _MentorHomeState extends State<MentorHome> {
           const Text('အနာဂတ်နှစ်ရှည်ပေးဆပ်ရမည့် အကြွေးအားလုံးကို တစ်ခါတည်း မနုတ်ပါနှင့်။ လက်ရှိပေးရန်ကျသင့်သည့်ပမာဏကိုသာ ထည့်ပါ။', style: TextStyle(color: Colors.black54, fontSize: 12)),
         ]),
         _zakatSection('Nisab & Hawl', Icons.verified_outlined, [
-          Text('Nisab တန်ဖိုး: ${_mmk(nisabValue)}', style: const TextStyle(fontWeight: FontWeight.bold, color: emerald)),
+          Text('သတ်မှတ်ထားသော Nisab: ${_mmk(nisabValue)}', style: const TextStyle(fontWeight: FontWeight.bold, color: emerald)),
           const SizedBox(height: 6),
-          const Text('ရောနှောပိုင်ဆိုင်မှုအတွက် ငွေ 612.36g တန်ဖိုး၊ ရွှေတစ်မျိုးတည်းအတွက် ရွှေ 87.48g တန်ဖိုးကို အခြေခံထားသော ခန့်မှန်းစံနှုန်းဖြစ်သည်။', style: TextStyle(fontSize: 12, color: Colors.black54)),
+          const Text('အထက်ပါ Nisab ပမာဏကို ယခုနှစ်အတွက် အိုလမာများ ကြေညာထားသော သတ်မှတ်ချက်အတိုင်း ကိုယ်တိုင်ပြင်ဆင်နိုင်ပါသည်။', style: TextStyle(fontSize: 12, color: Colors.black54)),
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,
             value: zakatHawlCompleted,
@@ -2223,7 +2273,7 @@ class _MentorHomeState extends State<MentorHome> {
             const Divider(color: Colors.white38, height: 22),
             Text(eligible ? 'ပေးရန် Zakat (2.5%): ${_mmk(due)}' : 'ပေးရန် Zakat: ${_mmk(0)}', style: const TextStyle(color: gold, fontSize: 19, fontWeight: FontWeight.bold)),
             const SizedBox(height: 7),
-            Text(!zakatHawlCompleted ? 'ဟိဂျရီတစ်နှစ်ပြည့်ကြောင်း အမှန်ခြစ်ပါ။' : (netAssets < nisabValue ? 'Nisab မပြည့်သေးပါ။' : 'Nisab နှင့် Hawl ပြည့်မီပါသည်။'), style: const TextStyle(color: Colors.white70, fontSize: 12)),
+            Text(nisabValue <= 0 ? 'Nisab ပမာဏကို အရင်ထည့်ပါ။' : (!zakatHawlCompleted ? 'ဟိဂျရီတစ်နှစ်ပြည့်ကြောင်း အမှန်ခြစ်ပါ။' : (netAssets < nisabValue ? 'သတ်မှတ်ထားသော Nisab မပြည့်သေးပါ။' : 'Nisab နှင့် Hawl ပြည့်မီပါသည်။')), style: const TextStyle(color: Colors.white70, fontSize: 12)),
           ]),
         ),
         const SizedBox(height: 14),
@@ -2247,7 +2297,7 @@ class _MentorHomeState extends State<MentorHome> {
           Text(
             !zakatCalculated
                 ? 'ပိုင်ဆိုင်မှုများထည့်ပြီး တွက်ချက်မည်ကို နှိပ်ပါ။'
-                : (eligible ? 'တွက်ချက်ထားသော ဇကားသ်ပမာဏ (၂.၅%)' : (!zakatHawlCompleted ? 'ဟိဂျရီတစ်နှစ်ပြည့်ကြောင်း အမှန်ခြစ်ပါ။' : 'Nisab ပမာဏ မပြည့်မီသေးပါ။')),
+                : (eligible ? 'တွက်ချက်ထားသော ဇကားသ်ပမာဏ (၂.၅%)' : (nisabValue <= 0 ? 'Nisab ပမာဏကို အရင်ထည့်ပါ။' : (!zakatHawlCompleted ? 'ဟိဂျရီတစ်နှစ်ပြည့်ကြောင်း အမှန်ခြစ်ပါ။' : 'သတ်မှတ်ထားသော Nisab ပမာဏ မပြည့်မီသေးပါ။'))),
             style: const TextStyle(color: Colors.black54, fontSize: 12),
           ),
         ]),
