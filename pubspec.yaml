@@ -26,7 +26,9 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/images/namaz_chart.webp
+    - assets/images/namaz_chart.jpg
+    - assets/images/kalimah/
+    - assets/docs/kalimah_source.pdf
   fonts:
     - family: Amiri
       fonts:
