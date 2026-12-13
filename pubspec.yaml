@@ -28,6 +28,7 @@ flutter:
   assets:
     - assets/images/namaz_chart.jpg
     - assets/images/kalimah/
+    - assets/images/rabbana/
     - assets/docs/kalimah_source.pdf
   fonts:
     - family: Amiri
