@@ -2708,11 +2708,8 @@ class _MentorHomeState extends State<MentorHome> {
         : duaSection == 1
             ? 'Rabbana Dua'
             : 'Hadith Dua';
-    final entries = duaSection == 0
-        ? masnoonDuas
-        : duaSection == 1
-            ? rabbanaDuas
-            : hadithDuas;
+    if (duaSection == 1) return _rabbanaPage();
+    final entries = duaSection == 0 ? masnoonDuas : hadithDuas;
     if (selectedDuaIndex != null) return _duaDetailPage(entries);
     return Column(
       children: [
@@ -2762,6 +2759,120 @@ class _MentorHomeState extends State<MentorHome> {
     );
   }
 
+
+  static const List<String> _rabbanaTitles = [
+    'ဒုအာကို လက်ခံတော်မူရန်',
+    'မိမိတို့နှင့် မျိုးဆက်များကို အမိန့်နာခံသူများ ဖြစ်စေရန်',
+    'လောကီနှင့် နောင်တမလွန် ကောင်းကျိုးတောင်းရန်',
+    'သည်းခံနိုင်စွမ်းနှင့် အောင်မြင်မှု တောင်းရန်',
+    'မေ့လျော့မှုနှင့် အမှားများအတွက် ခွင့်လွှတ်ရန်',
+    'လေးလံသောဝန်များ မပေးရန် တောင်းရန်',
+    'အပြစ်လွှတ်ခြင်းနှင့် ကရုဏာတော် တောင်းရန်',
+    'လမ်းမှန်ရပြီးနောက် နှလုံးသားမလွဲရန်',
+    'ရှင်ပြန်ထမြောက်ရာနေ့တွင် စုရုံးခြင်းကို ယုံကြည်ကြောင်း',
+    'ယုံကြည်သူများအတွက် အပြစ်ခွင့်လွှတ်ရန်',
+    'ကျမ်းတော်နှင့် တမန်တော်ကို ယုံကြည်ကြောင်း',
+    'အပြစ်နှင့် လွန်ကျူးမှုများ ခွင့်လွှတ်ရန်',
+    'ဖန်ဆင်းခြင်း၏ အဓိပ္ပာယ်ကို ဆင်ခြင်ရန်',
+    'ငရဲပြစ်ဒဏ်မှ ကာကွယ်ရန်',
+    'အီမာန်သို့ ဖိတ်ခေါ်မှုကို လက်ခံရန်',
+    'ဖြောင့်မတ်သူများနှင့်အတူ ဖြစ်ရန်',
+    'ကတိတော်များ ပြည့်စုံစေရန်',
+    'ယုံကြည်သူများအဖြစ် မှတ်တမ်းတင်ရန်',
+    'အရှင့်ထံမှ စားနပ်ရိက္ခာ တောင်းရန်',
+    'မိမိကိုယ်ကို မတရားပြုမိမှု ခွင့်လွှတ်ရန်',
+    'မတရားသူများနှင့်အတူ မဖြစ်စေရန်',
+    'သည်းခံခြင်းနှင့် အမိန့်နာခံသူအဖြစ် ကွယ်လွန်ရန်',
+    'မတရားမှုနှင့် စမ်းသပ်မှုများမှ ကယ်တင်ရန်',
+    'ဖုံးကွယ်မှုနှင့် ဖော်ပြမှုအားလုံးကို သိတော်မူကြောင်း',
+    'ဆွလာသ်ကို စောင့်ထိန်းနိုင်ရန်',
+    'မိဘများနှင့် ယုံကြည်သူများအတွက် ခွင့်လွှတ်ရန်',
+    'ကရုဏာနှင့် မှန်ကန်သောလမ်းညွှန်မှု တောင်းရန်',
+    'ဖိနှိပ်မှုနှင့် အန္တရာယ်မှ ကာကွယ်ရန်',
+    'ယုံကြည်မှုအတွက် ခွင့်လွှတ်ခြင်းနှင့် ကရုဏာတောင်းရန်',
+    'ဂျဟန္နမ်ပြစ်ဒဏ်မှ လွတ်မြောက်ရန်',
+    'မိသားစုနှင့် သားသမီးများကို မျက်စိအေးစရာဖြစ်စေရန်',
+    'အရှင်မြတ်၏ ခွင့်လွှတ်ခြင်းနှင့် ကျေးဇူးတော်ကို ဝန်ခံရန်',
+    'နောင်တရသူများအတွက် ခွင့်လွှတ်ခြင်းနှင့် ကာကွယ်မှုတောင်းရန်',
+    'ဂျန္နသ်ဥယျာဉ်များသို့ ဝင်ရောက်ခွင့် တောင်းရန်',
+    'ယုံကြည်သူများအချင်းချင်း ခွင့်လွှတ်ရန်',
+    'ယုံကြည်သူများအပေါ် ကရုဏာထားရန်',
+    'အရှင်မြတ်အပေါ် ယုံကြည်အားကိုးရန်',
+    'မယုံကြည်သူများ၏ စမ်းသပ်မှုမှ ကာကွယ်ရန်',
+    'အလင်းတော် ပြည့်စုံစေရန်နှင့် ခွင့်လွှတ်ရန်',
+    'အမှန်တရားအတိုင်း ဆုံးဖြတ်ပေးရန်',
+    'သည်းခံခြင်းနှင့် အမိန့်နာခံသူအဖြစ် ရှိရန်',
+    'မတရားသူများ၏ စမ်းသပ်မှုမှ ကယ်တင်ရန်',
+    'မိမိတို့၏ အခြေအနေကို သိတော်မူကြောင်း ဝန်ခံရန်',
+    'ဆုတောင်းချက်ကို လက်ခံတော်မူရန်',
+    'စာရင်းစစ်ဆေးရာနေ့တွင် ခွင့်လွှတ်ရန်',
+    'အခက်အခဲများတွင် လမ်းညွှန်မှု တောင်းရန်',
+    'ဖိနှိပ်သူ၏ အန္တရာယ်မှ ကာကွယ်ရန်',
+    'ယုံကြည်မှုနှင့် ကရုဏာတော် တောင်းရန်',
+    'ဂျဟန္နမ်၏ ပြစ်ဒဏ်မှ ကာကွယ်ရန်',
+    'မိသားစုနှင့် မျိုးဆက်များအတွက် ကောင်းကျိုးတောင်းရန်',
+    'အရှင်မြတ်၏ ဂုဏ်တော်ကို ချီးမွမ်းရန်',
+    'နောင်တရသူများအတွက် ခွင့်လွှတ်ခြင်းတောင်းရန်',
+    'မိသားစုနှင့် မျိုးဆက်များကို ကောင်းကျိုးပေးရန်',
+    'အပြစ်များမှ ကာကွယ်ပေးရန်',
+    'ယုံကြည်သူများ၏ အပြစ်များ ခွင့်လွှတ်ရန်',
+    'ဆွလာသ်နှင့် ဆုတောင်းခြင်းကို လက်ခံရန်',
+    'မိဘနှင့် ယုံကြည်သူများအတွက် ခွင့်လွှတ်ရန်',
+    'ကရုဏာနှင့် မှန်ကန်သောလမ်းကို တောင်းရန်',
+    'မတရားမှုနှင့် အနိုင်ကျင့်မှုမှ ကာကွယ်ရန်',
+    'ယုံကြည်သူများအတွက် အကူအညီတောင်းရန်',
+    'အပြစ်များကို ဖယ်ရှားပေးရန်',
+    'နောင်တမလွန်ဘဝ၏ ကောင်းကျိုးတောင်းရန်',
+    'ကတိတော်ပြည့်စုံပြီး အရှက်မရစေရန်',
+    'အလ္လာဟ်၏ ကရုဏာတော်ကို တောင်းရန်',
+    'အမှားများကို ခွင့်လွှတ်ပေးရန်',
+    'ကောင်းမြတ်သူများနှင့်အတူ ဖြစ်ရန်',
+    'အရှင်မြတ်၏ အကူအညီကို တောင်းရန်',
+    'အလင်းရောင်နှင့် ခွင့်လွှတ်ခြင်း တောင်းရန်',
+    'မိမိတို့၏ အားနည်းချက်များကို ဝန်ခံရန်',
+    'အရှင်မြတ်၏ ကရုဏာတော်နှင့် ကာကွယ်မှု တောင်းရန်',
+  ];
+
+  Widget _rabbanaPage() {
+    if (selectedDuaIndex != null) return _rabbanaImageDetail();
+    return Column(children: [
+      Padding(padding: const EdgeInsets.fromLTRB(12, 12, 20, 12), child: Row(children: [
+        IconButton(onPressed: () => setState(() => duaSection = -1), icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary)),
+        Expanded(child: Text('Rabbana Dua (၇၀)', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 21, fontWeight: FontWeight.bold))),
+      ])),
+      Expanded(child: ListView.separated(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), itemCount: 70,
+        separatorBuilder: (_, __) => const SizedBox(height: 10),
+        itemBuilder: (context, index) => Card(
+          elevation: 1, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
+          child: ListTile(contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
+            leading: CircleAvatar(backgroundColor: Theme.of(context).colorScheme.primaryContainer, child: Text('${index + 1}', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold))),
+            title: Text(_rabbanaTitles[index], style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+            trailing: Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.primary),
+            onTap: () => setState(() { selectedDuaIndex = index; duaPageController?.dispose(); duaPageController = PageController(initialPage: index); }),
+          ),
+        ),
+      )),
+    ]);
+  }
+
+  Widget _rabbanaImageDetail() {
+    final controller = duaPageController ??= PageController(initialPage: selectedDuaIndex ?? 0);
+    return Column(children: [
+      Padding(padding: const EdgeInsets.fromLTRB(12, 8, 16, 8), child: Row(children: [
+        IconButton(onPressed: () => setState(() => selectedDuaIndex = null), icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary)),
+        Expanded(child: Text('${selectedDuaIndex! + 1} / 70  •  ${_rabbanaTitles[selectedDuaIndex!]}', maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold, fontSize: 16))),
+      ])),
+      Expanded(child: PageView.builder(controller: controller, itemCount: 70, onPageChanged: (index) => setState(() => selectedDuaIndex = index),
+        itemBuilder: (context, index) => InteractiveViewer(minScale: 1, maxScale: 4, child: Center(child: Image.asset('assets/images/rabbana/page-${(index + 1).toString().padLeft(2, '0')}.jpg', fit: BoxFit.contain, width: double.infinity, errorBuilder: (_, __, ___) => const Text('Rabbana PDF စာမျက်နှာကို ဖွင့်မရပါ။')))),
+      )),
+      Padding(padding: const EdgeInsets.fromLTRB(18, 4, 18, 14), child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+        OutlinedButton.icon(onPressed: selectedDuaIndex! > 0 ? () => controller.previousPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_left), label: const Text('ရှေ့')),
+        Text('${selectedDuaIndex! + 1} / 70', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold)),
+        OutlinedButton.icon(onPressed: selectedDuaIndex! < 69 ? () => controller.nextPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_right), label: const Text('နောက်')),
+      ])),
+    ]);
+  }
 
   Widget _duaDetailPage(List<DuaEntry> entries) {
     final controller = duaPageController ??= PageController(initialPage: selectedDuaIndex ?? 0);
