@@ -41,57 +41,14 @@ class DuaEntry {
 }
 
 
-class KalimahEntry {
-  final String title;
-  final String arabic;
-  final String transliteration;
-  final String meaning;
-  const KalimahEntry({required this.title, required this.arabic, required this.transliteration, required this.meaning});
-}
-
-const List<KalimahEntry> kalimahs = [
-  KalimahEntry(
-    title: 'ကလိမာဟ် သွိုင်ယိဗာဟ်',
-    arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
-    transliteration: '',
-    meaning: 'အလ္လာဟ်အရှင်မြတ်မှအပ အခြားကိုးကွယ်ရာအရှင် မရှိပါ။ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်အရှင်မြတ်၏ ရစူလ်တမန်တော် ဖြစ်တော်မူပါသည်။',
-  ),
-  KalimahEntry(
-    title: 'ကလိမာဟ် ရှဟာဒတ်',
-    arabic: 'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ',
-    transliteration: '',
-    meaning: 'အလ္လာဟ်အရှင်မြတ်မှအပ အခြားကိုးကွယ်ထိုက်သောအရှင် မရှိကြောင်း ကျွန်ုပ် သက်သေခံပါ၏။ မုဟမ္မဒ် ﷺ သည် အရှင်မြတ်၏ ကျွန်တော်နှင့် ရစူလ်တမန်တော် ဖြစ်တော်မူကြောင်းလည်း သက်သေခံပါ၏။',
-  ),
-  KalimahEntry(
-    title: 'ကလိမာဟ် တမ်ဂျီးဒ်',
-    arabic: 'سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيمِ',
-    transliteration: '',
-    meaning: 'အလ္လာဟ်အရှင်မြတ်သည် အပြစ်အနာအဆာကင်းစင်တော်မူပါ၏။ ချီးမွမ်းခြင်းအပေါင်းသည် အရှင်မြတ်အတွက်သာ ဖြစ်ပါ၏။ အရှင်မြတ်မှအပ ကိုးကွယ်ရာမရှိပါ။ အလ္လာဟ်အရှင်မြတ်သည် အကြီးမြတ်ဆုံး ဖြစ်တော်မူပါ၏။ အမြင့်မြတ်ဆုံး၊ အလွန်ကြီးမြတ်တော်မူသော အလ္လာဟ်အရှင်မြတ်၏ အကူအညီမပါဘဲ အင်အားနှင့် စွမ်းအားမရှိပါ။',
-  ),
-  KalimahEntry(
-    title: 'အီမာန် မုဖက်ဆ်ဆွရ်',
-    arabic: 'آمَنْتُ بِاللّٰهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآخِرِ وَالْقَدَرِ خَيْرِهِ وَشَرِّهِ مِنَ اللّٰهِ تَعَالَىٰ وَالْبَعْثِ بَعْدَ الْمَوْتِ',
-    transliteration: '',
-    meaning: 'အလ္လာဟ်အရှင်မြတ်၊ မလာအိကာဟ်များ၊ ကျမ်းဂန်များ၊ ရစူလ်တမန်တော်များ၊ နောက်ဆုံးနေ့၊ ကောင်းခြင်းနှင့် မကောင်းခြင်းပါဝင်သော ကဒါရ်တရားသည် အလ္လာဟ်ထံတော်မှ ဖြစ်ကြောင်းနှင့် သေဆုံးပြီးနောက် ပြန်လည်ထမြောက်ရမည်ကို ယုံကြည်ပါ၏။',
-  ),
-  KalimahEntry(
-    title: 'အီမာန် မုဂျ်မလ်',
-    arabic: 'آمَنْتُ بِاللّٰهِ كَمَا هُوَ بِأَسْمَائِهِ وَصِفَاتِهِ وَقَبِلْتُ جَمِيعَ أَحْكَامِهِ',
-    transliteration: '',
-    meaning: 'အလ္လာဟ်အရှင်မြတ်သည် မိမိ၏ နာမတော်များနှင့် ဂုဏ်တော်များအတိုင်း ရှိတော်မူကြောင်း ယုံကြည်ပါ၏။ အရှင်၏ အမိန့်တော်အားလုံးကို လက်ခံပါ၏။',
-  ),
-  KalimahEntry(
-    title: 'ကလိမာဟ် သောင်ဟီးဒ်',
-    arabic: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا ذُو الْجَلَالِ وَالْإِكْرَامِ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
-    transliteration: '',
-    meaning: 'အလ္လာဟ်အရှင်မြတ်မှအပ အခြားကိုးကွယ်ထိုက်သောအရှင် မရှိပါ။ အရှင်မြတ်သည် တစ်ပါးတည်းဖြစ်ပြီး မိတ်ဖက်မရှိပါ။ အုပ်စိုးမှုအပေါင်းနှင့် ချီးမွမ်းခြင်းအပေါင်းသည် အရှင်မြတ်အတွက်သာ ဖြစ်ပါသည်။ အရှင်မြတ်သည် အသက်ပေးတော်မူပြီး သေစေတော်မူပါသည်။ ကောင်းမြတ်မှုအပေါင်းသည် အရှင်မြတ်၏ လက်တော်၌ရှိပြီး အရှင်မြတ်သည် အရာခပ်သိမ်းအပေါ် စွမ်းဆောင်နိုင်တော်မူပါသည်။',
-  ),
-  KalimahEntry(
-    title: 'ကလိမာဟ် ရဒ်ဒေကုဖ်ရ်',
-    arabic: 'اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكَذِبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا أَسْلَمْتُ وَآمَنْتُ وَأَقُولُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ',
-    transliteration: '',
-    meaning: 'အို အလ္လာဟ်အရှင်၊ သိလျက်နှင့် အရှင်မြတ်နှင့် တစ်စုံတစ်ရာကို တွဲဖက်ကိုးကွယ်မိခြင်းမှ အရှင့်ထံ ခိုလှုံပါ၏။ မသိဘဲ ပြုမိသောအရာများအတွက်လည်း ခွင့်လွှတ်တော်မူရန် တောင်းခံပါ၏။ ကုဖ်ရ်၊ ရှိရ်က်၊ မုသား၊ နောက်ကွယ်တွင် မကောင်းပြောခြင်း၊ ဘိဒ်အဟ်၊ အတင်းအဖျင်း၊ မဖွယ်မရာအမှုများ၊ မဟုတ်မမှန်စွပ်စွဲခြင်းနှင့် အပြစ်များအားလုံးမှ နောင်တရ၍ ကင်းရှင်းပါ၏။ အစ္စလာမ်ကို လက်ခံယုံကြည်ပြီး အလ္လာဟ်မှအပ ကိုးကွယ်ထိုက်သောအရှင် မရှိ၊ မုဟမ္မဒ် ﷺ သည် အလ္လာဟ်အရှင်မြတ်၏ ရစူလ်ဖြစ်တော်မူကြောင်း ပြောဆိုပါ၏။',
-  ),
+const List<String> kalimahTitles = [
+  'ကလိမာဟ် သွိုင်ယိဗာဟ်',
+  'ကလိမာဟ် ရှုဟာဒသ်',
+  'ကလိမာဟ် သမ်ဂျီးဒ်',
+  'ကလိမာဟ် သောင်ဝ်ဟီးဒ်',
+  'ကလိမာဟ် ရဒ်ဒေ ကုဖ်ရ်',
+  'အီမာန် မုဂျ်မလ်',
+  'အီမာန် မုဖတ်ဆွလ်',
 ];
 
 const List<DuaEntry> _baseMasnoonDuas = [
@@ -1891,7 +1848,7 @@ class _MentorHomeState extends State<MentorHome> {
             maxScale: 4,
             child: Center(
               child: Image.asset(
-                'assets/images/namaz_chart.webp',
+                'assets/images/namaz_chart.jpg',
                 fit: BoxFit.contain,
                 width: double.infinity,
                 errorBuilder: (context, error, stackTrace) => const Padding(
@@ -2329,7 +2286,7 @@ class _MentorHomeState extends State<MentorHome> {
             Expanded(
               child: ListView.separated(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                itemCount: kalimahs.length,
+                itemCount: kalimahTitles.length,
                 separatorBuilder: (_, __) => const SizedBox(height: 10),
                 itemBuilder: (context, index) => InkWell(
                   onTap: () => setState(() { selectedKalimah = index; kalimahPageController?.dispose(); kalimahPageController = PageController(initialPage: index); }),
@@ -2341,7 +2298,7 @@ class _MentorHomeState extends State<MentorHome> {
                     child: Row(children: [
                       Container(width: 38, height: 38, alignment: Alignment.center, decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(12)), child: Text('${index + 1}', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold, fontSize: 16))),
                       const SizedBox(width: 14),
-                      Expanded(child: Text(kalimahs[index].title, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 15, fontWeight: FontWeight.bold))),
+                      Expanded(child: Text(kalimahTitles[index], style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 15, fontWeight: FontWeight.bold))),
                       Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.secondary),
                     ]),
                   ),
@@ -2351,38 +2308,43 @@ class _MentorHomeState extends State<MentorHome> {
           ],
         );
       }
-      final item = kalimahs[selectedKalimah!];
+      final itemTitle = kalimahTitles[selectedKalimah!];
       return Column(children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
           child: Row(children: [
             IconButton(onPressed: () => setState(() { selectedKalimah = null; kalimahPageController?.dispose(); kalimahPageController = null; }), icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary)),
-            Expanded(child: Text(item.title, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 19, fontWeight: FontWeight.bold))),
+            Expanded(child: Text(itemTitle, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 19, fontWeight: FontWeight.bold))),
           ]),
         ),
         Expanded(child: PageView.builder(
           controller: kalimahPageController ??= PageController(initialPage: selectedKalimah!),
-          itemCount: kalimahs.length,
+          itemCount: kalimahTitles.length,
           onPageChanged: (index) => setState(() => selectedKalimah = index),
           itemBuilder: (context, index) {
-            final current = kalimahs[index];
-            return SingleChildScrollView(padding: const EdgeInsets.fromLTRB(18, 8, 18, 10), child: Container(
-              width: double.infinity, padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: Theme.of(context).colorScheme.outlineVariant)),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Directionality(textDirection: ui.TextDirection.rtl, child: Text(current.arabic, textAlign: TextAlign.center, style: TextStyle(fontFamily: arabicFontFamily, fontSize: 30, height: 2.35, color: Theme.of(context).colorScheme.onSurface))),
-                const SizedBox(height: 22),
-                Text('မြန်မာအဓိပ္ပာယ်', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 13, fontWeight: FontWeight.bold)),
-                const SizedBox(height: 7),
-                Text(current.meaning, style: TextStyle(fontSize: 14, height: 1.9, color: Theme.of(context).colorScheme.onSurface)),
-              ]),
-            ));
+            
+            return SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(8, 4, 8, 10),
+              child: InteractiveViewer(
+                minScale: 1,
+                maxScale: 4,
+                child: Image.asset(
+                  'assets/images/kalimah/page-${index + 1}.png',
+                  width: double.infinity,
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) => const Padding(
+                    padding: EdgeInsets.all(24),
+                    child: Text('Kalimah PDF စာမျက်နှာကို ဖွင့်မရပါ။ assets ဖိုင်များကို စစ်ဆေးပါ။'),
+                  ),
+                ),
+              ),
+            );
           },
         )),
         Padding(padding: const EdgeInsets.fromLTRB(18, 4, 18, 14), child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           OutlinedButton.icon(onPressed: selectedKalimah! > 0 ? () => kalimahPageController?.previousPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_left), label: const Text('ရှေ့')),
-          Text('${selectedKalimah! + 1} / ${kalimahs.length}', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold)),
-          OutlinedButton.icon(onPressed: selectedKalimah! < kalimahs.length - 1 ? () => kalimahPageController?.nextPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_right), label: const Text('နောက်')),
+          Text('${selectedKalimah! + 1} / ${kalimahTitles.length}', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold)),
+          OutlinedButton.icon(onPressed: selectedKalimah! < kalimahTitles.length - 1 ? () => kalimahPageController?.nextPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_right), label: const Text('နောက်')),
         ])),
       ]);
     }
