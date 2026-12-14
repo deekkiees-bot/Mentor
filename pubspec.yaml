@@ -17,6 +17,7 @@ dependencies:
   shared_preferences: ^2.5.3
   flutter_compass: ^0.8.1
   hijri: ^3.0.1
+  pdfx: ^2.11.1
 
 dev_dependencies:
   flutter_test:
@@ -30,6 +31,9 @@ flutter:
     - assets/images/kalimah/
     - assets/images/rabbana/
     - assets/docs/kalimah_source.pdf
+    - assets/docs/kalimah_7_cream.pdf
+    - assets/docs/rabbana_556_to_625_cream.pdf
+    - assets/docs/quran_15_lines_hafzi_cream.pdf
   fonts:
     - family: Amiri
       fonts:
