@@ -10,13 +10,15 @@ import 'package:intl/intl.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hijri/hijri_calendar.dart';
+import 'package:pdfx/pdfx.dart';
 
 void main() {
   runApp(const MentorApp());
 }
 
-const Color emerald = Color(0xFF064E3B);
-const Color gold = Color(0xFFD4AF37);
+const Color emerald = Color(0xFF3C644C);
+const Color gold = Color(0xFFB59A55);
+const Color mentorCream = Color(0xFFF4F1E2);
 
 // Bundled Arabic fonts. All six are downloaded from the official Google Fonts
 // repository by the GitHub Actions workflow before Flutter builds the APK.
@@ -692,62 +694,82 @@ final List<DuaEntry> masnoonDuas = [
   const DuaEntry(title: 'ကိုယ်ခန္ဓာ နာကျင်သောအခါ ဖတ်ရန် ဒုအာ', category: 'ကျန်းမာရေး', reference: 'Muslim 4/1728', arabic: 'بِسْمِ اللهِ أَعُوذُ بِاللهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ', transliteration: '', meaning: ''),
 ];
 
-final ValueNotifier<ThemeMode> mentorThemeMode = ValueNotifier<ThemeMode>(ThemeMode.light);
-
 class MentorApp extends StatelessWidget {
   const MentorApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final lightColors = ColorScheme.fromSeed(
-      seedColor: const Color(0xFF075B45),
+    final colors = ColorScheme.fromSeed(
+      seedColor: emerald,
       brightness: Brightness.light,
     ).copyWith(
-      primary: const Color(0xFF075B45),
-      secondary: const Color(0xFF8B5E3C),
-      surface: const Color(0xFFFFFBF7),
-      onSurface: const Color(0xFF352B29),
-      outlineVariant: const Color(0xFFE5D9D2),
+      primary: emerald,
+      onPrimary: mentorCream,
+      secondary: emerald,
+      onSecondary: mentorCream,
+      surface: mentorCream,
+      onSurface: emerald,
+      surfaceContainerHighest: const Color(0xFFE9E6D7),
+      primaryContainer: const Color(0xFFDCE6D9),
+      onPrimaryContainer: emerald,
+      secondaryContainer: const Color(0xFFDCE6D9),
+      onSecondaryContainer: emerald,
+      outline: const Color(0xFF8A9B87),
+      outlineVariant: const Color(0xFFD6DCCB),
     );
-    final darkColors = ColorScheme.fromSeed(
-      seedColor: const Color(0xFFE0C078),
-      brightness: Brightness.dark,
-    ).copyWith(
-      primary: const Color(0xFFE0C078),
-      secondary: const Color(0xFFB9D7C8),
-      surface: const Color(0xFF263631),
-      onSurface: const Color(0xFFF2E6C8),
-      outlineVariant: const Color(0xFF4B6258),
-    );
-
-    return ValueListenableBuilder<ThemeMode>(
-      valueListenable: mentorThemeMode,
-      builder: (context, mode, _) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'MENTOR',
-        themeMode: mode,
-        theme: ThemeData(
-          useMaterial3: true,
-          colorScheme: lightColors,
-          scaffoldBackgroundColor: const Color(0xFFF5EEDC),
-          navigationBarTheme: const NavigationBarThemeData(
-            backgroundColor: Color(0xFFFFFBF7),
-            indicatorColor: Color(0xFFE4EFE8),
-          ),
-          cardTheme: const CardThemeData(color: Color(0xFFFFFBF7)),
-        ),
-        darkTheme: ThemeData(
-          useMaterial3: true,
-          colorScheme: darkColors,
-          scaffoldBackgroundColor: const Color(0xFF1D2B26),
-          navigationBarTheme: const NavigationBarThemeData(
-            backgroundColor: Color(0xFF263631),
-            indicatorColor: Color(0xFF40594D),
-          ),
-          cardTheme: const CardThemeData(color: Color(0xFF263631)),
-        ),
-        home: const MentorHome(),
+    final appTheme = ThemeData(
+      useMaterial3: true,
+      colorScheme: colors,
+      scaffoldBackgroundColor: mentorCream,
+      canvasColor: mentorCream,
+      cardTheme: const CardThemeData(
+        color: Color(0xFFF8F5E9),
+        surfaceTintColor: Colors.transparent,
+        elevation: 1,
+        margin: EdgeInsets.zero,
       ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: mentorCream,
+        foregroundColor: emerald,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+      ),
+      iconTheme: const IconThemeData(color: emerald),
+      textTheme: ThemeData.light().textTheme.apply(bodyColor: emerald, displayColor: emerald),
+      primaryTextTheme: ThemeData.light().primaryTextTheme.apply(bodyColor: emerald, displayColor: emerald),
+      dividerColor: const Color(0xFFD6DCCB),
+      navigationBarTheme: const NavigationBarThemeData(
+        backgroundColor: mentorCream,
+        indicatorColor: Color(0xFFDCE6D9),
+        labelTextStyle: WidgetStatePropertyAll(TextStyle(color: emerald, fontWeight: FontWeight.w600)),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: const Color(0xFFF8F5E9),
+        labelStyle: const TextStyle(color: emerald),
+        hintStyle: TextStyle(color: emerald.withValues(alpha: 0.65)),
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: emerald.withValues(alpha: 0.35)),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: const BorderSide(color: emerald, width: 1.6),
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(backgroundColor: emerald, foregroundColor: mentorCream),
+      ),
+      textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: emerald)),
+      outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(foregroundColor: emerald)),
+    );
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'MENTOR',
+      themeMode: ThemeMode.light,
+      theme: appTheme,
+      darkTheme: appTheme,
+      home: const MentorHome(),
     );
   }
 }
@@ -775,6 +797,11 @@ class _MentorHomeState extends State<MentorHome> {
   int? selectedDuaIndex;
   PageController? duaPageController;
   PageController? kalimahPageController;
+  bool showQuranHome = false;
+  bool showQuranReader = false;
+  int selectedQuranPage = 1;
+  PdfControllerPinch? quranPdfController;
+  final TextEditingController quranPageSearchController = TextEditingController();
   Timer? timer;
   DateTime now = DateTime.now();
   Map<String, dynamic> taskData = {};
@@ -822,7 +849,6 @@ class _MentorHomeState extends State<MentorHome> {
     getLocation();
     loadTaskData();
     _loadHijriPreferences();
-    _loadThemePreference();
     _loadZakatPayments();
     _loadZakatNisab();
   }
@@ -981,7 +1007,7 @@ class _MentorHomeState extends State<MentorHome> {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(color: const Color(0xFFEAF2ED), borderRadius: BorderRadius.circular(12)),
+                  decoration: BoxDecoration(color: const Color(0xFFDCE6D9), borderRadius: BorderRadius.circular(12)),
                   child: Column(children: [
                     _ledgerAmountLine('ပေးရမည့်စုစုပေါင်း', zakatDue),
                     _ledgerAmountLine('ပေးပြီးငွေ', paid),
@@ -1045,21 +1071,9 @@ class _MentorHomeState extends State<MentorHome> {
     padding: const EdgeInsets.symmetric(vertical: 3),
     child: Row(children: [
       Expanded(child: Text(label, style: TextStyle(fontWeight: bold ? FontWeight.bold : FontWeight.normal))),
-      Text(_mmk(amount), style: TextStyle(fontWeight: FontWeight.bold, color: bold ? emerald : Colors.black87)),
+      Text(_mmk(amount), style: TextStyle(fontWeight: FontWeight.bold, color: bold ? emerald : emerald)),
     ]),
   );
-
-  Future<void> _loadThemePreference() async {
-    final prefs = await SharedPreferences.getInstance();
-    final saved = prefs.getString('mentor_theme_mode') ?? 'light';
-    mentorThemeMode.value = saved == 'dark' ? ThemeMode.dark : ThemeMode.light;
-  }
-
-  Future<void> _setDarkMode(bool enabled) async {
-    mentorThemeMode.value = enabled ? ThemeMode.dark : ThemeMode.light;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('mentor_theme_mode', enabled ? 'dark' : 'light');
-  }
 
   void _recalculatePrayerTimesForDate() {
     final currentPosition = position;
@@ -1096,6 +1110,8 @@ class _MentorHomeState extends State<MentorHome> {
     duaSearchController.dispose();
     duaPageController?.dispose();
     kalimahPageController?.dispose();
+    quranPdfController?.dispose();
+    quranPageSearchController.dispose();
     super.dispose();
   }
 
@@ -1258,6 +1274,11 @@ class _MentorHomeState extends State<MentorHome> {
 
   Future<bool> _handleSystemBack() async {
     if (selectedIndex == 2) {
+      if (showQuranReader) {
+        setState(() { showQuranReader = false; quranPdfController?.dispose(); quranPdfController = null; showQuranHome = true; });
+        return false;
+      }
+      if (showQuranHome) { setState(() => showQuranHome = false); return false; }
       if (showDuaSearch) {
         setState(() => showDuaSearch = false);
         return false;
@@ -1444,7 +1465,7 @@ class _MentorHomeState extends State<MentorHome> {
         children: [
           if (missed) const Padding(
             padding: EdgeInsets.only(right: 6),
-            child: Text('မပြီးသေး', style: TextStyle(color: Colors.red, fontSize: 11)),
+            child: Text('မပြီးသေး', style: TextStyle(color: emerald, fontSize: 11)),
           ),
           Checkbox(
             value: value == true,
@@ -1463,9 +1484,9 @@ class _MentorHomeState extends State<MentorHome> {
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: mentorCream,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE3EAE6)),
+        border: Border.all(color: const Color(0xFFD6DCCB)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1495,15 +1516,15 @@ class _MentorHomeState extends State<MentorHome> {
         .where((k) => taskData[k] == true).length;
     final total = isFriday ? 11 : 10;
     final previousPage = (taskHistory[_yesterdayKey] as Map?)?['hifzPage'] as num?;
-    final pagesRead = (hifzPage != null && previousPage != null)
-        ? (hifzPage! - previousPage.toInt()).clamp(0, 604)
+    final pagesRead = hifzPage != null
+        ? (hifzPage! - (previousPage?.toInt() ?? 0)).clamp(0, 604)
         : 0;
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 20, 18, 24),
       children: [
         Row(children: [
           const Expanded(child: Text('Daily Tasks', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: emerald))),
-          Text(DateFormat('EEE, dd MMM').format(now), style: const TextStyle(color: Colors.black54)),
+          Text(DateFormat('EEE, dd MMM').format(now), style: const TextStyle(color: const Color(0xFF55745F))),
         ]),
         const SizedBox(height: 14),
         _taskCard(
@@ -1514,7 +1535,7 @@ class _MentorHomeState extends State<MentorHome> {
             const SizedBox(height: 8),
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: LinearProgressIndicator(value: total == 0 ? 0 : completed / total, minHeight: 9, color: emerald, backgroundColor: const Color(0xFFE8EFEB)),
+              child: LinearProgressIndicator(value: total == 0 ? 0 : completed / total, minHeight: 9, color: emerald, backgroundColor: const Color(0xFFDCE6D9)),
             ),
           ]),
         ),
@@ -1527,35 +1548,26 @@ class _MentorHomeState extends State<MentorHome> {
             _taskCheckRow('Asr', 'Asr', subtitle: 'အဆ်ရ်'),
             _taskCheckRow('Maghrib', 'Maghrib', subtitle: 'မဂ်ရိဗ်'),
             _taskCheckRow('Isha', 'Isha', subtitle: 'အိရှာ'),
-            const Text('အမှန်ခြစ်ကို နောက်မှလည်း ပြန်ပြင်နိုင်ပါတယ်။', style: TextStyle(color: Colors.black54, fontSize: 12)),
+            const Text('အမှန်ခြစ်ကို နောက်မှလည်း ပြန်ပြင်နိုင်ပါတယ်။', style: TextStyle(color: const Color(0xFF55745F), fontSize: 12)),
           ]),
         ),
         _taskCard(
-          title: 'Quran Reading & Hifz',
+          title: 'Qur\'an Tilawat',
           icon: Icons.menu_book,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('မနေ့က နောက်ဆုံးစာမျက်နှာ: ${previousPage?.toInt() ?? '-'}'),
-            const SizedBox(height: 8),
-            TextFormField(
-              initialValue: hifzPage?.toString() ?? '',
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'ဒီနေ့ရောက်တဲ့ နောက်ဆုံးစာမျက်နှာ',
-                hintText: 'ဥပမာ 25',
-                border: OutlineInputBorder(),
-              ),
-              onChanged: (v) {
-                final n = int.tryParse(v);
-                if (n != null && n >= 1 && n <= 604) {
-                  hifzPage = n;
-                  taskData['hifzPage'] = n;
-                  saveTaskData();
-                  if (mounted) setState(() {});
-                }
-              },
-            ),
+            Text('မနေ့က သိမ်းထားသော နောက်ဆုံးစာမျက်နှာ: ${previousPage?.toInt() ?? '-'}'),
+            const SizedBox(height: 6),
+            Text('ဒီနေ့ သိမ်းထားသော စာမျက်နှာ: ${hifzPage ?? '-'}',
+                style: const TextStyle(fontWeight: FontWeight.bold, color: emerald, fontSize: 17)),
+            const SizedBox(height: 6),
+            Text('ဒီနေ့ ဖတ်ရှုထားသော စာမျက်နှာအရေအတွက်: $pagesRead',
+                style: const TextStyle(color: emerald)),
             const SizedBox(height: 10),
-            Text('ဒီနေ့ ဖတ်ခဲ့သော စာမျက်နှာ: $pagesRead', style: const TextStyle(fontWeight: FontWeight.bold, color: emerald)),
+            SizedBox(width: double.infinity, child: FilledButton.icon(
+              onPressed: () => setState(() { selectedIndex = 2; showQuranHome = true; showQuranReader = false; }),
+              icon: const Icon(Icons.menu_book),
+              label: const Text('Qur\'an ဖတ်ရန်'),
+            )),
           ]),
         ),
         _taskCard(
@@ -1568,7 +1580,7 @@ class _MentorHomeState extends State<MentorHome> {
             if (isFriday) _taskCheckRow('Surah Al-Kahf', 'Kahf', subtitle: 'သောကြာနေ့သာ'),
             if (!isFriday) const Align(
               alignment: Alignment.centerLeft,
-              child: Text('Surah Al-Kahf ကို သောကြာနေ့တွင်သာ ပြသပါမည်။', style: TextStyle(color: Colors.black54, fontSize: 12)),
+              child: Text('Surah Al-Kahf ကို သောကြာနေ့တွင်သာ ပြသပါမည်။', style: TextStyle(color: const Color(0xFF55745F), fontSize: 12)),
             ),
           ]),
         ),
@@ -1617,7 +1629,7 @@ class _MentorHomeState extends State<MentorHome> {
                             trailing: e.key == 'hifzPage'
                                 ? Text('${e.value}')
                                 : Icon(e.value == true ? Icons.check_circle : Icons.cancel,
-                                    color: e.value == true ? Colors.green : Colors.red),
+                                    color: e.value == true ? emerald : emerald),
                           )).toList(),
                         ),
                       ),
@@ -1673,7 +1685,7 @@ class _MentorHomeState extends State<MentorHome> {
                       Text(
                         'YOUR TIME. YOUR DIRECTION.',
                         style: TextStyle(
-                          color: Colors.grey,
+                          color: const Color(0xFF55745F),
                           fontSize: 9,
                           letterSpacing: 1,
                         ),
@@ -1693,19 +1705,19 @@ class _MentorHomeState extends State<MentorHome> {
               style: TextStyle(
                 fontSize: 25,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF26352E),
+                color: emerald,
               ),
             ),
             const SizedBox(height: 6),
             Text(
               DateFormat('EEEE, dd MMMM yyyy').format(now),
-              style: const TextStyle(color: Colors.grey),
+              style: const TextStyle(color: const Color(0xFF55745F)),
             ),
             const SizedBox(height: 7),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
               decoration: BoxDecoration(
-                color: const Color(0xFFEAF2ED),
+                color: const Color(0xFFDCE6D9),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -1723,7 +1735,7 @@ class _MentorHomeState extends State<MentorHome> {
               padding: const EdgeInsets.all(22),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [emerald, Color(0xFF087F5B)],
+                  colors: [mentorCream, const Color(0xFFE9E6D7)],
                 ),
                 borderRadius: BorderRadius.circular(24),
               ),
@@ -1742,7 +1754,7 @@ class _MentorHomeState extends State<MentorHome> {
                         child: Text(
                           city,
                           style: const TextStyle(
-                            color: Colors.white,
+                            color: emerald,
                             fontSize: 13,
                           ),
                         ),
@@ -1761,13 +1773,13 @@ class _MentorHomeState extends State<MentorHome> {
                   const SizedBox(height: 20),
                   Text(
                     isPrayerWindowActive ? 'CURRENT PRAYER' : 'UPCOMING PRAYER',
-                    style: const TextStyle(color: Colors.white70, letterSpacing: 0.7),
+                    style: const TextStyle(color: emerald, letterSpacing: 0.7),
                   ),
                   const SizedBox(height: 5),
                   Text(
                     displayedPrayer?.key ?? 'Fajr',
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: emerald,
                       fontSize: 27,
                       fontWeight: FontWeight.bold,
                     ),
@@ -1779,14 +1791,14 @@ class _MentorHomeState extends State<MentorHome> {
                         : isPrayerWindowActive
                             ? 'Ends at ${formatTime(prayerCountdownTarget!)}'
                             : 'Starts at ${formatTime(prayerCountdownTarget!)}',
-                    style: const TextStyle(color: Colors.white70),
+                    style: const TextStyle(color: emerald),
                   ),
                   const SizedBox(height: 20),
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(15),
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.12),
+                      color: const Color(0xFFDCE6D9),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Column(
@@ -1804,7 +1816,7 @@ class _MentorHomeState extends State<MentorHome> {
                         Text(
                           countdown,
                           style: const TextStyle(
-                            color: Colors.white,
+                            color: emerald,
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
                           ),
@@ -1834,7 +1846,7 @@ class _MentorHomeState extends State<MentorHome> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: mentorCream,
                   borderRadius: BorderRadius.circular(18),
                 ),
                 child: Column(
@@ -1857,14 +1869,14 @@ class _MentorHomeState extends State<MentorHome> {
             else
               Container(
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: mentorCream,
                   borderRadius: BorderRadius.circular(18),
                 ),
                 child: Column(
                   children: prayerList.map((prayer) {
                     return ListTile(
                       leading: const CircleAvatar(
-                        backgroundColor: Color(0xFFEAF2ED),
+                        backgroundColor: Color(0xFFDCE6D9),
                         child: Icon(
                           Icons.access_time,
                           color: emerald,
@@ -1892,13 +1904,13 @@ class _MentorHomeState extends State<MentorHome> {
             if (error.isNotEmpty)
               Text(
                 error,
-                style: const TextStyle(color: Colors.red),
+                style: const TextStyle(color: emerald),
               ),
             const Center(
               child: Text(
                 'MENTOR • YOUR TIME. YOUR DIRECTION.',
                 style: TextStyle(
-                  color: Colors.grey,
+                  color: const Color(0xFF55745F),
                   fontSize: 10,
                   letterSpacing: 1,
                 ),
@@ -1918,16 +1930,11 @@ class _MentorHomeState extends State<MentorHome> {
         Text('More', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 25, fontWeight: FontWeight.bold)),
         const SizedBox(height: 12),
         Card(
-          color: Theme.of(context).colorScheme.surface,
-          child: ValueListenableBuilder<ThemeMode>(
-            valueListenable: mentorThemeMode,
-            builder: (context, mode, _) => SwitchListTile(
-              secondary: Icon(mode == ThemeMode.dark ? Icons.dark_mode : Icons.light_mode, color: Theme.of(context).colorScheme.primary),
-              title: Text('Dark Mode', style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w600)),
-              subtitle: Text(mode == ThemeMode.dark ? 'Dark theme is enabled' : 'Light theme is enabled', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
-              value: mode == ThemeMode.dark,
-              onChanged: _setDarkMode,
-            ),
+          color: mentorCream,
+          child: const ListTile(
+            leading: Icon(Icons.palette_outlined, color: emerald),
+            title: Text('MENTOR Theme', style: TextStyle(color: emerald, fontWeight: FontWeight.w700)),
+            subtitle: Text('PDF မူရင်းအသားရောင်နောက်ခံနှင့် အစိမ်းရောင်စာလုံး', style: TextStyle(color: emerald)),
           ),
         ),
         const SizedBox(height: 14),
@@ -2013,11 +2020,11 @@ class _MentorHomeState extends State<MentorHome> {
       ),
       Container(
         margin: const EdgeInsets.all(16), padding: const EdgeInsets.all(16), width: double.infinity,
-        decoration: BoxDecoration(color: const Color(0xFF344943), borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(color: const mentorCream, borderRadius: BorderRadius.circular(18)),
         child: Column(children: [
-          Text('$monthName $targetYear AH', style: const TextStyle(color: Color(0xFFF1E4C8), fontSize: 21, fontWeight: FontWeight.bold)),
+          Text('$monthName $targetYear AH', style: const TextStyle(color: emerald, fontSize: 21, fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
-          Text('Today • ${todayHijri.hDay} ${todayHijri.getLongMonthName()} ${todayHijri.hYear} AH', style: const TextStyle(color: Color(0xFFE3D9C6), fontSize: 13)),
+          Text('Today • ${todayHijri.hDay} ${todayHijri.getLongMonthName()} ${todayHijri.hYear} AH', style: const TextStyle(color: emerald, fontSize: 13)),
         ]),
       ),
       Padding(
@@ -2039,19 +2046,19 @@ class _MentorHomeState extends State<MentorHome> {
               return Container(
                 margin: const EdgeInsets.all(3),
                 decoration: BoxDecoration(
-                  color: isToday ? const Color(0xFF344943) : const Color(0xFFF4EEDC),
+                  color: isToday ? const mentorCream : const mentorCream,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: isToday ? const Color(0xFF344943) : const Color(0xFFE1D8C5)),
+                  border: Border.all(color: isToday ? const mentorCream : const Color(0xFFD6DCCB)),
                 ),
                 alignment: Alignment.center,
                 child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Text('${h.hDay}', style: TextStyle(color: isToday ? const Color(0xFFFFE8B7) : const Color(0xFF754447), fontWeight: FontWeight.bold, fontSize: 15)),
-                  Text('${date.day}', style: TextStyle(color: isToday ? Colors.white70 : Colors.black45, fontSize: 9)),
+                  Text('${h.hDay}', style: TextStyle(color: isToday ? const emerald : const emerald, fontWeight: FontWeight.bold, fontSize: 15)),
+                  Text('${date.day}', style: TextStyle(color: isToday ? emerald : const Color(0xFF55745F), fontSize: 9)),
                 ]),
               );
             },
           )),
-      const Padding(padding: EdgeInsets.fromLTRB(16, 0, 16, 12), child: Text('Estimated calendar. Local moon-sighting announcements may differ. Use manual adjustment to match your local announcement.', textAlign: TextAlign.center, style: TextStyle(color: Colors.grey, fontSize: 11))),
+      const Padding(padding: EdgeInsets.fromLTRB(16, 0, 16, 12), child: Text('Estimated calendar. Local moon-sighting announcements may differ. Use manual adjustment to match your local announcement.', textAlign: TextAlign.center, style: TextStyle(color: const Color(0xFF55745F), fontSize: 11))),
     ]);
   }
 
@@ -2092,7 +2099,7 @@ class _MentorHomeState extends State<MentorHome> {
           child: Text(
             'မူရင်း Namaz ဇယားပုံဖြစ်ပြီး ပုံကို ချဲ့ကြည့်နိုင်ပါသည်။',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12, color: Colors.grey),
+            style: TextStyle(fontSize: 12, color: const Color(0xFF55745F)),
           ),
         ),
       ],
@@ -2101,13 +2108,13 @@ class _MentorHomeState extends State<MentorHome> {
 
   Widget _moreTile(String title, String subtitle, IconData icon, VoidCallback onTap) {
     return Card(
-      color: Colors.white,
+      color: mentorCream,
       elevation: 0,
       margin: const EdgeInsets.only(bottom: 12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: Color(0xFFE3EAE6))),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: Color(0xFFD6DCCB))),
       child: ListTile(
         onTap: onTap,
-        leading: CircleAvatar(backgroundColor: const Color(0xFFEAF2ED), child: Icon(icon, color: emerald)),
+        leading: CircleAvatar(backgroundColor: const Color(0xFFDCE6D9), child: Icon(icon, color: emerald)),
         title: Text(title, style: const TextStyle(color: emerald, fontWeight: FontWeight.bold)),
         subtitle: Text(subtitle),
         trailing: Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.secondary),
@@ -2159,7 +2166,7 @@ class _MentorHomeState extends State<MentorHome> {
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFFE3EAE6))),
+      decoration: BoxDecoration(color: mentorCream, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFFD6DCCB))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [Icon(icon, color: emerald), const SizedBox(width: 9), Text(title, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold, fontSize: 16))]),
         const SizedBox(height: 13),
@@ -2189,10 +2196,10 @@ class _MentorHomeState extends State<MentorHome> {
       children: [
         const Text('Zakat Calculator', style: TextStyle(color: emerald, fontSize: 24, fontWeight: FontWeight.bold)),
         const SizedBox(height: 6),
-        const Text('Hanafi estimate • MMK', style: TextStyle(color: Colors.black54)),
+        const Text('Hanafi estimate • MMK', style: TextStyle(color: const Color(0xFF55745F))),
         const SizedBox(height: 16),
         _zakatSection('ယခုနှစ် Zakat Nisab သတ်မှတ်ပမာဏ', Icons.tune, [
-          const Text('အိုလမာများ ကြေညာထားသော ယခုနှစ် Nisab ပမာဏကို ဤနေရာတွင် ကိုယ်တိုင်ပြင်ဆင်ထည့်နိုင်ပါသည်။ ဥပမာ ၇၅ သိန်း သို့မဟုတ် ၈၀ သိန်း။', style: TextStyle(color: Colors.black54, fontSize: 12, height: 1.5)),
+          const Text('အိုလမာများ ကြေညာထားသော ယခုနှစ် Nisab ပမာဏကို ဤနေရာတွင် ကိုယ်တိုင်ပြင်ဆင်ထည့်နိုင်ပါသည်။ ဥပမာ ၇၅ သိန်း သို့မဟုတ် ၈၀ သိန်း။', style: TextStyle(color: const Color(0xFF55745F), fontSize: 12, height: 1.5)),
           const SizedBox(height: 10),
           TextField(
             controller: zakatNisabController,
@@ -2243,12 +2250,12 @@ class _MentorHomeState extends State<MentorHome> {
         ]),
         _zakatSection('Deductible Liabilities', Icons.receipt_long, [
           _moneyField('shortDebts', 'လက်ရှိပေးဆပ်ရမည့် ရေတိုကြွေးမြီ'),
-          const Text('အနာဂတ်နှစ်ရှည်ပေးဆပ်ရမည့် အကြွေးအားလုံးကို တစ်ခါတည်း မနုတ်ပါနှင့်။ လက်ရှိပေးရန်ကျသင့်သည့်ပမာဏကိုသာ ထည့်ပါ။', style: TextStyle(color: Colors.black54, fontSize: 12)),
+          const Text('အနာဂတ်နှစ်ရှည်ပေးဆပ်ရမည့် အကြွေးအားလုံးကို တစ်ခါတည်း မနုတ်ပါနှင့်။ လက်ရှိပေးရန်ကျသင့်သည့်ပမာဏကိုသာ ထည့်ပါ။', style: TextStyle(color: const Color(0xFF55745F), fontSize: 12)),
         ]),
         _zakatSection('Nisab & Hawl', Icons.verified_outlined, [
           Text('သတ်မှတ်ထားသော Nisab: ${_mmk(nisabValue)}', style: const TextStyle(fontWeight: FontWeight.bold, color: emerald)),
           const SizedBox(height: 6),
-          const Text('အထက်ပါ Nisab ပမာဏကို ယခုနှစ်အတွက် အိုလမာများ ကြေညာထားသော သတ်မှတ်ချက်အတိုင်း ကိုယ်တိုင်ပြင်ဆင်နိုင်ပါသည်။', style: TextStyle(fontSize: 12, color: Colors.black54)),
+          const Text('အထက်ပါ Nisab ပမာဏကို ယခုနှစ်အတွက် အိုလမာများ ကြေညာထားသော သတ်မှတ်ချက်အတိုင်း ကိုယ်တိုင်ပြင်ဆင်နိုင်ပါသည်။', style: TextStyle(fontSize: 12, color: const Color(0xFF55745F))),
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,
             value: zakatHawlCompleted,
@@ -2263,22 +2270,22 @@ class _MentorHomeState extends State<MentorHome> {
         ]),
         Container(
           padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(color: emerald, borderRadius: BorderRadius.circular(20)),
+          decoration: BoxDecoration(color: const Color(0xFFE9E6D7), borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFD6DCCB))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('CALCULATION SUMMARY', style: TextStyle(color: gold, fontWeight: FontWeight.bold, letterSpacing: 1)),
+            const Text('CALCULATION SUMMARY', style: TextStyle(color: emerald, fontWeight: FontWeight.bold, letterSpacing: 1)),
             const SizedBox(height: 12),
             _summaryLine('စုစုပေါင်းပိုင်ဆိုင်မှု', _mmk(totalAssets)),
             _summaryLine('နုတ်မည့် ရေတိုကြွေးမြီ', _mmk(shortDebts)),
             _summaryLine('Zakat ဝင် အသားတင်ပမာဏ', _mmk(netAssets)),
-            const Divider(color: Colors.white38, height: 22),
-            Text(eligible ? 'ပေးရန် Zakat (2.5%): ${_mmk(due)}' : 'ပေးရန် Zakat: ${_mmk(0)}', style: const TextStyle(color: gold, fontSize: 19, fontWeight: FontWeight.bold)),
+            const Divider(color: emerald.withValues(alpha: 0.35), height: 22),
+            Text(eligible ? 'ပေးရန် Zakat (2.5%): ${_mmk(due)}' : 'ပေးရန် Zakat: ${_mmk(0)}', style: const TextStyle(color: emerald, fontSize: 19, fontWeight: FontWeight.bold)),
             const SizedBox(height: 7),
-            Text(nisabValue <= 0 ? 'Nisab ပမာဏကို အရင်ထည့်ပါ။' : (!zakatHawlCompleted ? 'ဟိဂျရီတစ်နှစ်ပြည့်ကြောင်း အမှန်ခြစ်ပါ။' : (netAssets < nisabValue ? 'သတ်မှတ်ထားသော Nisab မပြည့်သေးပါ။' : 'Nisab နှင့် Hawl ပြည့်မီပါသည်။')), style: const TextStyle(color: Colors.white70, fontSize: 12)),
+            Text(nisabValue <= 0 ? 'Nisab ပမာဏကို အရင်ထည့်ပါ။' : (!zakatHawlCompleted ? 'ဟိဂျရီတစ်နှစ်ပြည့်ကြောင်း အမှန်ခြစ်ပါ။' : (netAssets < nisabValue ? 'သတ်မှတ်ထားသော Nisab မပြည့်သေးပါ။' : 'Nisab နှင့် Hawl ပြည့်မီပါသည်။')), style: const TextStyle(color: emerald, fontSize: 12)),
           ]),
         ),
         const SizedBox(height: 14),
         _zakatSection('စုစုပေါင်းပေးရမည့် ဇကားသ် Amount', Icons.account_balance_wallet, [
-          const Text('ဇကားသ်နှုန်း: ၄၀ ပုံ ၁ ပုံ (၂.၅%)', style: TextStyle(color: Colors.black54)),
+          const Text('ဇကားသ်နှုန်း: ၄၀ ပုံ ၁ ပုံ (၂.၅%)', style: TextStyle(color: const Color(0xFF55745F))),
           const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
@@ -2298,7 +2305,7 @@ class _MentorHomeState extends State<MentorHome> {
             !zakatCalculated
                 ? 'ပိုင်ဆိုင်မှုများထည့်ပြီး တွက်ချက်မည်ကို နှိပ်ပါ။'
                 : (eligible ? 'တွက်ချက်ထားသော ဇကားသ်ပမာဏ (၂.၅%)' : (nisabValue <= 0 ? 'Nisab ပမာဏကို အရင်ထည့်ပါ။' : (!zakatHawlCompleted ? 'ဟိဂျရီတစ်နှစ်ပြည့်ကြောင်း အမှန်ခြစ်ပါ။' : 'သတ်မှတ်ထားသော Nisab ပမာဏ မပြည့်မီသေးပါ။'))),
-            style: const TextStyle(color: Colors.black54, fontSize: 12),
+            style: const TextStyle(color: const Color(0xFF55745F), fontSize: 12),
           ),
         ]),
         _zakatSection('ဇကားသ်ရှင်းတမ်း', Icons.receipt_long, [
@@ -2313,18 +2320,18 @@ class _MentorHomeState extends State<MentorHome> {
           if (!zakatCalculated)
             const Padding(
               padding: EdgeInsets.only(top: 6),
-              child: Text('ဇကားသ်ပမာဏကို အရင်တွက်ချက်ပါ။', style: TextStyle(color: Colors.black54, fontSize: 12)),
+              child: Text('ဇကားသ်ပမာဏကို အရင်တွက်ချက်ပါ။', style: TextStyle(color: const Color(0xFF55745F), fontSize: 12)),
             ),
         ]),
         const SizedBox(height: 12),
-        const Text('မှတ်ချက်: ရွှေဝတ်ဆင်အသုံးပြုမှု၊ အကြွေး၊ အစုရှယ်ယာနှင့် ပိုင်ဆိုင်မှုအမျိုးအစားအလိုက် ပညာရှင်များအကြား သဘောထားကွဲပြားနိုင်သည်။ ဤရလဒ်သည် ကိုယ်တိုင်ထည့်သွင်းသော ဈေးနှုန်းများအပေါ် အခြေခံသည့် ခန့်မှန်းတွက်ချက်မှုသာဖြစ်ပြီး အတည်ပြု Fatwa မဟုတ်ပါ။', style: TextStyle(color: Colors.black54, fontSize: 12, height: 1.6)),
+        const Text('မှတ်ချက်: ရွှေဝတ်ဆင်အသုံးပြုမှု၊ အကြွေး၊ အစုရှယ်ယာနှင့် ပိုင်ဆိုင်မှုအမျိုးအစားအလိုက် ပညာရှင်များအကြား သဘောထားကွဲပြားနိုင်သည်။ ဤရလဒ်သည် ကိုယ်တိုင်ထည့်သွင်းသော ဈေးနှုန်းများအပေါ် အခြေခံသည့် ခန့်မှန်းတွက်ချက်မှုသာဖြစ်ပြီး အတည်ပြု Fatwa မဟုတ်ပါ။', style: TextStyle(color: const Color(0xFF55745F), fontSize: 12, height: 1.6)),
       ],
     );
   }
 
   Widget _summaryLine(String label, String value) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 4),
-    child: Row(children: [Expanded(child: Text(label, style: const TextStyle(color: Colors.white70))), Text(value, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600))]),
+    child: Row(children: [Expanded(child: Text(label, style: const TextStyle(color: emerald))), Text(value, style: const TextStyle(color: emerald, fontWeight: FontWeight.w600))]),
   );
 
   DateTime? get sehriEndTime {
@@ -2338,7 +2345,7 @@ class _MentorHomeState extends State<MentorHome> {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF9E8),
+        color: const mentorCream,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: gold.withValues(alpha: 0.45)),
       ),
@@ -2369,7 +2376,7 @@ class _MentorHomeState extends State<MentorHome> {
                 const SizedBox(height: 3),
                 const Text(
                   '10 minutes before Fajr',
-                  style: TextStyle(color: Colors.black54, fontSize: 11),
+                  style: TextStyle(color: const Color(0xFF55745F), fontSize: 11),
                 ),
               ],
             ),
@@ -2429,7 +2436,7 @@ class _MentorHomeState extends State<MentorHome> {
               ],
             ),
             const SizedBox(height: 8),
-            Text(city, style: const TextStyle(color: Colors.grey)),
+            Text(city, style: const TextStyle(color: const Color(0xFF55745F))),
             const SizedBox(height: 28),
             if (loading && position == null)
               const CircularProgressIndicator(color: emerald)
@@ -2463,7 +2470,7 @@ class _MentorHomeState extends State<MentorHome> {
                           height: 230,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Colors.white,
+                            color: mentorCream,
                             border: Border.all(color: gold, width: 3),
                           ),
                           child: const Icon(Icons.explore, color: emerald, size: 100),
@@ -2472,7 +2479,7 @@ class _MentorHomeState extends State<MentorHome> {
                         const Text(
                           'Compass sensor is unavailable on this device.',
                           textAlign: TextAlign.center,
-                          style: TextStyle(color: Colors.black54),
+                          style: TextStyle(color: const Color(0xFF55745F)),
                         ),
                       ],
                     );
@@ -2489,7 +2496,7 @@ class _MentorHomeState extends State<MentorHome> {
                             Container(
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: Colors.white,
+                                color: mentorCream,
                                 border: Border.all(color: gold, width: 3),
                                 boxShadow: const [
                                   BoxShadow(
@@ -2548,7 +2555,7 @@ class _MentorHomeState extends State<MentorHome> {
                       const SizedBox(height: 7),
                       Text(
                         'Phone heading: ${heading.toStringAsFixed(0)}°',
-                        style: const TextStyle(color: Colors.grey),
+                        style: const TextStyle(color: const Color(0xFF55745F)),
                       ),
                     ],
                   );
@@ -2558,7 +2565,7 @@ class _MentorHomeState extends State<MentorHome> {
             const Text(
               'Keep your phone flat and away from magnetic objects for a better compass reading.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey, fontSize: 12),
+              style: TextStyle(color: const Color(0xFF55745F), fontSize: 12),
             ),
             const SizedBox(height: 18),
             OutlinedButton.icon(
@@ -2573,6 +2580,8 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   Widget duaPage() {
+    if (showQuranReader) return _quranReaderPage();
+    if (showQuranHome) return _quranHomePage();
     if (showDuaSearch) return duaSearchPage();
     if (showKalimahs) {
       if (selectedKalimah == null) {
@@ -2668,14 +2677,21 @@ class _MentorHomeState extends State<MentorHome> {
             const SizedBox(height: 8),
             const Text(
               'နေ့စဉ်ဖတ်ရွတ်နိုင်သော ဒုအာများ',
-              style: TextStyle(color: Colors.grey, fontSize: 14),
+              style: TextStyle(color: const Color(0xFF55745F), fontSize: 14),
             ),
             const SizedBox(height: 24),
             _duaCategoryCard(
               title: 'Masnoon Dua',
-              subtitle: 'အမျိုးအစားခွဲထားသော ဒုအာ ၇၀',
+              subtitle: 'အမျိုးအစားခွဲထားသော ဒုအာများ',
               icon: Icons.auto_stories_outlined,
               onTap: () => setState(() => duaSection = 0),
+            ),
+            const SizedBox(height: 16),
+            _duaCategoryCard(
+              title: 'ကုရ်အာန်ကျမ်းမြတ်',
+              subtitle: 'ပါရာဟ်၊ စူရာဟ်နှင့် စာမျက်နှာအလိုက် ဖတ်ရှုရန်',
+              icon: Icons.menu_book_rounded,
+              onTap: () => setState(() { showQuranHome = true; showQuranReader = false; }),
             ),
             const SizedBox(height: 16),
             _duaCategoryCard(
@@ -2759,6 +2775,214 @@ class _MentorHomeState extends State<MentorHome> {
     );
   }
 
+
+  static const List<MapEntry<String, int>> _quranParaStarts = [
+    MapEntry('ပါရာဟ် ၁', 1), MapEntry('ပါရာဟ် ၂', 22), MapEntry('ပါရာဟ် ၃', 42),
+    MapEntry('ပါရာဟ် ၄', 62), MapEntry('ပါရာဟ် ၅', 82), MapEntry('ပါရာဟ် ၆', 102),
+    MapEntry('ပါရာဟ် ၇', 121), MapEntry('ပါရာဟ် ၈', 142), MapEntry('ပါရာဟ် ၉', 162),
+    MapEntry('ပါရာဟ် ၁၀', 182), MapEntry('ပါရာဟ် ၁၁', 201), MapEntry('ပါရာဟ် ၁၂', 222),
+    MapEntry('ပါရာဟ် ၁၃', 242), MapEntry('ပါရာဟ် ၁၄', 262), MapEntry('ပါရာဟ် ၁၅', 282),
+    MapEntry('ပါရာဟ် ၁၆', 302), MapEntry('ပါရာဟ် ၁၇', 322), MapEntry('ပါရာဟ် ၁၈', 342),
+    MapEntry('ပါရာဟ် ၁၉', 362), MapEntry('ပါရာဟ် ၂၀', 382), MapEntry('ပါရာဟ် ၂၁', 402),
+    MapEntry('ပါရာဟ် ၂၂', 422), MapEntry('ပါရာဟ် ၂၃', 442), MapEntry('ပါရာဟ် ၂၄', 462),
+    MapEntry('ပါရာဟ် ၂၅', 482), MapEntry('ပါရာဟ် ၂၆', 502), MapEntry('ပါရာဟ် ၂၇', 522),
+    MapEntry('ပါရာဟ် ၂၈', 542), MapEntry('ပါရာဟ် ၂၉', 562), MapEntry('ပါရာဟ် ၃၀', 582),
+  ];
+
+  static const List<MapEntry<String, int>> _quranSurahStarts = [
+    MapEntry('1. Al-Fatihah', 1), MapEntry('2. Al-Baqarah', 2), MapEntry('3. Aal-Imran', 50), MapEntry('4. An-Nisa', 77),
+    MapEntry('5. Al-Maidah', 106), MapEntry('6. Al-Anam', 128), MapEntry('7. Al-Araf', 151), MapEntry('8. Al-Anfal', 177),
+    MapEntry('9. At-Tawbah', 187), MapEntry('10. Yunus', 208), MapEntry('11. Hud', 221), MapEntry('12. Yusuf', 235),
+    MapEntry('13. Ar-Rad', 249), MapEntry('14. Ibrahim', 255), MapEntry('15. Al-Hijr', 262), MapEntry('16. An-Nahl', 267),
+    MapEntry('17. Al-Isra', 282), MapEntry('18. Al-Kahf', 293), MapEntry('19. Maryam', 305), MapEntry('20. Ta-Ha', 312),
+    MapEntry('21. Al-Anbiya', 322), MapEntry('22. Al-Hajj', 332), MapEntry('23. Al-Muminun', 342), MapEntry('24. An-Nur', 350),
+    MapEntry('25. Al-Furqan', 359), MapEntry('26. Ash-Shuara', 367), MapEntry('27. An-Naml', 377), MapEntry('28. Al-Qasas', 385),
+    MapEntry('29. Al-Ankabut', 396), MapEntry('30. Ar-Rum', 404), MapEntry('31. Luqman', 411), MapEntry('32. As-Sajdah', 415),
+    MapEntry('33. Al-Ahzab', 418), MapEntry('34. Saba', 428), MapEntry('35. Fatir', 434), MapEntry('36. Ya-Sin', 440),
+    MapEntry('37. As-Saffat', 446), MapEntry('38. Sad', 453), MapEntry('39. Az-Zumar', 458), MapEntry('40. Ghafir', 467),
+    MapEntry('41. Fussilat', 477), MapEntry('42. Ash-Shura', 483), MapEntry('43. Az-Zukhruf', 489), MapEntry('44. Ad-Dukhan', 496),
+    MapEntry('45. Al-Jathiyah', 499), MapEntry('46. Al-Ahqaf', 502), MapEntry('47. Muhammad', 507), MapEntry('48. Al-Fath', 511),
+    MapEntry('49. Al-Hujurat', 515), MapEntry('50. Qaf', 518), MapEntry('51. Adh-Dhariyat', 520), MapEntry('52. At-Tur', 523),
+    MapEntry('53. An-Najm', 526), MapEntry('54. Al-Qamar', 528), MapEntry('55. Ar-Rahman', 531), MapEntry('56. Al-Waqiah', 534),
+    MapEntry('57. Al-Hadid', 537), MapEntry('58. Al-Mujadilah', 542), MapEntry('59. Al-Hashr', 545), MapEntry('60. Al-Mumtahanah', 549),
+    MapEntry('61. As-Saff', 551), MapEntry('62. Al-Jumuah', 553), MapEntry('63. Al-Munafiqun', 554), MapEntry('64. At-Taghabun', 556),
+    MapEntry('65. At-Talaq', 558), MapEntry('66. At-Tahrim', 560), MapEntry('67. Al-Mulk', 562), MapEntry('68. Al-Qalam', 564),
+    MapEntry('69. Al-Haqqah', 566), MapEntry('70. Al-Maarij', 568), MapEntry('71. Nuh', 570), MapEntry('72. Al-Jinn', 572),
+    MapEntry('73. Al-Muzzammil', 574), MapEntry('74. Al-Muddaththir', 575), MapEntry('75. Al-Qiyamah', 577), MapEntry('76. Al-Insan', 578),
+    MapEntry('77. Al-Mursalat', 580), MapEntry('78. An-Naba', 582), MapEntry('79. An-Naziat', 583), MapEntry('80. Abasa', 585),
+    MapEntry('81. At-Takwir', 586), MapEntry('82. Al-Infitar', 587), MapEntry('83. Al-Mutaffifin', 587), MapEntry('84. Al-Inshiqaq', 589),
+    MapEntry('85. Al-Buruj', 590), MapEntry('86. At-Tariq', 591), MapEntry('87. Al-Ala', 591), MapEntry('88. Al-Ghashiyah', 592),
+    MapEntry('89. Al-Fajr', 593), MapEntry('90. Al-Balad', 594), MapEntry('91. Ash-Shams', 595), MapEntry('92. Al-Layl', 595),
+    MapEntry('93. Ad-Duha', 596), MapEntry('94. Ash-Sharh', 596), MapEntry('95. At-Tin', 597), MapEntry('96. Al-Alaq', 597),
+    MapEntry('97. Al-Qadr', 598), MapEntry('98. Al-Bayyinah', 598), MapEntry('99. Az-Zalzalah', 599), MapEntry('100. Al-Adiyat', 599),
+    MapEntry('101. Al-Qariah', 600), MapEntry('102. At-Takathur', 600), MapEntry('103. Al-Asr', 601), MapEntry('104. Al-Humazah', 601),
+    MapEntry('105. Al-Fil', 601), MapEntry('106. Quraysh', 602), MapEntry('107. Al-Maun', 602), MapEntry('108. Al-Kawthar', 602),
+    MapEntry('109. Al-Kafirun', 603), MapEntry('110. An-Nasr', 603), MapEntry('111. Al-Masad', 603), MapEntry('112. Al-Ikhlas', 604),
+    MapEntry('113. Al-Falaq', 604), MapEntry('114. An-Nas', 604),
+  ];
+
+  int get _lastSavedQuranPage {
+    final entries = taskHistory.entries.toList()
+      ..sort((a, b) => b.key.compareTo(a.key));
+    for (final entry in entries) {
+      final value = (entry.value as Map?)?['hifzPage'];
+      if (value is num && value.toInt() >= 1 && value.toInt() <= 604) {
+        return value.toInt();
+      }
+    }
+    return hifzPage ?? 1;
+  }
+
+  int? _parseQuranPage(String raw) {
+    const burmese = '၀၁၂၃၄၅၆၇၈၉';
+    var normalized = raw.trim();
+    for (var i = 0; i < burmese.length; i++) {
+      normalized = normalized.replaceAll(burmese[i], '$i');
+    }
+    return int.tryParse(normalized);
+  }
+
+  void _openQuranPage(int page) {
+    final safePage = page.clamp(1, 604).toInt();
+    quranPdfController?.dispose();
+    quranPdfController = PdfControllerPinch(
+      document: PdfDocument.openAsset('assets/docs/quran_15_lines_hafzi_cream.pdf'),
+      initialPage: safePage + 1,
+    );
+    setState(() { selectedQuranPage = safePage; showQuranHome = false; showQuranReader = true; });
+  }
+
+  Future<void> _showQuranIndex(bool para) async {
+    final entries = para ? _quranParaStarts : _quranSurahStarts;
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: mentorCream,
+        title: Text(para ? 'ပါရာဟ်အလိုက် ရွေးရန်' : 'စူရာဟ်အလိုက် ရွေးရန်',
+            style: const TextStyle(color: emerald, fontWeight: FontWeight.bold)),
+        content: SizedBox(
+          width: double.maxFinite,
+          height: MediaQuery.of(context).size.height * 0.62,
+          child: ListView.separated(
+            itemCount: entries.length,
+            separatorBuilder: (_, __) => const Divider(height: 1),
+            itemBuilder: (context, index) => ListTile(
+              title: Text(entries[index].key, style: const TextStyle(color: emerald)),
+              trailing: Text('စာမျက်နှာ ${entries[index].value}', style: const TextStyle(color: emerald, fontWeight: FontWeight.w600)),
+              onTap: () { Navigator.pop(dialogContext); _openQuranPage(entries[index].value); },
+            ),
+          ),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('ပိတ်မည်'))],
+      ),
+    );
+  }
+
+  Widget _quranHomePage() {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 24),
+      children: [
+        Row(children: [
+          IconButton(onPressed: () => setState(() => showQuranHome = false), icon: const Icon(Icons.arrow_back)),
+          const Expanded(child: Text('ကုရ်အာန်ကျမ်းမြတ်', style: TextStyle(color: emerald, fontSize: 22, fontWeight: FontWeight.bold))),
+        ]),
+        const SizedBox(height: 10),
+        Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(color: const Color(0xFFE9E6D7), borderRadius: BorderRadius.circular(18)),
+          child: const Column(children: [
+            Text('الْقُرْآنُ الْكَرِيمُ', textDirection: TextDirection.rtl, style: TextStyle(fontSize: 28, color: emerald, fontWeight: FontWeight.bold)),
+            SizedBox(height: 6),
+            Text('Al-Quran 15 Lines Hafzi', style: TextStyle(color: emerald, fontWeight: FontWeight.w600)),
+            Text('ပါရာဟ် ၃၀ • စူရာဟ် ၁၁၄ • စာမျက်နှာ ၆၀၄', style: TextStyle(color: emerald, fontSize: 12)),
+          ]),
+        ),
+        const SizedBox(height: 18),
+        TextField(
+          controller: quranPageSearchController,
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(
+            labelText: 'ကုရ်အာန် စာမျက်နှာနံပါတ် ရှာရန် (၁–၆၀၄)',
+            prefixIcon: const Icon(Icons.search),
+            suffixIcon: IconButton(icon: const Icon(Icons.arrow_forward), onPressed: () {
+              final page = _parseQuranPage(quranPageSearchController.text);
+              if (page == null || page < 1 || page > 604) {
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('စာမျက်နှာ ၁ မှ ၆၀၄ အတွင်း ထည့်ပါ။')));
+              } else { _openQuranPage(page); }
+            }),
+          ),
+          onSubmitted: (value) {
+            final page = _parseQuranPage(value);
+            if (page != null && page >= 1 && page <= 604) _openQuranPage(page);
+          },
+        ),
+        const SizedBox(height: 14),
+        _duaCategoryCard(title: 'ပါရာဟ်အလိုက် ဖတ်ရန်', subtitle: 'ပါရာဟ် ၃၀ ခုထဲမှ ရွေးချယ်ရန်', icon: Icons.menu_book_rounded, onTap: () => _showQuranIndex(true)),
+        const SizedBox(height: 12),
+        _duaCategoryCard(title: 'စူရာဟ်အလိုက် ဖတ်ရန်', subtitle: 'စူရာဟ် ၁၁၄ ခုထဲမှ ရွေးချယ်ရန်', icon: Icons.list_alt_rounded, onTap: () => _showQuranIndex(false)),
+        const SizedBox(height: 12),
+        _duaCategoryCard(title: 'နောက်ဆုံးဖတ်ခဲ့သော စာမျက်နှာ', subtitle: 'စာမျက်နှာ $_lastSavedQuranPage မှ ဆက်ဖတ်ရန်', icon: Icons.history_rounded, onTap: () => _openQuranPage(_lastSavedQuranPage)),
+      ],
+    );
+  }
+
+  Future<void> _saveQuranTilawat() async {
+    hifzPage = selectedQuranPage;
+    taskData['hifzPage'] = selectedQuranPage;
+    await saveTaskData();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('ယနေ့ Qur\'an Tilawat စာမျက်နှာ $selectedQuranPage ကို သိမ်းပြီးပါပြီ။')));
+    setState(() {});
+  }
+
+  Widget _quranReaderPage() {
+    final controller = quranPdfController;
+    if (controller == null) return const Center(child: CircularProgressIndicator());
+    return Column(children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
+        child: Row(children: [
+          IconButton(onPressed: () { quranPdfController?.dispose(); quranPdfController = null; setState(() { showQuranReader = false; showQuranHome = true; }); }, icon: const Icon(Icons.arrow_back)),
+          Expanded(child: Text('Qur\'an • စာမျက်နှာ $selectedQuranPage / 604', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 16))),
+        ]),
+      ),
+      Expanded(child: Container(
+        color: mentorCream,
+        child: PdfViewPinch(
+        key: const ValueKey('quran-pdf-viewer'),
+        controller: controller,
+        scrollDirection: Axis.horizontal,
+        minScale: 1,
+        maxScale: 4,
+        padding: 4,
+        onPageChanged: (pdfPage) {
+          // PDF page 1 is the cover. Printed Qur\'an pages 1–604 are PDF pages 2–605.
+          if (pdfPage < 2) {
+            controller.jumpTo(2);
+            return;
+          }
+          if (pdfPage > 605) {
+            controller.jumpTo(605);
+            return;
+          }
+          final printedPage = pdfPage - 1;
+          if (printedPage != selectedQuranPage && mounted) setState(() => selectedQuranPage = printedPage);
+        },
+        onDocumentError: (error) { if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Qur\'an PDF ဖွင့်မရပါ: $error'))); },
+        ),
+      )),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+        child: Row(children: [
+          IconButton(onPressed: selectedQuranPage > 1 ? () => controller.previousPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_left)),
+          Expanded(child: Center(child: Text('စာမျက်နှာ $selectedQuranPage', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold)))),
+          IconButton(onPressed: selectedQuranPage < 604 ? () => controller.nextPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_right)),
+          const SizedBox(width: 4),
+          FilledButton.icon(onPressed: _saveQuranTilawat, icon: const Icon(Icons.bookmark_add_outlined), label: const Text('သိမ်းမည်')),
+        ]),
+      ),
+    ]);
+  }
 
   static const List<String> _rabbanaTitles = [
     'ကောင်းမှုကုသိုလ် (အမလ်) များ လက်ခံတော်မူရန် ဒုအာ',
@@ -2846,7 +3070,7 @@ class _MentorHomeState extends State<MentorHome> {
         itemBuilder: (context, index) => Card(
           elevation: 1, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
           child: ListTile(contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
-            leading: CircleAvatar(backgroundColor: Theme.of(context).colorScheme.primaryContainer, child: Text('${index + 1}', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold))),
+            leading: CircleAvatar(backgroundColor: Theme.of(context).colorScheme.primaryContainer, child: Text('${index + 556}', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold))),
             title: Text(_rabbanaTitles[index], style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
             trailing: Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.primary),
             onTap: () => setState(() { selectedDuaIndex = index; duaPageController?.dispose(); duaPageController = PageController(initialPage: index); }),
@@ -2861,7 +3085,7 @@ class _MentorHomeState extends State<MentorHome> {
     return Column(children: [
       Padding(padding: const EdgeInsets.fromLTRB(12, 8, 16, 8), child: Row(children: [
         IconButton(onPressed: () => setState(() => selectedDuaIndex = null), icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary)),
-        Expanded(child: Text('${selectedDuaIndex! + 1} / 70  •  ${_rabbanaTitles[selectedDuaIndex!]}', maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold, fontSize: 16))),
+        Expanded(child: Text('(${selectedDuaIndex! + 556}) ${_rabbanaTitles[selectedDuaIndex!]}', maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold, fontSize: 16))),
       ])),
       Expanded(child: PageView.builder(controller: controller, itemCount: 70, onPageChanged: (index) => setState(() => selectedDuaIndex = index),
         itemBuilder: (context, index) => InteractiveViewer(minScale: 1, maxScale: 4, child: Center(child: Image.asset('assets/images/rabbana/page-${(index + 1).toString().padLeft(2, '0')}.jpg', fit: BoxFit.contain, width: double.infinity, errorBuilder: (_, __, ___) => const Text('Rabbana PDF စာမျက်နှာကို ဖွင့်မရပါ။')))),
@@ -2938,9 +3162,9 @@ class _MentorHomeState extends State<MentorHome> {
       ),
       Expanded(
         child: query.isEmpty
-            ? const Center(child: Text('ရှာဖွေရန် စာရိုက်ထည့်ပါ။', style: TextStyle(color: Colors.grey)))
+            ? const Center(child: Text('ရှာဖွေရန် စာရိုက်ထည့်ပါ။', style: TextStyle(color: const Color(0xFF55745F))))
             : results.isEmpty
-                ? const Center(child: Text('ဒုအာ မတွေ့ပါ။', style: TextStyle(color: Colors.grey)))
+                ? const Center(child: Text('ဒုအာ မတွေ့ပါ။', style: TextStyle(color: const Color(0xFF55745F))))
                 : ListView.separated(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                     itemCount: results.length,
@@ -3050,7 +3274,7 @@ class _MentorHomeState extends State<MentorHome> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 22),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: mentorCream,
             borderRadius: BorderRadius.circular(18),
           ),
           child: Column(
@@ -3089,7 +3313,7 @@ class _MentorHomeState extends State<MentorHome> {
           const SizedBox(height: 8),
           const Text(
             'Coming soon',
-            style: TextStyle(color: Colors.grey),
+            style: TextStyle(color: const Color(0xFF55745F)),
           ),
         ],
       ),
