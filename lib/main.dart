@@ -2955,14 +2955,16 @@ class _MentorHomeState extends State<MentorHome> {
       ),
       Expanded(child: Container(
         color: mentorCream,
-        child: PdfViewPinch(
+        child: Directionality(
+          textDirection: ui.TextDirection.rtl,
+          child: PdfViewPinch(
           key: const ValueKey('quran-pdf-viewer-rtl-single-zoom'),
           controller: controller,
           scrollDirection: Axis.horizontal,
           minScale: 2.0,
           maxScale: 4.0,
           padding: 0,
-          builders: PdfViewBuilders<DefaultBuilderOptions>(
+          builders: PdfViewPinchBuilders<DefaultBuilderOptions>(
             options: const DefaultBuilderOptions(),
             documentLoaderBuilder: (_) => const ColoredBox(
               color: mentorCream,
@@ -3004,6 +3006,7 @@ class _MentorHomeState extends State<MentorHome> {
               );
             }
           },
+          ),
         ),
       )),
       Padding(
