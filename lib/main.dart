@@ -2020,7 +2020,7 @@ class _MentorHomeState extends State<MentorHome> {
       ),
       Container(
         margin: const EdgeInsets.all(16), padding: const EdgeInsets.all(16), width: double.infinity,
-        decoration: BoxDecoration(color: const mentorCream, borderRadius: BorderRadius.circular(18)),
+        decoration: BoxDecoration(color: mentorCream, borderRadius: BorderRadius.circular(18)),
         child: Column(children: [
           Text('$monthName $targetYear AH', style: const TextStyle(color: emerald, fontSize: 21, fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
@@ -2046,13 +2046,13 @@ class _MentorHomeState extends State<MentorHome> {
               return Container(
                 margin: const EdgeInsets.all(3),
                 decoration: BoxDecoration(
-                  color: isToday ? const mentorCream : const mentorCream,
+                  color: isToday ? mentorCream : mentorCream,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: isToday ? const mentorCream : const Color(0xFFD6DCCB)),
+                  border: Border.all(color: isToday ? mentorCream : const Color(0xFFD6DCCB)),
                 ),
                 alignment: Alignment.center,
                 child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Text('${h.hDay}', style: TextStyle(color: isToday ? const emerald : const emerald, fontWeight: FontWeight.bold, fontSize: 15)),
+                  Text('${h.hDay}', style: TextStyle(color: isToday ? emerald : emerald, fontWeight: FontWeight.bold, fontSize: 15)),
                   Text('${date.day}', style: TextStyle(color: isToday ? emerald : const Color(0xFF55745F), fontSize: 9)),
                 ]),
               );
@@ -2277,7 +2277,7 @@ class _MentorHomeState extends State<MentorHome> {
             _summaryLine('စုစုပေါင်းပိုင်ဆိုင်မှု', _mmk(totalAssets)),
             _summaryLine('နုတ်မည့် ရေတိုကြွေးမြီ', _mmk(shortDebts)),
             _summaryLine('Zakat ဝင် အသားတင်ပမာဏ', _mmk(netAssets)),
-            const Divider(color: emerald.withValues(alpha: 0.35), height: 22),
+            Divider(color: emerald.withValues(alpha: 0.35), height: 22),
             Text(eligible ? 'ပေးရန် Zakat (2.5%): ${_mmk(due)}' : 'ပေးရန် Zakat: ${_mmk(0)}', style: const TextStyle(color: emerald, fontSize: 19, fontWeight: FontWeight.bold)),
             const SizedBox(height: 7),
             Text(nisabValue <= 0 ? 'Nisab ပမာဏကို အရင်ထည့်ပါ။' : (!zakatHawlCompleted ? 'ဟိဂျရီတစ်နှစ်ပြည့်ကြောင်း အမှန်ခြစ်ပါ။' : (netAssets < nisabValue ? 'သတ်မှတ်ထားသော Nisab မပြည့်သေးပါ။' : 'Nisab နှင့် Hawl ပြည့်မီပါသည်။')), style: const TextStyle(color: emerald, fontSize: 12)),
@@ -2345,7 +2345,7 @@ class _MentorHomeState extends State<MentorHome> {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: const mentorCream,
+        color: mentorCream,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: gold.withValues(alpha: 0.45)),
       ),
@@ -2891,7 +2891,7 @@ class _MentorHomeState extends State<MentorHome> {
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(color: const Color(0xFFE9E6D7), borderRadius: BorderRadius.circular(18)),
           child: const Column(children: [
-            Text('الْقُرْآنُ الْكَرِيمُ', textDirection: TextDirection.rtl, style: TextStyle(fontSize: 28, color: emerald, fontWeight: FontWeight.bold)),
+            Text('الْقُرْآنُ الْكَرِيمُ', textDirection: ui.TextDirection.rtl, style: TextStyle(fontSize: 28, color: emerald, fontWeight: FontWeight.bold)),
             SizedBox(height: 6),
             Text('Al-Quran 15 Lines Hafzi', style: TextStyle(color: emerald, fontWeight: FontWeight.w600)),
             Text('ပါရာဟ် ၃၀ • စူရာဟ် ၁၁၄ • စာမျက်နှာ ၆၀၄', style: TextStyle(color: emerald, fontSize: 12)),
@@ -2958,11 +2958,11 @@ class _MentorHomeState extends State<MentorHome> {
         onPageChanged: (pdfPage) {
           // PDF page 1 is the cover. Printed Qur\'an pages 1–604 are PDF pages 2–605.
           if (pdfPage < 2) {
-            controller.jumpTo(2);
+            controller.jumpToPage(2);
             return;
           }
           if (pdfPage > 605) {
-            controller.jumpTo(605);
+            controller.jumpToPage(605);
             return;
           }
           final printedPage = pdfPage - 1;
