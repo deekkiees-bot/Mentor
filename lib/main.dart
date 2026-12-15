@@ -2959,7 +2959,6 @@ class _MentorHomeState extends State<MentorHome> {
           key: const ValueKey('quran-pdf-viewer-rtl-single-zoom'),
           controller: controller,
           scrollDirection: Axis.horizontal,
-          reverse: true,
           minScale: 2.0,
           maxScale: 4.0,
           padding: 0,
