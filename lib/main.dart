@@ -800,7 +800,7 @@ class _MentorHomeState extends State<MentorHome> {
   bool showQuranHome = false;
   bool showQuranReader = false;
   int selectedQuranPage = 1;
-  PdfControllerPinch? quranPdfController;
+  PdfController? quranPdfController;
   final TextEditingController quranPageSearchController = TextEditingController();
   Timer? timer;
   DateTime now = DateTime.now();
@@ -2852,9 +2852,10 @@ class _MentorHomeState extends State<MentorHome> {
   void _openQuranPage(int page) {
     final safePage = page.clamp(1, 604).toInt();
     quranPdfController?.dispose();
-    quranPdfController = PdfControllerPinch(
+    quranPdfController = PdfController(
       document: PdfDocument.openAsset('assets/docs/quran_15_lines_hafzi_cream.pdf'),
       initialPage: safePage + 1,
+      viewportFraction: 1.0,
     );
     setState(() { selectedQuranPage = safePage; showQuranHome = false; showQuranReader = true; });
   }
@@ -2953,69 +2954,75 @@ class _MentorHomeState extends State<MentorHome> {
           Expanded(child: Text('Qur\'an • စာမျက်နှာ $selectedQuranPage / 604', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 16))),
         ]),
       ),
-      Expanded(child: Container(
-        color: mentorCream,
-        child: Directionality(
-          textDirection: ui.TextDirection.rtl,
-          child: PdfViewPinch(
-          key: const ValueKey('quran-pdf-viewer-rtl-single-zoom'),
-          controller: controller,
-          scrollDirection: Axis.horizontal,
-          minScale: 2.0,
-          maxScale: 4.0,
-          padding: 0,
-          builders: PdfViewPinchBuilders<DefaultBuilderOptions>(
-            options: const DefaultBuilderOptions(),
-            documentLoaderBuilder: (_) => const ColoredBox(
-              color: mentorCream,
-              child: Center(child: CircularProgressIndicator(color: emerald)),
+      Expanded(
+        child: Container(
+          color: mentorCream,
+          child: PdfView(
+            key: const ValueKey('quran-pdf-viewer-rtl-single-page'),
+            controller: controller,
+            scrollDirection: Axis.horizontal,
+            reverse: true,
+            pageSnapping: true,
+            physics: const PageScrollPhysics(),
+            backgroundDecoration: const BoxDecoration(color: mentorCream),
+            renderer: (page) => page.render(
+              width: page.width * 2,
+              height: page.height * 2,
+              format: PdfPageImageFormat.jpeg,
+              backgroundColor: '#F4F0DF',
             ),
-            pageLoaderBuilder: (_) => const ColoredBox(
-              color: mentorCream,
-              child: Center(child: CircularProgressIndicator(color: emerald)),
-            ),
-            errorBuilder: (_, error) => ColoredBox(
-              color: mentorCream,
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text('Qur\'an PDF ဖွင့်မရပါ: $error', style: const TextStyle(color: emerald)),
+            builders: PdfViewBuilders<DefaultBuilderOptions>(
+              options: const DefaultBuilderOptions(),
+              documentLoaderBuilder: (_) => const ColoredBox(
+                color: mentorCream,
+                child: Center(child: CircularProgressIndicator(color: emerald)),
+              ),
+              pageLoaderBuilder: (_) => const ColoredBox(
+                color: mentorCream,
+                child: Center(child: CircularProgressIndicator(color: emerald)),
+              ),
+              errorBuilder: (_, error) => ColoredBox(
+                color: mentorCream,
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text('Qur\'an PDF ဖွင့်မရပါ: $error', style: const TextStyle(color: emerald)),
+                  ),
                 ),
               ),
             ),
-          ),
-          onPageChanged: (pdfPage) {
-            // PDF page 1 is the cover. Printed Qur\'an pages 1–604 are PDF pages 2–605.
-            if (pdfPage < 2) {
-              controller.jumpToPage(2);
-              return;
-            }
-            if (pdfPage > 605) {
-              controller.jumpToPage(605);
-              return;
-            }
-            final printedPage = pdfPage - 1;
-            if (printedPage != selectedQuranPage && mounted) {
-              setState(() => selectedQuranPage = printedPage);
-            }
-          },
-          onDocumentError: (error) {
-            if (mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Qur\'an PDF ဖွင့်မရပါ: $error')),
-              );
-            }
-          },
+            onPageChanged: (pdfPage) {
+              // PDF page 1 is the cover. Printed Qur'an pages 1–604 are PDF pages 2–605.
+              if (pdfPage < 2) {
+                controller.jumpToPage(2);
+                return;
+              }
+              if (pdfPage > 605) {
+                controller.jumpToPage(605);
+                return;
+              }
+              final printedPage = pdfPage - 1;
+              if (printedPage != selectedQuranPage && mounted) {
+                setState(() => selectedQuranPage = printedPage);
+              }
+            },
+            onDocumentError: (error) {
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Qur\'an PDF ဖွင့်မရပါ: $error')),
+                );
+              }
+            },
           ),
         ),
-      )),
+      ),
       Padding(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
         child: Row(children: [
           // RTL: the left arrow advances to the next printed page.
-          IconButton(onPressed: selectedQuranPage < 604 ? () => controller.nextPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_left)),
+          IconButton(onPressed: selectedQuranPage < 604 ? () => controller.jumpToPage(selectedQuranPage + 2) : null, icon: const Icon(Icons.chevron_left)),
           Expanded(child: Center(child: Text('စာမျက်နှာ $selectedQuranPage', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold)))),
-          IconButton(onPressed: selectedQuranPage > 1 ? () => controller.previousPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_right)),
+          IconButton(onPressed: selectedQuranPage > 1 ? () => controller.jumpToPage(selectedQuranPage) : null, icon: const Icon(Icons.chevron_right)),
           const SizedBox(width: 4),
           FilledButton.icon(onPressed: _saveQuranTilawat, icon: const Icon(Icons.bookmark_add_outlined), label: const Text('သိမ်းမည်')),
         ]),
