@@ -1,61 +1,56 @@
 name: MENTOR Android Build
 
-"on":
-workflow_dispatch:
-push:
-branches:
-- main
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
-contents: write
+  contents: write
 
 jobs:
-build:
-runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-steps:
-  - name: Checkout
-    uses: actions/checkout@v4
-    with:
-      fetch-depth: 0
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
 
-  - name: Setup Flutter
-    uses: subosito/flutter-action@v2
-    with:
-      channel: stable
-      cache: true
+      - name: Create Android Folder
+        run: flutter create . --org com.mentor --project-name mentor --platforms android
 
-  - name: Create Android Folder
-    run: flutter create . --org com.mentor --project-name mentor --platforms android
+      - name: Install Packages
+        run: flutter pub get
 
-  - name: Install Packages
-    run: flutter pub get
+      - name: Check App Icon
+        run: test -s assets/images/app_icon.png
 
-  - name: Check App Icon
-    run: test -s assets/images/app_icon.png
+      - name: Generate App Icon
+        run: dart run flutter_launcher_icons
 
-  - name: Generate App Icon
-    run: dart run flutter_launcher_icons
+      - name: Download Amiri Arabic Font
+        run: |
+          mkdir -p assets/fonts
+          curl --fail --location --retry 5 --retry-delay 2 https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf --output assets/fonts/Amiri-Regular.ttf
+          curl --fail --location --retry 5 --retry-delay 2 https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/OFL.txt --output assets/fonts/OFL-Amiri.txt
+          test -s assets/fonts/Amiri-Regular.ttf
 
-  - name: Download Amiri Arabic Font
-    run: |
-      mkdir -p assets/fonts
-      curl --fail --location --retry 5 --retry-delay 2 \
-        https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf \
-        --output assets/fonts/Amiri-Regular.ttf
-      curl --fail --location --retry 5 --retry-delay 2 \
-        https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/OFL.txt \
-        --output assets/fonts/OFL-Amiri.txt
-      test -s assets/fonts/Amiri-Regular.ttf
+      - name: Build APK
+        run: flutter build apk --release
 
-  - name: Build APK
-    run: flutter build apk --release
-
-  - name: Publish APK Release
-    uses: softprops/action-gh-release@v2
-    with:
-      tag_name: v1.0.${{ github.run_number }}
-      name: MENTOR v1.0.${{ github.run_number }}
-      make_latest: true
-      files: build/app/outputs/flutter-apk/app-release.apk
-      body: MENTOR Android App
+      - name: Publish APK Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: MENTOR v1.0.${{ github.run_number }}
+          make_latest: true
+          files: build/app/outputs/flutter-apk/app-release.apk
+          body: MENTOR Android App
