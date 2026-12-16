@@ -9,10 +9,6 @@ branches:
 permissions:
 contents: write
 
-concurrency:
-group: mentor-android-build
-cancel-in-progress: false
-
 jobs:
 build:
 runs-on: ubuntu-latest
