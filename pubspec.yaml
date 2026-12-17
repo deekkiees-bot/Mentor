@@ -42,6 +42,7 @@ flutter:
     - assets/docs/kalimah_7_cream.pdf
     - assets/docs/rabbana_556_to_625_cream.pdf
     - assets/docs/quran_15_lines_hafzi_cream.pdf
+    - assets/docs/masnoon/
   fonts:
     - family: Amiri
       fonts:
