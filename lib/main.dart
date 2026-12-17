@@ -801,6 +801,9 @@ class _MentorHomeState extends State<MentorHome> {
   bool showQuranReader = false;
   int selectedQuranPage = 1;
   PdfController? quranPdfController;
+  PdfController? masnoonPdfController;
+  int? selectedMasnoonPdfIndex;
+  int masnoonPdfPage = 1;
   final TextEditingController quranPageSearchController = TextEditingController();
   Timer? timer;
   DateTime now = DateTime.now();
@@ -1111,6 +1114,7 @@ class _MentorHomeState extends State<MentorHome> {
     duaPageController?.dispose();
     kalimahPageController?.dispose();
     quranPdfController?.dispose();
+    masnoonPdfController?.dispose();
     quranPageSearchController.dispose();
     super.dispose();
   }
@@ -2732,7 +2736,8 @@ class _MentorHomeState extends State<MentorHome> {
             ? 'Rabbana Dua'
             : 'Hadith Dua';
     if (duaSection == 1) return _rabbanaPage();
-    final entries = duaSection == 0 ? masnoonDuas : hadithDuas;
+    if (duaSection == 0) return _masnoonPdfPage();
+    final entries = hadithDuas;
     if (selectedDuaIndex != null) return _duaDetailPage(entries);
     return Column(
       children: [
@@ -2782,6 +2787,120 @@ class _MentorHomeState extends State<MentorHome> {
     );
   }
 
+
+
+  static const List<Map<String, String>> _masnoonPdfFiles = [
+    {'title': 'အဇာန်နှင့် နမားဇ်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_adhan_salah_duas_1_to_16.pdf'},
+    {'title': 'မိဘနှစ်ပါးနှင့် သားသမီးများအတွက် ဒုအာများ', 'file': 'masnoon_children_parents_duas_1_to_5.pdf'},
+    {'title': 'အဝတ်အစားနှင့် မှန်ကြည့်ခြင်းဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_clothing_mirror_duas_1_to_6.pdf'},
+    {'title': 'အကြွေးနှင့် နဇရ်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_debt_nazr_duas_1_to_6.pdf'},
+    {'title': 'စားသောက်ခြင်းဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_eat_drink_duas_1_to_13.pdf'},
+    {'title': 'အိမ်ဝင်အိမ်ထွက်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_enter_exit_duas_1_to_12.pdf'},
+    {'title': 'ရိုဇာနှင့် အိဖ်တာရ်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_fasting_iftar_duas_1_to_6.pdf'},
+    {'title': 'နှုတ်ဆက်ခြင်းဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_greeting_duas_1_to_7.pdf'},
+    {'title': 'ဟဂ်ျနှင့် အွမ်ရာဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_hajj_umrah_duas_1_to_16.pdf'},
+    {'title': 'အိမ်၊ ဆွဒကဟ်နှင့် အရောင်းအဝယ်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_home_charity_trade_duas_1_to_4.pdf'},
+    {'title': 'အိစ်သိခါရဟ်နှင့် လိုအပ်ချက်အတွက် ဒုအာများ', 'file': 'masnoon_istikharah_hajah_duas_1_to_3.pdf'},
+    {'title': 'ဂျနာဇာဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_janazah_duas_1_to_11.pdf'},
+    {'title': 'ပညာသင်ယူခြင်းဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_knowledge_study_duas_1_to_4.pdf'},
+    {'title': 'လဆန်းလနှင့် လများဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_moon_months_duas_1_to_6.pdf'},
+    {'title': 'မနက်ခင်းနှင့် ညနေခင်း ဇိကိရ်များ', 'file': 'masnoon_morning_evening_azkar_1_to_7.pdf'},
+    {'title': 'နိကာဟ်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_nikah_duas_1_to_6.pdf'},
+    {'title': 'ကုရ်ဗာနီနှင့် တိရစ္ဆာန်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_qurbani_animal_duas_1_to_7.pdf'},
+    {'title': 'လူနာကြည့်ခြင်းဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_sick_visiting_duas_1_to_9.pdf'},
+    {'title': 'အခြေအနေအမျိုးမျိုးတွင် ဖတ်ရန် ဒုအာများ', 'file': 'masnoon_situation_duas_1_to_13.pdf'},
+    {'title': 'အိပ်ရာဝင်ခြင်းနှင့် နိုးထခြင်းဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_sleep_duas_1_to_6.pdf'},
+    {'title': 'သောင်ဝ်ဗဟ်နှင့် အစ်စ်တိဂ်ဖါရ် ဒုအာများ', 'file': 'masnoon_tawbah_istighfar_duas_1_to_4.pdf'},
+    {'title': 'ခရီးသွားခြင်းဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_travel_duas_1_to_10.pdf'},
+    {'title': 'မိုးလေဝသဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_weather_duas_1_to_9.pdf'},
+    {'title': 'စိတ်ပူပန်မှု၊ ဒေါသနှင့် အခက်အခဲဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_worry_anger_hardship_duas_1_to_6.pdf'},
+    {'title': 'ဝူဇူနှင့် ဂုစ်လ်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_wudu_ghusl_duas_1_to_6.pdf'},
+  ];
+
+  void _openMasnoonPdf(int index) {
+    masnoonPdfController?.dispose();
+    masnoonPdfController = PdfController(
+      document: PdfDocument.openAsset('assets/docs/masnoon/${_masnoonPdfFiles[index]['file']}'),
+      initialPage: 1,
+      viewportFraction: 1.0,
+    );
+    setState(() {
+      selectedMasnoonPdfIndex = index;
+      masnoonPdfPage = 1;
+    });
+  }
+
+  Widget _masnoonPdfPage() {
+    final selected = selectedMasnoonPdfIndex;
+    if (selected == null) {
+      return Column(children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+          child: Row(children: [
+            IconButton(onPressed: () => setState(() => duaSection = -1), icon: const Icon(Icons.arrow_back, color: emerald)),
+            const Expanded(child: Text('မဆ်နူးန် ဒုအာများ', style: TextStyle(color: emerald, fontSize: 21, fontWeight: FontWeight.bold))),
+            Text('၂၅ မျိုး', style: TextStyle(color: emerald.withOpacity(.8), fontWeight: FontWeight.w600)),
+          ]),
+        ),
+        Expanded(child: ListView.separated(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+          itemCount: _masnoonPdfFiles.length,
+          separatorBuilder: (_, __) => const SizedBox(height: 10),
+          itemBuilder: (context, index) => Material(
+            color: mentorCream,
+            borderRadius: BorderRadius.circular(15),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(15),
+              onTap: () => _openMasnoonPdf(index),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(15), border: Border.all(color: emerald.withOpacity(.35), width: 1.4)),
+                child: Row(children: [
+                  Container(width: 38, height: 38, alignment: Alignment.center, decoration: BoxDecoration(color: emerald.withOpacity(.10), borderRadius: BorderRadius.circular(11)), child: Text('${index + 1}', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 16))),
+                  const SizedBox(width: 13),
+                  Expanded(child: Text(_masnoonPdfFiles[index]['title']!, style: const TextStyle(color: emerald, fontSize: 15.5, fontWeight: FontWeight.w600))),
+                  const Icon(Icons.chevron_right, color: emerald),
+                ]),
+              ),
+            ),
+          ),
+        )),
+      ]);
+    }
+    final controller = masnoonPdfController;
+    if (controller == null) return const Center(child: CircularProgressIndicator(color: emerald));
+    return Column(children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
+        child: Row(children: [
+          IconButton(onPressed: () { masnoonPdfController?.dispose(); masnoonPdfController = null; setState(() { selectedMasnoonPdfIndex = null; masnoonPdfPage = 1; }); }, icon: const Icon(Icons.arrow_back, color: emerald)),
+          Expanded(child: Text(_masnoonPdfFiles[selected]['title']!, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 15))),
+          Text('$masnoonPdfPage', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold)),
+        ]),
+      ),
+      Expanded(child: Container(
+        color: mentorCream,
+        child: PdfView(
+          key: ValueKey('masnoon-pdf-$selected'),
+          controller: controller,
+          scrollDirection: Axis.horizontal,
+          reverse: true,
+          pageSnapping: true,
+          physics: const PageScrollPhysics(),
+          backgroundDecoration: const BoxDecoration(color: mentorCream),
+          renderer: (page) => page.render(width: page.width * 2.2, height: page.height * 2.2, format: PdfPageImageFormat.jpeg, backgroundColor: '#F4F1E2'),
+          builders: PdfViewBuilders<DefaultBuilderOptions>(
+            options: const DefaultBuilderOptions(),
+            documentLoaderBuilder: (_) => const ColoredBox(color: mentorCream, child: Center(child: CircularProgressIndicator(color: emerald))),
+            pageLoaderBuilder: (_) => const ColoredBox(color: mentorCream, child: Center(child: CircularProgressIndicator(color: emerald))),
+            errorBuilder: (_, error) => ColoredBox(color: mentorCream, child: Center(child: Padding(padding: const EdgeInsets.all(18), child: Text('ဒုအာ PDF ဖွင့်မရပါ: $error', style: const TextStyle(color: emerald))))),
+          ),
+          onPageChanged: (page) { if (mounted && page != masnoonPdfPage) setState(() => masnoonPdfPage = page); },
+          onDocumentError: (error) { if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('ဒုအာ PDF ဖွင့်မရပါ: $error'))); },
+        ),
+      )),
+    ]);
+  }
 
   static const List<MapEntry<String, int>> _quranParaStarts = [
     MapEntry('ပါရာဟ် ၁', 1), MapEntry('ပါရာဟ် ၂', 22), MapEntry('ပါရာဟ် ၃', 42),
