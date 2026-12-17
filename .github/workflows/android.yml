@@ -36,13 +36,19 @@ jobs:
       - name: Install Packages
         run: flutter pub get
 
+      - name: Check App Icon
+        run: test -s assets/images/app_icon.png
+
       - name: Generate App Icon
         run: dart run flutter_launcher_icons
 
       - name: Download Amiri Arabic Font
         run: |
           mkdir -p assets/fonts
-          curl --fail --location https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf --output assets/fonts/Amiri-Regular.ttf
+          curl --fail --location --retry 5 \
+            https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf \
+            --output assets/fonts/Amiri-Regular.ttf
+          test -s assets/fonts/Amiri-Regular.ttf
 
       - name: Create or Restore Keystore
         env:
@@ -51,66 +57,64 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
-          mkdir -p android/keystore
+          set -e
 
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 --decode > android/keystore/mentor-release.jks
-          else
-            keytool -genkeypair -v \
-              -keystore android/keystore/mentor-release.jks \
-              -storepass "$KEYSTORE_PASSWORD" \
-              -alias "$KEY_ALIAS" \
-              -keypass "$KEY_PASSWORD" \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=MENTOR, OU=App, O=MENTOR, L=Myanmar, ST=Mandalay, C=MM"
-
-            base64 -w 0 android/keystore/mentor-release.jks > mentor-keystore-base64.txt
+          if [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ] || [ -z "$KEY_ALIAS" ]; then
+            echo "Signing secrets are missing."
+            exit 1
           fi
 
-          test -s android/keystore/mentor-release.jks
+          mkdir -p android/app/keystore
 
-      - name: Configure Release Signing
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode \
+              > android/app/keystore/mentor-release.jks
+            echo "Existing keystore restored."
+          else
+            if [ -f android/app/keystore/mentor-release.jks ]; then
+              echo "Keystore already exists."
+            else
+              keytool -genkeypair -v \
+                -keystore android/app/keystore/mentor-release.jks \
+                -storepass "$KEYSTORE_PASSWORD" \
+                -alias "$KEY_ALIAS" \
+                -keypass "$KEY_PASSWORD" \
+                -keyalg RSA \
+                -keysize 2048 \
+                -validity 10000 \
+                -dname "CN=MENTOR, OU=App, O=MENTOR, L=Myanmar, ST=Mandalay, C=MM"
+
+              base64 -w 0 android/app/keystore/mentor-release.jks \
+                > mentor-keystore-base64.txt
+              echo "New keystore created. Save the backup before another build."
+            fi
+          fi
+
+          test -s android/app/keystore/mentor-release.jks
+
+      - name: Create Key Properties
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
-          cat >> android/key.properties <<EOF
-          storePassword=${{ secrets.KEYSTORE_PASSWORD }}
-          keyPassword=${{ secrets.KEY_PASSWORD }}
-          keyAlias=${{ secrets.KEY_ALIAS }}
-          storeFile=keystore/mentor-release.jks
-          EOF
+          {
+            printf 'storePassword=%s\n' "$KEYSTORE_PASSWORD"
+            printf 'keyPassword=%s\n' "$KEY_PASSWORD"
+            printf 'keyAlias=%s\n' "$KEY_ALIAS"
+            printf 'storeFile=keystore/mentor-release.jks\n'
+          } > android/key.properties
 
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path("android/app/build.gradle.kts")
-          if p.exists():
-              s = p.read_text()
-              if "signingConfigs" not in s:
-                  s = s.replace(
-                      "android {",
-                      """android {
-              signingConfigs {
-                  create("release") {
-                      val props = java.util.Properties()
-                      val propsFile = rootProject.file("key.properties")
-                      props.load(propsFile.inputStream())
-                      keyAlias = props["keyAlias"] as String
-                      keyPassword = props["keyPassword"] as String
-                      storeFile = file(props["storeFile"] as String)
-                      storePassword = props["storePassword"] as String
-                  }
-              }""",
-                      1
-                  )
-                  s = s.replace(
-                      'signingConfig = signingConfigs.getByName("debug")',
-                      'signingConfig = signingConfigs.getByName("release")'
-                  )
-                  p.write_text(s)
-          PY
-
-      - name: Build APK
+      - name: Build Signed APK
         run: flutter build apk --release
 
-      - name: Upload First Keystore Backup
+      - name: Verify APK Signature
+        run: |
+          APK="build/app/outputs/flutter-apk/app-release.apk"
+          test -s "$APK"
+          jarsigner -verify -verbose -certs "$APK"
+
+      - name: Upload Keystore Backup
         if: ${{ hashFiles('mentor-keystore-base64.txt') != '' }}
         uses: actions/upload-artifact@v4
         with:
@@ -126,4 +130,3 @@ jobs:
           make_latest: true
           files: build/app/outputs/flutter-apk/app-release.apk
           body: MENTOR Android App
-          
