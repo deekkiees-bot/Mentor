@@ -9,6 +9,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:pdfx/pdfx.dart';
 
@@ -800,7 +801,10 @@ class _MentorHomeState extends State<MentorHome> {
   bool showQuranHome = false;
   bool showQuranReader = false;
   int selectedQuranPage = 1;
-  PdfController? quranPdfController;
+  PageController? quranTextPageController;
+  final Map<int, List<Map<String, dynamic>>> quranTextPages = {};
+  bool quranDataLoading = false;
+  String quranDataError = '';
   PdfController? masnoonPdfController;
   int? selectedMasnoonPdfIndex;
   int masnoonPdfPage = 1;
@@ -1113,7 +1117,7 @@ class _MentorHomeState extends State<MentorHome> {
     duaSearchController.dispose();
     duaPageController?.dispose();
     kalimahPageController?.dispose();
-    quranPdfController?.dispose();
+    quranTextPageController?.dispose();
     masnoonPdfController?.dispose();
     quranPageSearchController.dispose();
     super.dispose();
@@ -1279,7 +1283,9 @@ class _MentorHomeState extends State<MentorHome> {
   Future<bool> _handleSystemBack() async {
     if (selectedIndex == 2) {
       if (showQuranReader) {
-        setState(() { showQuranReader = false; quranPdfController?.dispose(); quranPdfController = null; showQuranHome = true; });
+        quranTextPageController?.dispose();
+        quranTextPageController = null;
+        setState(() { showQuranReader = false; showQuranHome = true; });
         return false;
       }
       if (showQuranHome) { setState(() => showQuranHome = false); return false; }
@@ -2488,7 +2494,9 @@ class _MentorHomeState extends State<MentorHome> {
                       ],
                     );
                   }
-                  final relativeAngle = (bearing - heading) * math.pi / 180;
+                  final relativeDegrees = ((bearing - heading + 540) % 360) - 180;
+                  final relativeAngle = relativeDegrees * math.pi / 180;
+                  final isAligned = relativeDegrees.abs() <= 5;
                   return Column(
                     children: [
                       SizedBox(
@@ -2524,17 +2532,37 @@ class _MentorHomeState extends State<MentorHome> {
                             ),
                             Transform.rotate(
                               angle: relativeAngle,
-                              child: const Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
+                              child: const Align(
+                                alignment: Alignment.topCenter,
+                                child: Padding(
+                                  padding: EdgeInsets.only(top: 43),
+                                  child: Icon(
+                                    Icons.navigation,
+                                    color: Colors.red,
+                                    size: 76,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            // Fixed Kaaba marker: it does not rotate with the needle.
+                            Container(
+                              width: 48,
+                              height: 48,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF202020),
+                                borderRadius: BorderRadius.circular(5),
+                                border: Border.all(color: gold, width: 2),
+                              ),
+                              child: Column(
                                 children: [
-                                  Icon(Icons.navigation, color: emerald, size: 82),
-                                  SizedBox(height: 3),
-                                  Text(
-                                    'QIBLA',
-                                    style: TextStyle(
-                                      color: emerald,
-                                      fontWeight: FontWeight.bold,
-                                      letterSpacing: 2,
+                                  Container(height: 8, color: gold),
+                                  const Expanded(
+                                    child: Center(
+                                      child: Icon(
+                                        Icons.crop_square,
+                                        color: gold,
+                                        size: 21,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -2554,6 +2582,15 @@ class _MentorHomeState extends State<MentorHome> {
                           color: emerald,
                           fontSize: 21,
                           fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 7),
+                      Text(
+                        isAligned ? 'Qibla direction aligned' : 'Turn phone toward the red needle',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: isAligned ? emerald : const Color(0xFF55745F),
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 7),
@@ -2968,15 +3005,91 @@ class _MentorHomeState extends State<MentorHome> {
     return int.tryParse(normalized);
   }
 
+  Future<void> _loadQuranTextData() async {
+    if (quranTextPages.isNotEmpty || quranDataLoading) return;
+    setState(() { quranDataLoading = true; quranDataError = ''; });
+    try {
+      final raw = await DefaultAssetBundle.of(context).loadString('assets/data/quran_madinah_pages.json');
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      final rawPages = decoded['pages'] as Map<String, dynamic>;
+      final loaded = <int, List<Map<String, dynamic>>>{};
+      for (var page = 1; page <= 604; page++) {
+        final items = rawPages['$page'];
+        if (items is! List || items.isEmpty) throw FormatException('စာမျက်နှာ $page ဒေတာ မပြည့်စုံပါ။');
+        loaded[page] = items.map((item) => Map<String, dynamic>.from(item as Map)).toList();
+      }
+      if (!mounted) return;
+      setState(() { quranTextPages.addAll(loaded); quranDataLoading = false; });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        quranDataLoading = false;
+        quranDataError = 'ကုရ်အာန်စာသားဒေတာ ဖွင့်မရပါ။ Build အဆင့်တွင် data file ထည့်ထားခြင်း ရှိမရှိ စစ်ပါ။\n$error';
+      });
+    }
+  }
+
   void _openQuranPage(int page) {
     final safePage = page.clamp(1, 604).toInt();
-    quranPdfController?.dispose();
-    quranPdfController = PdfController(
-      document: PdfDocument.openAsset('assets/docs/quran_15_lines_hafzi_cream.pdf'),
-      initialPage: safePage + 1,
-      viewportFraction: 1.0,
-    );
+    quranTextPageController?.dispose();
+    quranTextPageController = PageController(initialPage: safePage - 1);
     setState(() { selectedQuranPage = safePage; showQuranHome = false; showQuranReader = true; });
+    _loadQuranTextData();
+  }
+
+  String _quranArabicNumber(int number) {
+    const western = '0123456789';
+    const arabic = '٠١٢٣٤٥٦٧٨٩';
+    var result = '$number';
+    for (var i = 0; i < western.length; i++) {
+      result = result.replaceAll(western[i], arabic[i]);
+    }
+    return result;
+  }
+
+  Widget _quranTextPage(int page) {
+    final verses = quranTextPages[page] ?? const <Map<String, dynamic>>[];
+    if (verses.isEmpty) return const Center(child: Text('ဤစာမျက်နှာ၏ စာသား မတွေ့ပါ။', style: TextStyle(color: emerald)));
+    final groups = <int, List<Map<String, dynamic>>>{};
+    for (final verse in verses) {
+      final surah = (verse['surah'] as num).toInt();
+      groups.putIfAbsent(surah, () => []).add(verse);
+    }
+    return ListView(
+      key: PageStorageKey<int>(page),
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
+      children: [
+        for (final entry in groups.entries) ...[
+          if ((entry.value.first['ayah'] as num).toInt() == 1)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12, top: 4),
+              child: Center(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
+                  decoration: BoxDecoration(border: Border.all(color: emerald.withOpacity(.55), width: 1.2), borderRadius: BorderRadius.circular(12)),
+                  child: Text('سُورَةُ ${entry.value.first['surah_name'] ?? _quranArabicNumber(entry.key)}', textDirection: ui.TextDirection.rtl,
+                    style: const TextStyle(fontFamily: arabicFontFamily, fontSize: 21, color: emerald, fontWeight: FontWeight.bold)),
+                ),
+              ),
+            ),
+          Directionality(
+            textDirection: ui.TextDirection.rtl,
+            child: Text.rich(
+              TextSpan(children: [
+                for (final verse in entry.value) ...[
+                  TextSpan(text: '${verse['text']} ', style: const TextStyle(fontFamily: arabicFontFamily, fontSize: 27, height: 2.0, color: emerald)),
+                  TextSpan(text: '۝${_quranArabicNumber((verse['ayah'] as num).toInt())} ', style: const TextStyle(fontFamily: arabicFontFamily, fontSize: 21, height: 2.0, color: gold)),
+                ],
+              ]),
+              textDirection: ui.TextDirection.rtl,
+              textAlign: TextAlign.center,
+              softWrap: true,
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
+      ],
+    );
   }
 
   Future<void> _showQuranIndex(bool para) async {
@@ -3020,8 +3133,8 @@ class _MentorHomeState extends State<MentorHome> {
           child: const Column(children: [
             Text('الْقُرْآنُ الْكَرِيمُ', textDirection: ui.TextDirection.rtl, style: TextStyle(fontSize: 28, color: emerald, fontWeight: FontWeight.bold)),
             SizedBox(height: 6),
-            Text('Al-Quran 15 Lines Hafzi', style: TextStyle(color: emerald, fontWeight: FontWeight.w600)),
-            Text('ပါရာဟ် ၃၀ • စူရာဟ် ၁၁၄ • စာမျက်နှာ ၆၀၄', style: TextStyle(color: emerald, fontSize: 12)),
+            Text('မဒီနာမူရှဖ် • Uthmani Arabic Text', style: TextStyle(color: emerald, fontWeight: FontWeight.w600)),
+            Text('ပါရာဟ် ၃၀ • စူရာဟ် ၁၁၄ • မဒီနာစာမျက်နှာ ၆၀၄', style: TextStyle(color: emerald, fontSize: 12)),
           ]),
         ),
         const SizedBox(height: 18),
@@ -3049,6 +3162,13 @@ class _MentorHomeState extends State<MentorHome> {
         _duaCategoryCard(title: 'စူရာဟ်အလိုက် ဖတ်ရန်', subtitle: 'စူရာဟ် ၁၁၄ ခုထဲမှ ရွေးချယ်ရန်', icon: Icons.list_alt_rounded, onTap: () => _showQuranIndex(false)),
         const SizedBox(height: 12),
         _duaCategoryCard(title: 'နောက်ဆုံးဖတ်ခဲ့သော စာမျက်နှာ', subtitle: 'စာမျက်နှာ $_lastSavedQuranPage မှ ဆက်ဖတ်ရန်', icon: Icons.history_rounded, onTap: () => _openQuranPage(_lastSavedQuranPage)),
+        const SizedBox(height: 8),
+        TextButton.icon(
+          onPressed: () async { await launchUrl(Uri.parse('https://tanzil.net'), mode: LaunchMode.externalApplication); },
+          icon: const Icon(Icons.open_in_new, size: 16),
+          label: const Text('Arabic Text Source: Tanzil Project'),
+          style: TextButton.styleFrom(foregroundColor: emerald),
+        ),
       ],
     );
   }
@@ -3063,85 +3183,66 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   Widget _quranReaderPage() {
-    final controller = quranPdfController;
-    if (controller == null) return const Center(child: CircularProgressIndicator());
+    final controller = quranTextPageController;
+    if (controller == null) return const Center(child: CircularProgressIndicator(color: emerald));
     return Column(children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
         child: Row(children: [
-          IconButton(onPressed: () { quranPdfController?.dispose(); quranPdfController = null; setState(() { showQuranReader = false; showQuranHome = true; }); }, icon: const Icon(Icons.arrow_back)),
+          IconButton(onPressed: () {
+            quranTextPageController?.dispose();
+            quranTextPageController = null;
+            setState(() { showQuranReader = false; showQuranHome = true; });
+          }, icon: const Icon(Icons.arrow_back, color: emerald)),
           Expanded(child: Text('Qur\'an • စာမျက်နှာ $selectedQuranPage / 604', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 16))),
         ]),
       ),
       Expanded(
         child: Container(
           color: mentorCream,
-          child: PdfView(
-            key: const ValueKey('quran-pdf-viewer-rtl-single-page'),
-            controller: controller,
-            scrollDirection: Axis.horizontal,
-            reverse: true,
-            pageSnapping: true,
-            physics: const PageScrollPhysics(),
-            backgroundDecoration: const BoxDecoration(color: mentorCream),
-            renderer: (page) => page.render(
-              width: page.width * 2,
-              height: page.height * 2,
-              format: PdfPageImageFormat.jpeg,
-              backgroundColor: '#F4F0DF',
-            ),
-            builders: PdfViewBuilders<DefaultBuilderOptions>(
-              options: const DefaultBuilderOptions(),
-              documentLoaderBuilder: (_) => const ColoredBox(
-                color: mentorCream,
-                child: Center(child: CircularProgressIndicator(color: emerald)),
-              ),
-              pageLoaderBuilder: (_) => const ColoredBox(
-                color: mentorCream,
-                child: Center(child: CircularProgressIndicator(color: emerald)),
-              ),
-              errorBuilder: (_, error) => ColoredBox(
-                color: mentorCream,
-                child: Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Text('Qur\'an PDF ဖွင့်မရပါ: $error', style: const TextStyle(color: emerald)),
-                  ),
-                ),
-              ),
-            ),
-            onPageChanged: (pdfPage) {
-              // PDF page 1 is the cover. Printed Qur'an pages 1–604 are PDF pages 2–605.
-              if (pdfPage < 2) {
-                controller.jumpToPage(2);
-                return;
-              }
-              if (pdfPage > 605) {
-                controller.jumpToPage(605);
-                return;
-              }
-              final printedPage = pdfPage - 1;
-              if (printedPage != selectedQuranPage && mounted) {
-                setState(() => selectedQuranPage = printedPage);
-              }
-            },
-            onDocumentError: (error) {
-              if (mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Qur\'an PDF ဖွင့်မရပါ: $error')),
-                );
-              }
-            },
-          ),
+          child: quranDataLoading
+              ? const Center(child: CircularProgressIndicator(color: emerald))
+              : quranDataError.isNotEmpty
+                  ? Center(child: Padding(padding: const EdgeInsets.all(20), child: Text(quranDataError, textAlign: TextAlign.center, style: const TextStyle(color: emerald))))
+                  : quranTextPages.isEmpty
+                      ? const Center(child: Text('ကုရ်အာန်စာသားဒေတာ မရှိသေးပါ။', style: TextStyle(color: emerald)))
+                      : PageView.builder(
+                          key: const ValueKey('quran-uthmani-madinah-rtl-pages'),
+                          controller: controller,
+                          itemCount: 604,
+                          scrollDirection: Axis.horizontal,
+                          reverse: true,
+                          physics: const PageScrollPhysics(),
+                          onPageChanged: (index) {
+                            if (mounted && selectedQuranPage != index + 1) setState(() => selectedQuranPage = index + 1);
+                          },
+                          itemBuilder: (context, index) => _quranTextPage(index + 1),
+                        ),
         ),
       ),
+      Container(
+        width: double.infinity,
+        margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(color: const Color(0xFFE9E6D7), borderRadius: BorderRadius.circular(12)),
+        child: const Row(children: [
+          Icon(Icons.headphones_outlined, color: emerald),
+          SizedBox(width: 9),
+          Expanded(child: Text('MP3 အသံဖိုင်များ ထည့်ရန်နေရာ (နောက်ပိုင်း)', style: TextStyle(color: emerald, fontSize: 12))),
+        ]),
+      ),
       Padding(
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
         child: Row(children: [
-          // RTL: the left arrow advances to the next printed page.
-          IconButton(onPressed: selectedQuranPage < 604 ? () => controller.jumpToPage(selectedQuranPage + 2) : null, icon: const Icon(Icons.chevron_left)),
+          IconButton(
+            onPressed: selectedQuranPage < 604 ? () => controller.animateToPage(selectedQuranPage, duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null,
+            icon: const Icon(Icons.chevron_left, color: emerald),
+          ),
           Expanded(child: Center(child: Text('စာမျက်နှာ $selectedQuranPage', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold)))),
-          IconButton(onPressed: selectedQuranPage > 1 ? () => controller.jumpToPage(selectedQuranPage) : null, icon: const Icon(Icons.chevron_right)),
+          IconButton(
+            onPressed: selectedQuranPage > 1 ? () => controller.animateToPage(selectedQuranPage - 2, duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null,
+            icon: const Icon(Icons.chevron_right, color: emerald),
+          ),
           const SizedBox(width: 4),
           FilledButton.icon(onPressed: _saveQuranTilawat, icon: const Icon(Icons.bookmark_add_outlined), label: const Text('သိမ်းမည်')),
         ]),
