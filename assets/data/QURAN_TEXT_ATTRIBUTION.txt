@@ -1,0 +1,7 @@
+MENTOR Qur'an text and page-mapping sources
+
+Arabic Uthmani text: Tanzil Project, downloaded from https://tanzil.net. Tanzil permits verbatim redistribution and app use when the source is clearly identified and a link to tanzil.net is provided. The Arabic text must not be modified. MENTOR keeps the ayah text verbatim.
+
+Madinah 604-page verse boundaries: Mushaf-Learning/quran-text, metadata/pages.json (MIT license). Repository: https://github.com/Mushaf-Learning/quran-text
+
+The build script combines these sources without normalizing or replacing Arabic characters, and checks that all 604 pages contain all 6,236 ayahs in their original order before the JSON is bundled into the APK.
