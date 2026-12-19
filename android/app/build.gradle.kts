@@ -1,3 +1,4 @@
+
 import java.util.Properties
 import java.io.FileInputStream
 
@@ -12,6 +13,20 @@ val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
+
+// Codemagic signing variables
+val cmKeystorePath = System.getenv("CM_KEYSTORE_PATH")
+val cmKeystorePassword = System.getenv("CM_KEYSTORE_PASSWORD")
+val cmKeyAlias = System.getenv("CM_KEY_ALIAS")
+val cmKeyPassword = System.getenv("CM_KEY_PASSWORD")
+
+val useCodemagicSigning =
+    !cmKeystorePath.isNullOrBlank() &&
+    !cmKeystorePassword.isNullOrBlank() &&
+    !cmKeyAlias.isNullOrBlank() &&
+    !cmKeyPassword.isNullOrBlank()
+
+val useLocalSigning = keystorePropertiesFile.exists()
 
 android {
     namespace = "com.mentor.mentor"
@@ -33,7 +48,12 @@ android {
 
     signingConfigs {
         create("release") {
-            if (keystorePropertiesFile.exists()) {
+            if (useCodemagicSigning) {
+                storeFile = file(cmKeystorePath!!)
+                storePassword = cmKeystorePassword
+                keyAlias = cmKeyAlias
+                keyPassword = cmKeyPassword
+            } else if (useLocalSigning) {
                 keyAlias = keystoreProperties["keyAlias"] as String
                 keyPassword = keystoreProperties["keyPassword"] as String
                 storeFile = file(keystoreProperties["storeFile"] as String)
@@ -43,8 +63,8 @@ android {
     }
 
     buildTypes {
-        release {
-            if (keystorePropertiesFile.exists()) {
+        getByName("release") {
+            if (useCodemagicSigning || useLocalSigning) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
