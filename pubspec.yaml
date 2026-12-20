@@ -50,15 +50,18 @@ flutter:
     - family: Amiri
       fonts:
         - asset: assets/fonts/Amiri-Regular.ttf
-    - family: NotoNastaliqUrdu
+    - family: AlQuranIndoPak
       fonts:
-        - asset: assets/fonts/NotoNastaliqUrdu.ttf
+        - asset: assets/fonts/AlQuran-IndoPak.ttf
+    - family: QuranMadina
+      fonts:
+        - asset: assets/fonts/MADDINA.ttf
+    - family: Lateef
+      fonts:
+        - asset: assets/fonts/Lateef-Regular.ttf
     - family: NotoNaskhArabic
       fonts:
         - asset: assets/fonts/NotoNaskhArabic.ttf
     - family: ScheherazadeNew
       fonts:
         - asset: assets/fonts/ScheherazadeNew-Regular.ttf
-    - family: NotoSansArabic
-      fonts:
-        - asset: assets/fonts/NotoSansArabic.ttf
