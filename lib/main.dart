@@ -21,9 +21,39 @@ const Color emerald = Color(0xFF3C644C);
 const Color gold = Color(0xFFB59A55);
 const Color mentorCream = Color(0xFFF4F1E2);
 
-// Bundled Arabic fonts. All six are downloaded from the official Google Fonts
-// repository by the GitHub Actions workflow before Flutter builds the APK.
-const String arabicFontFamily = 'Amiri';
+// Arabic font choices used by Qur'an and Dua readers.
+const Map<String, String> arabicFontOptions = {
+  'Indo-Pak': 'NotoNastaliqUrdu',
+  'Madinah': 'NotoNaskhArabic',
+  'Uthmani': 'ScheherazadeNew',
+  'Amiri': 'Amiri',
+  'Naskh': 'NotoSansArabic',
+};
+
+class _KaabaMarker extends StatelessWidget {
+  const _KaabaMarker();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 30,
+      height: 30,
+      decoration: BoxDecoration(
+        color: const Color(0xFF202020),
+        borderRadius: BorderRadius.circular(4),
+        border: Border.all(color: gold, width: 1.5),
+      ),
+      child: Column(children: [
+        Container(height: 5, color: gold),
+        const Expanded(
+          child: Center(
+            child: Icon(Icons.crop_square, color: gold, size: 15),
+          ),
+        ),
+      ]),
+    );
+  }
+}
 
 class DuaEntry {
   final String title;
@@ -792,13 +822,14 @@ class _MentorHomeState extends State<MentorHome> {
   String error = '';
   bool loading = false;
   int selectedIndex = 0;
+  String selectedArabicFont = 'Amiri';
+  int selectedArabicFontSize = 1;
   int duaSection = -1;
   bool showKalimahs = false;
   int? selectedKalimah;
   int? selectedDuaIndex;
   PageController? duaPageController;
   PageController? kalimahPageController;
-  bool showQuranHome = false;
   bool showQuranReader = false;
   int selectedQuranPage = 1;
   PageController? quranTextPageController;
@@ -818,6 +849,7 @@ class _MentorHomeState extends State<MentorHome> {
   bool showQiblaFromMore = false;
   bool showHijriCalendarFromMore = false;
   bool showNamazFromMore = false;
+  bool showSettingsFromMore = false;
   String hijriCountry = 'Myanmar';
   int hijriAdjustmentDays = 0;
   bool showDuaSearch = false;
@@ -856,9 +888,35 @@ class _MentorHomeState extends State<MentorHome> {
     getLocation();
     loadTaskData();
     _loadHijriPreferences();
+    _loadArabicDisplayPreferences();
     _loadZakatPayments();
     _loadZakatNisab();
   }
+
+  double get _quranArabicSize => const [22.0, 25.0, 29.0][selectedArabicFontSize];
+  double get _quranHeaderArabicSize => const [19.0, 22.0, 26.0][selectedArabicFontSize];
+  double get _quranEndMarkSize => const [16.0, 19.0, 22.0][selectedArabicFontSize];
+  double get _duaArabicSize => const [26.0, 30.0, 34.0][selectedArabicFontSize];
+
+  Future<void> _loadArabicDisplayPreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    final savedFont = prefs.getString('mentor_arabic_font') ?? 'Amiri';
+    final savedSize = prefs.getInt('mentor_arabic_font_size') ?? 1;
+    if (!mounted) return;
+    setState(() {
+      selectedArabicFont = arabicFontOptions.containsKey(savedFont) ? savedFont : 'Amiri';
+      selectedArabicFontSize = savedSize.clamp(0, 2).toInt();
+    });
+  }
+
+  Future<void> _saveArabicDisplayPreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('mentor_arabic_font', selectedArabicFont);
+    await prefs.setInt('mentor_arabic_font_size', selectedArabicFontSize);
+  }
+
+  String get _selectedArabicFontFamily =>
+      arabicFontOptions[selectedArabicFont] ?? 'Amiri';
 
   Future<void> _loadZakatNisab() async {
     final prefs = await SharedPreferences.getInstance();
@@ -1281,18 +1339,16 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   Future<bool> _handleSystemBack() async {
-    if (selectedIndex == 2) {
+    if (selectedIndex == 3) {
       if (showQuranReader) {
         quranTextPageController?.dispose();
         quranTextPageController = null;
-        setState(() { showQuranReader = false; showQuranHome = true; });
+        setState(() { showQuranReader = false; });
         return false;
       }
-      if (showQuranHome) { setState(() => showQuranHome = false); return false; }
-      if (showDuaSearch) {
-        setState(() => showDuaSearch = false);
-        return false;
-      }
+    }
+    if (selectedIndex == 2) {
+      if (showDuaSearch) { setState(() => showDuaSearch = false); return false; }
       if (showKalimahs) {
         if (selectedKalimah != null) {
           setState(() { selectedKalimah = null; kalimahPageController?.dispose(); kalimahPageController = null; });
@@ -1301,17 +1357,11 @@ class _MentorHomeState extends State<MentorHome> {
         setState(() => showKalimahs = false);
         return false;
       }
-      if (selectedDuaIndex != null) {
-        setState(() => selectedDuaIndex = null);
-        return false;
-      }
-      if (duaSection != -1) {
-        setState(() => duaSection = -1);
-        return false;
-      }
+      if (selectedDuaIndex != null) { setState(() => selectedDuaIndex = null); return false; }
+      if (duaSection != -1) { setState(() => duaSection = -1); return false; }
     }
-    if (selectedIndex == 4 && (showQiblaFromMore || showHijriCalendarFromMore || showNamazFromMore)) {
-      setState(() { showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; });
+    if (selectedIndex == 5 && (showQiblaFromMore || showHijriCalendarFromMore || showNamazFromMore || showSettingsFromMore)) {
+      setState(() { showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; });
       return false;
     }
     return true;
@@ -1329,6 +1379,7 @@ class _MentorHomeState extends State<MentorHome> {
             homePage(),
             zakatPage(),
             duaPage(),
+            quranPage(),
             dailyTasksPage(),
             showQiblaFromMore
                 ? qiblaPage()
@@ -1336,7 +1387,9 @@ class _MentorHomeState extends State<MentorHome> {
                     ? hijriCalendarPage()
                     : showNamazFromMore
                         ? namazGuidePage()
-                        : morePage(),
+                        : showSettingsFromMore
+                            ? settingsPage()
+                            : morePage(),
           ],
         ),
       ),
@@ -1348,6 +1401,7 @@ class _MentorHomeState extends State<MentorHome> {
             showQiblaFromMore = false;
             showHijriCalendarFromMore = false;
             showNamazFromMore = false;
+            showSettingsFromMore = false;
           });
         },
         backgroundColor: Theme.of(context).colorScheme.surface,
@@ -1362,8 +1416,12 @@ class _MentorHomeState extends State<MentorHome> {
             label: 'Zakat',
           ),
           NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
+            icon: Icon(Icons.volunteer_activism_outlined),
             label: 'Dua',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.menu_book_outlined),
+            label: 'Qur’an',
           ),
           NavigationDestination(
             icon: Icon(Icons.task_alt_outlined),
@@ -1574,7 +1632,7 @@ class _MentorHomeState extends State<MentorHome> {
                 style: const TextStyle(color: emerald)),
             const SizedBox(height: 10),
             SizedBox(width: double.infinity, child: FilledButton.icon(
-              onPressed: () => setState(() { selectedIndex = 2; showQuranHome = true; showQuranReader = false; }),
+              onPressed: () => setState(() { selectedIndex = 3; showQuranReader = false; }),
               icon: const Icon(Icons.menu_book),
               label: const Text('Qur\'an ဖတ်ရန်'),
             )),
@@ -1948,14 +2006,17 @@ class _MentorHomeState extends State<MentorHome> {
           ),
         ),
         const SizedBox(height: 14),
+        _moreTile('Settings', 'Arabic font and text size', Icons.settings_outlined, () {
+          setState(() { showSettingsFromMore = true; showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; });
+        }),
         _moreTile('Qibla Direction', 'Compass and direction to the Kaaba', Icons.explore_outlined, () {
-          setState(() { showQiblaFromMore = true; showHijriCalendarFromMore = false; showNamazFromMore = false; });
+          setState(() { showQiblaFromMore = true; showHijriCalendarFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; });
         }),
         _moreTile('Hijri Calendar', 'Islamic date and Hijri month view', Icons.calendar_month_outlined, () {
-          setState(() { showHijriCalendarFromMore = true; showQiblaFromMore = false; showNamazFromMore = false; hijriMonthOffset = 0; });
+          setState(() { showHijriCalendarFromMore = true; showQiblaFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; hijriMonthOffset = 0; });
         }),
         _moreTile('Namaz Rakats', 'နမားဇ်ရကအသ်ဇယား', Icons.menu_book_outlined, () {
-          setState(() { showNamazFromMore = true; showQiblaFromMore = false; showHijriCalendarFromMore = false; });
+          setState(() { showNamazFromMore = true; showQiblaFromMore = false; showHijriCalendarFromMore = false; showSettingsFromMore = false; });
         }),
       ],
     );
@@ -2404,6 +2465,82 @@ class _MentorHomeState extends State<MentorHome> {
     );
   }
 
+  Widget settingsPage() {
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        Row(children: [
+          IconButton(
+            onPressed: () => setState(() => showSettingsFromMore = false),
+            icon: const Icon(Icons.arrow_back, color: emerald),
+          ),
+          const Expanded(
+            child: Text('Settings', style: TextStyle(color: emerald, fontSize: 24, fontWeight: FontWeight.bold)),
+          ),
+        ]),
+        const SizedBox(height: 18),
+        const Text('Arabic Font', style: TextStyle(color: emerald, fontSize: 17, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Card(
+          color: mentorCream,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: DropdownButtonFormField<String>(
+              value: selectedArabicFont,
+              decoration: const InputDecoration(border: InputBorder.none, labelText: 'Font style'),
+              items: arabicFontOptions.keys.map((font) =>
+                DropdownMenuItem(value: font, child: Text(font))).toList(),
+              onChanged: (value) {
+                if (value == null) return;
+                setState(() => selectedArabicFont = value);
+                _saveArabicDisplayPreferences();
+              },
+            ),
+          ),
+        ),
+        const SizedBox(height: 22),
+        const Text('Arabic Font Size', style: TextStyle(color: emerald, fontSize: 17, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Card(
+          color: mentorCream,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(children: [
+              SegmentedButton<int>(
+                segments: const [
+                  ButtonSegment(value: 0, label: Text('အသေး')),
+                  ButtonSegment(value: 1, label: Text('အလတ်')),
+                  ButtonSegment(value: 2, label: Text('အကြီး')),
+                ],
+                selected: {selectedArabicFontSize},
+                onSelectionChanged: (values) {
+                  setState(() => selectedArabicFontSize = values.first);
+                  _saveArabicDisplayPreferences();
+                },
+              ),
+              const SizedBox(height: 18),
+              Directionality(
+                textDirection: ui.TextDirection.rtl,
+                child: Text(
+                  'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: _selectedArabicFontFamily,
+                    fontSize: _duaArabicSize,
+                    height: 2,
+                    color: emerald,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text('နမူနာစာသား', style: TextStyle(color: emerald)),
+            ]),
+          ),
+        ),
+      ],
+    );
+  }
+
   double? get qiblaBearing {
     if (position == null) return null;
     const kaabaLatitude = 21.4225;
@@ -2544,33 +2681,9 @@ class _MentorHomeState extends State<MentorHome> {
                                 ),
                               ),
                             ),
-                            // Fixed Kaaba marker: it does not rotate with the needle.
-                            Container(
-                              width: 48,
-                              height: 48,
-                              decoration: BoxDecoration(
-                                color: const Color(0xFF202020),
-                                borderRadius: BorderRadius.circular(5),
-                                border: Border.all(color: gold, width: 2),
-                              ),
-                              child: Column(
-                                children: [
-                                  Container(height: 8, color: gold),
-                                  const Expanded(
-                                    child: Center(
-                                      child: Icon(
-                                        Icons.crop_square,
-                                        color: gold,
-                                        size: 21,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
                             const Positioned(
-                              bottom: 13,
-                              child: Icon(Icons.circle, color: gold, size: 10),
+                              bottom: 7,
+                              child: _KaabaMarker(),
                             ),
                           ],
                         ),
@@ -2620,9 +2733,12 @@ class _MentorHomeState extends State<MentorHome> {
     );
   }
 
-  Widget duaPage() {
+  Widget quranPage() {
     if (showQuranReader) return _quranReaderPage();
-    if (showQuranHome) return _quranHomePage();
+    return _quranHomePage();
+  }
+
+  Widget duaPage() {
     if (showDuaSearch) return duaSearchPage();
     if (showKalimahs) {
       if (selectedKalimah == null) {
@@ -2733,13 +2849,6 @@ class _MentorHomeState extends State<MentorHome> {
               subtitle: 'အမျိုးအစားခွဲထားသော ဒုအာများ',
               icon: Icons.auto_stories_outlined,
               onTap: () => setState(() => duaSection = 0),
-            ),
-            const SizedBox(height: 16),
-            _duaCategoryCard(
-              title: 'ကုရ်အာန်ကျမ်းမြတ်',
-              subtitle: 'ပါရာဟ်၊ စူရာဟ်နှင့် စာမျက်နှာအလိုက် ဖတ်ရှုရန်',
-              icon: Icons.menu_book_rounded,
-              onTap: () => setState(() { showQuranHome = true; showQuranReader = false; }),
             ),
             const SizedBox(height: 16),
             _duaCategoryCard(
@@ -3126,7 +3235,7 @@ class _MentorHomeState extends State<MentorHome> {
     final safePage = page.clamp(1, 604).toInt();
     quranTextPageController?.dispose();
     quranTextPageController = PageController(initialPage: safePage - 1);
-    setState(() { selectedQuranPage = safePage; showQuranHome = false; showQuranReader = true; });
+    setState(() { selectedQuranPage = safePage; showQuranReader = true; });
     _loadQuranTextData();
   }
 
@@ -3181,9 +3290,9 @@ class _MentorHomeState extends State<MentorHome> {
                       line['text'].toString(),
                       textDirection: ui.TextDirection.rtl,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontFamily: arabicFontFamily,
-                        fontSize: 22,
+                      style: TextStyle(
+                        fontFamily: _selectedArabicFontFamily,
+                        fontSize: _quranHeaderArabicSize,
                         color: emerald,
                         fontWeight: FontWeight.bold,
                       ),
@@ -3203,9 +3312,9 @@ class _MentorHomeState extends State<MentorHome> {
                             (line['tokens'] as List).cast<Map<String, dynamic>>()) ...[
                           TextSpan(
                             text: '${token['text']} ',
-                            style: const TextStyle(
-                              fontFamily: arabicFontFamily,
-                              fontSize: 24,
+                            style: TextStyle(
+                              fontFamily: _selectedArabicFontFamily,
+                              fontSize: _quranArabicSize,
                               height: 1.8,
                               color: emerald,
                             ),
@@ -3214,9 +3323,9 @@ class _MentorHomeState extends State<MentorHome> {
                             TextSpan(
                               text:
                                   '۝${_quranArabicNumber((token['ayah'] as num).toInt())} ',
-                              style: const TextStyle(
-                                fontFamily: arabicFontFamily,
-                                fontSize: 19,
+                              style: TextStyle(
+                                fontFamily: _selectedArabicFontFamily,
+                                fontSize: _quranEndMarkSize,
                                 height: 1.8,
                                 color: gold,
                               ),
@@ -3266,7 +3375,6 @@ class _MentorHomeState extends State<MentorHome> {
       padding: const EdgeInsets.fromLTRB(18, 14, 18, 24),
       children: [
         Row(children: [
-          IconButton(onPressed: () => setState(() => showQuranHome = false), icon: const Icon(Icons.arrow_back)),
           const Expanded(child: Text('ကုရ်အာန်ကျမ်းမြတ်', style: TextStyle(color: emerald, fontSize: 22, fontWeight: FontWeight.bold))),
         ]),
         const SizedBox(height: 10),
@@ -3335,7 +3443,7 @@ class _MentorHomeState extends State<MentorHome> {
           IconButton(onPressed: () {
             quranTextPageController?.dispose();
             quranTextPageController = null;
-            setState(() { showQuranReader = false; showQuranHome = true; });
+            setState(() { showQuranReader = false; });
           }, icon: const Icon(Icons.arrow_back, color: emerald)),
           Expanded(child: Text('Qur\'an • စာမျက်နှာ $selectedQuranPage / 604', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 16))),
         ]),
@@ -3651,7 +3759,7 @@ class _MentorHomeState extends State<MentorHome> {
             child: Text(
               dua.arabic,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 30, height: 2.35, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w400, fontFamily: arabicFontFamily),
+              style: TextStyle(fontSize: _duaArabicSize, height: 2.35, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w400, fontFamily: _selectedArabicFontFamily),
             ),
           ),
           if (dua.category.isEmpty && !rabbanaDuas.contains(dua)) ...[
