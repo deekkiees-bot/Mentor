@@ -23,11 +23,12 @@ const Color mentorCream = Color(0xFFF4F1E2);
 
 // Arabic font choices used by Qur'an and Dua readers.
 const Map<String, String> arabicFontOptions = {
-  'Indo-Pak': 'NotoNastaliqUrdu',
-  'Madinah': 'NotoNaskhArabic',
-  'Uthmani': 'ScheherazadeNew',
   'Amiri': 'Amiri',
-  'Naskh': 'NotoSansArabic',
+  'AlQuran IndoPak': 'AlQuranIndoPak',
+  'Quran Madina': 'QuranMadina',
+  'Lateef': 'Lateef',
+  'Noto Naskh Arabic': 'NotoNaskhArabic',
+  'Scheherazade New': 'ScheherazadeNew',
 };
 
 class _KaabaMarker extends StatelessWidget {
