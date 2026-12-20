@@ -792,6 +792,9 @@ class _MentorHomeState extends State<MentorHome> {
   String error = '';
   bool loading = false;
   int selectedIndex = 0;
+  String selectedArabicFont = arabicFontFamily;
+  int arabicFontSizeLevel = 1;
+  double get arabicFontScale => [0.9, 1.0, 1.1][arabicFontSizeLevel];
   int duaSection = -1;
   bool showKalimahs = false;
   int? selectedKalimah;
@@ -856,8 +859,27 @@ class _MentorHomeState extends State<MentorHome> {
     getLocation();
     loadTaskData();
     _loadHijriPreferences();
+    _loadArabicFontPreferences();
     _loadZakatPayments();
     _loadZakatNisab();
+  }
+
+  Future<void> _loadArabicFontPreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    const fonts = ['Amiri', 'NotoSansArabic', 'NotoNaskhArabicUI', 'NotoNaskhArabic', 'Lateef', 'ScheherazadeNew'];
+    final font = prefs.getString('mentor_arabic_font') ?? 'Amiri';
+    final size = prefs.getInt('mentor_arabic_font_size') ?? 1;
+    if (mounted == false) return;
+    setState(() {
+      selectedArabicFont = fonts.contains(font) ? font : 'Amiri';
+      arabicFontSizeLevel = size.clamp(0, 2).toInt();
+    });
+  }
+
+  Future<void> _saveArabicFontPreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('mentor_arabic_font', selectedArabicFont);
+    await prefs.setInt('mentor_arabic_font_size', arabicFontSizeLevel);
   }
 
   Future<void> _loadZakatNisab() async {
@@ -1948,6 +1970,20 @@ class _MentorHomeState extends State<MentorHome> {
           ),
         ),
         const SizedBox(height: 14),
+        Card(color: mentorCream, child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text("Arabic Font Settings", style: TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 17)),
+          const SizedBox(height: 12),
+          DropdownButtonFormField<String>(value: selectedArabicFont, decoration: const InputDecoration(labelText: "အာရဗီစာလုံးပုံစံ", border: OutlineInputBorder()), items: const [
+            DropdownMenuItem(value: "Amiri", child: Text("Amiri")),
+            DropdownMenuItem(value: "NotoSansArabic", child: Text("Noto Sans Arabic")),
+            DropdownMenuItem(value: "NotoNaskhArabicUI", child: Text("Noto Naskh Arabic UI")),
+            DropdownMenuItem(value: "NotoNaskhArabic", child: Text("Noto Naskh Arabic")),
+            DropdownMenuItem(value: "Lateef", child: Text("Lateef")),
+            DropdownMenuItem(value: "ScheherazadeNew", child: Text("Scheherazade New")),
+          ], onChanged: (v) { if (v == null) return; setState(() => selectedArabicFont = v); _saveArabicFontPreferences(); }),
+          const SizedBox(height: 12),
+          Wrap(spacing: 8, children: List.generate(3, (i) => ChoiceChip(label: Text(["သေး", "ပုံမှန်", "ကြီး"][i]), selected: arabicFontSizeLevel == i, onSelected: (v) { setState(() => arabicFontSizeLevel = i); _saveArabicFontPreferences(); }))),
+        ]))),
         _moreTile('Qibla Direction', 'Compass and direction to the Kaaba', Icons.explore_outlined, () {
           setState(() { showQiblaFromMore = true; showHijriCalendarFromMore = false; showNamazFromMore = false; });
         }),
@@ -3181,9 +3217,9 @@ class _MentorHomeState extends State<MentorHome> {
                       line['text'].toString(),
                       textDirection: ui.TextDirection.rtl,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontFamily: arabicFontFamily,
-                        fontSize: 22,
+                      style: TextStyle(
+                        fontFamily: selectedArabicFont,
+                        fontSize: 22 * arabicFontScale,
                         color: emerald,
                         fontWeight: FontWeight.bold,
                       ),
@@ -3203,9 +3239,9 @@ class _MentorHomeState extends State<MentorHome> {
                             (line['tokens'] as List).cast<Map<String, dynamic>>()) ...[
                           TextSpan(
                             text: '${token['text']} ',
-                            style: const TextStyle(
-                              fontFamily: arabicFontFamily,
-                              fontSize: 24,
+                            style: TextStyle(
+                              fontFamily: selectedArabicFont,
+                              fontSize: 24 * arabicFontScale,
                               height: 1.8,
                               color: emerald,
                             ),
@@ -3214,9 +3250,9 @@ class _MentorHomeState extends State<MentorHome> {
                             TextSpan(
                               text:
                                   '۝${_quranArabicNumber((token['ayah'] as num).toInt())} ',
-                              style: const TextStyle(
-                                fontFamily: arabicFontFamily,
-                                fontSize: 19,
+                              style: TextStyle(
+                                fontFamily: selectedArabicFont,
+                                fontSize: 19 * arabicFontScale,
                                 height: 1.8,
                                 color: gold,
                               ),
@@ -3651,7 +3687,7 @@ class _MentorHomeState extends State<MentorHome> {
             child: Text(
               dua.arabic,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 30, height: 2.35, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w400, fontFamily: arabicFontFamily),
+              style: TextStyle(fontSize: 30 * arabicFontScale, height: 2.35, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w400, fontFamily: selectedArabicFont),
             ),
           ),
           if (dua.category.isEmpty && !rabbanaDuas.contains(dua)) ...[
