@@ -1,7 +1,7 @@
 name: mentor
 description: MENTOR Islamic Prayer Times App
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: '^3.14.0'
@@ -34,7 +34,6 @@ flutter_launcher_icons:
 
 flutter:
   uses-material-design: true
-
   assets:
     - assets/images/namaz_chart.jpg
     - assets/images/kalimah/
@@ -46,28 +45,22 @@ flutter:
     - assets/data/quran_tmp/
     - assets/docs/masnoon/
     - assets/fonts/licenses/
-
   fonts:
     - family: Amiri
       fonts:
         - asset: assets/fonts/Amiri-Regular.ttf
-
     - family: NotoSansArabic
       fonts:
         - asset: assets/fonts/NotoSansArabic.ttf
-
     - family: NotoNaskhArabicUI
       fonts:
         - asset: assets/fonts/NotoNaskhArabicUI.ttf
-
     - family: NotoNaskhArabic
       fonts:
         - asset: assets/fonts/NotoNaskhArabic.ttf
-
     - family: Lateef
       fonts:
         - asset: assets/fonts/Lateef-Regular.ttf
-
     - family: ScheherazadeNew
       fonts:
         - asset: assets/fonts/ScheherazadeNew-Regular.ttf
