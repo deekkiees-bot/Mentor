@@ -34,6 +34,7 @@ flutter_launcher_icons:
 
 flutter:
   uses-material-design: true
+
   assets:
     - assets/images/namaz_chart.jpg
     - assets/images/kalimah/
@@ -42,8 +43,9 @@ flutter:
     - assets/docs/kalimah_source.pdf
     - assets/docs/kalimah_7_cream.pdf
     - assets/docs/rabbana_556_to_625_cream.pdf
-    - assets/data/quran_madinah_pages.json
+    - assets/data/quran_tmp/
     - assets/docs/masnoon/
+
   fonts:
     - family: Amiri
       fonts:

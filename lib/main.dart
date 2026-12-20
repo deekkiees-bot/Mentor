@@ -3007,24 +3007,117 @@ class _MentorHomeState extends State<MentorHome> {
 
   Future<void> _loadQuranTextData() async {
     if (quranTextPages.isNotEmpty || quranDataLoading) return;
-    setState(() { quranDataLoading = true; quranDataError = ''; });
+
+    setState(() {
+      quranDataLoading = true;
+      quranDataError = '';
+    });
+
     try {
-      final raw = await DefaultAssetBundle.of(context).loadString('assets/data/quran_madinah_pages.json');
-      final decoded = jsonDecode(raw) as Map<String, dynamic>;
-      final rawPages = decoded['pages'] as Map<String, dynamic>;
       final loaded = <int, List<Map<String, dynamic>>>{};
+
       for (var page = 1; page <= 604; page++) {
-        final items = rawPages['$page'];
-        if (items is! List || items.isEmpty) throw FormatException('စာမျက်နှာ $page ဒေတာ မပြည့်စုံပါ။');
-        loaded[page] = items.map((item) => Map<String, dynamic>.from(item as Map)).toList();
+        final fileName =
+            'assets/data/quran_tmp/page-${page.toString().padLeft(3, '0')}.json';
+
+        final raw =
+            await DefaultAssetBundle.of(context).loadString(fileName);
+
+        final decoded = jsonDecode(raw) as Map<String, dynamic>;
+
+        if ((decoded['page'] as num).toInt() != page) {
+          throw FormatException('စာမျက်နှာ $page နံပါတ် မကိုက်ညီပါ။');
+        }
+
+        final rawVerses = decoded['verses'] as List;
+        final rawLines = decoded['lines'] as List;
+
+        final wordsByKey = <String, String>{};
+        final wordCounts = <String, int>{};
+
+        for (final rawVerse in rawVerses) {
+          final verse = Map<String, dynamic>.from(rawVerse as Map);
+
+          final surah = (verse['surah_number'] as num).toInt();
+          final ayah = (verse['ayah_number'] as num).toInt();
+          final words = verse['words'] as List;
+
+          wordCounts['$surah:$ayah'] = words.length;
+
+          for (final rawWord in words) {
+            final word = Map<String, dynamic>.from(rawWord as Map);
+            final index = (word['word_index'] as num).toInt();
+
+            wordsByKey['$surah:$ayah:$index'] =
+                word['text'].toString();
+          }
+        }
+
+        final pageLines = <Map<String, dynamic>>[];
+
+        for (final rawLine in rawLines) {
+          final line = Map<String, dynamic>.from(rawLine as Map);
+          final type = line['type']?.toString();
+
+          if (type == 'surah-header') {
+            pageLines.add({
+              'type': 'surah-header',
+              'text': line['text'].toString(),
+            });
+          } else if (type == 'ayah-line') {
+            final tokens = <Map<String, dynamic>>[];
+
+            for (final rawToken in line['tokens'] as List) {
+              final token = Map<String, dynamic>.from(rawToken as Map);
+
+              final surah = (token['s'] as num).toInt();
+              final ayah = (token['a'] as num).toInt();
+              final wordIndex = (token['w'] as num).toInt();
+
+              final key = '$surah:$ayah:$wordIndex';
+              final wordText = wordsByKey[key];
+
+              if (wordText == null) {
+                throw FormatException(
+                  'စာမျက်နှာ $page တွင် စာလုံးဒေတာ မတွေ့ပါ။ $key',
+                );
+              }
+
+              tokens.add({
+                'text': wordText,
+                'ayah': ayah,
+                'ayah_end':
+                    wordIndex == (wordCounts['$surah:$ayah'] ?? 0) - 1,
+              });
+            }
+
+            pageLines.add({
+              'type': 'ayah-line',
+              'tokens': tokens,
+            });
+          }
+        }
+
+        if (pageLines.isEmpty) {
+          throw FormatException('စာမျက်နှာ $page တွင် စာကြောင်းမရှိပါ။');
+        }
+
+        loaded[page] = pageLines;
       }
+
       if (!mounted) return;
-      setState(() { quranTextPages.addAll(loaded); quranDataLoading = false; });
+
+      setState(() {
+        quranTextPages.addAll(loaded);
+        quranDataLoading = false;
+      });
     } catch (error) {
       if (!mounted) return;
+
       setState(() {
         quranDataLoading = false;
-        quranDataError = 'ကုရ်အာန်စာသားဒေတာ ဖွင့်မရပါ။ Build အဆင့်တွင် data file ထည့်ထားခြင်း ရှိမရှိ စစ်ပါ။\n$error';
+        quranDataError =
+            'ကုရ်အာန်စာသားဒေတာ ဖွင့်မရပါ။\n$error';
       });
     }
   }
@@ -3048,47 +3141,97 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   Widget _quranTextPage(int page) {
-    final verses = quranTextPages[page] ?? const <Map<String, dynamic>>[];
-    if (verses.isEmpty) return const Center(child: Text('ဤစာမျက်နှာ၏ စာသား မတွေ့ပါ။', style: TextStyle(color: emerald)));
-    final groups = <int, List<Map<String, dynamic>>>{};
-    for (final verse in verses) {
-      final surah = (verse['surah'] as num).toInt();
-      groups.putIfAbsent(surah, () => []).add(verse);
+    final lines =
+        quranTextPages[page] ?? const <Map<String, dynamic>>[];
+
+    if (lines.isEmpty) {
+      return const Center(
+        child: Text(
+          'ဤစာမျက်နှာ၏ စာသား မတွေ့ပါ။',
+          style: TextStyle(color: emerald),
+        ),
+      );
     }
-    return ListView(
-      key: PageStorageKey<int>(page),
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
-      children: [
-        for (final entry in groups.entries) ...[
-          if ((entry.value.first['ayah'] as num).toInt() == 1)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12, top: 4),
-              child: Center(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
-                  decoration: BoxDecoration(border: Border.all(color: emerald.withOpacity(.55), width: 1.2), borderRadius: BorderRadius.circular(12)),
-                  child: Text('سُورَةُ ${entry.value.first['surah_name'] ?? _quranArabicNumber(entry.key)}', textDirection: ui.TextDirection.rtl,
-                    style: const TextStyle(fontFamily: arabicFontFamily, fontSize: 21, color: emerald, fontWeight: FontWeight.bold)),
+
+    return Directionality(
+      textDirection: ui.TextDirection.rtl,
+      child: ListView(
+        key: PageStorageKey<int>(page),
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 20),
+        children: [
+          for (final line in lines)
+            if (line['type'] == 'surah-header')
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 7),
+                child: Center(
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: emerald.withOpacity(.55),
+                        width: 1.2,
+                      ),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      line['text'].toString(),
+                      textDirection: ui.TextDirection.rtl,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontFamily: arabicFontFamily,
+                        fontSize: 22,
+                        color: emerald,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            else if (line['type'] == 'ayah-line')
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        for (final token in
+                            (line['tokens'] as List).cast<Map<String, dynamic>>()) ...[
+                          TextSpan(
+                            text: '${token['text']} ',
+                            style: const TextStyle(
+                              fontFamily: arabicFontFamily,
+                              fontSize: 24,
+                              height: 1.8,
+                              color: emerald,
+                            ),
+                          ),
+                          if (token['ayah_end'] == true)
+                            TextSpan(
+                              text:
+                                  '۝${_quranArabicNumber((token['ayah'] as num).toInt())} ',
+                              style: const TextStyle(
+                                fontFamily: arabicFontFamily,
+                                fontSize: 19,
+                                height: 1.8,
+                                color: gold,
+                              ),
+                            ),
+                        ],
+                      ],
+                    ),
+                    textDirection: ui.TextDirection.rtl,
+                    textAlign: TextAlign.center,
+                    softWrap: true,
+                  ),
                 ),
               ),
-            ),
-          Directionality(
-            textDirection: ui.TextDirection.rtl,
-            child: Text.rich(
-              TextSpan(children: [
-                for (final verse in entry.value) ...[
-                  TextSpan(text: '${verse['text']} ', style: const TextStyle(fontFamily: arabicFontFamily, fontSize: 27, height: 2.0, color: emerald)),
-                  TextSpan(text: '۝${_quranArabicNumber((verse['ayah'] as num).toInt())} ', style: const TextStyle(fontFamily: arabicFontFamily, fontSize: 21, height: 2.0, color: gold)),
-                ],
-              ]),
-              textDirection: ui.TextDirection.rtl,
-              textAlign: TextAlign.center,
-              softWrap: true,
-            ),
-          ),
-          const SizedBox(height: 16),
         ],
-      ],
+      ),
     );
   }
 
