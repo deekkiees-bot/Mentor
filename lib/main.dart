@@ -3284,7 +3284,7 @@ class _MentorHomeState extends State<MentorHome> {
 
           return Container(
             margin: const EdgeInsets.all(5),
-            padding: const EdgeInsets.all(pagePadding),
+            padding: EdgeInsets.all(pagePadding),
             decoration: BoxDecoration(
               color: mentorCream,
               border: Border.all(color: emerald.withOpacity(.65), width: 1.5),
