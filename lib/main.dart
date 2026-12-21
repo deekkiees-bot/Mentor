@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +14,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:pdfx/pdfx.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:path_provider/path_provider.dart';
 
 void main() {
   runApp(const MentorApp());
@@ -835,10 +838,22 @@ class _MentorHomeState extends State<MentorHome> {
   bool showQuranReader = false;
   bool showQuranControls = false;
   int selectedQuranPage = 1;
-  PageController? quranTextPageController;
-  final Map<int, List<Map<String, dynamic>>> quranTextPages = {};
-  bool quranDataLoading = false;
-  String quranDataError = '';
+  PdfController? quranPdfController;
+  int quranPdfPageCount = 604;
+  int quranPdfPageOffset = 0;
+  static const Map<String, int> _quranPdfOffsets = {
+    'madinah_green': 3,
+    'indopak_nastaleeq': 6,
+    'madinah_compact': 0,
+  };
+  bool quranPdfLoading = false;
+  String selectedQuranEdition = 'madinah_green';
+  final Map<String, String> quranPdfPaths = {};
+  static const Map<String, String> _quranEditions = {
+    'madinah_green': 'Madinah Green',
+    'indopak_nastaleeq': 'IndoPak Nastaleeq',
+    'madinah_compact': 'Madinah Compact',
+  };
   PdfController? masnoonPdfController;
   int? selectedMasnoonPdfIndex;
   int masnoonPdfPage = 1;
@@ -893,6 +908,7 @@ class _MentorHomeState extends State<MentorHome> {
     loadTaskData();
     _loadHijriPreferences();
     _loadArabicDisplayPreferences();
+    _loadQuranPdfPreferences();
     _loadZakatPayments();
     _loadZakatNisab();
   }
@@ -1179,7 +1195,7 @@ class _MentorHomeState extends State<MentorHome> {
     duaSearchController.dispose();
     duaPageController?.dispose();
     kalimahPageController?.dispose();
-    quranTextPageController?.dispose();
+    quranPdfController?.dispose();
     masnoonPdfController?.dispose();
     quranPageSearchController.dispose();
     super.dispose();
@@ -1346,8 +1362,8 @@ class _MentorHomeState extends State<MentorHome> {
     if (selectedIndex == 3) {
       if (showQuranReader) {
         if (showQuranControls) { setState(() => showQuranControls = false); return false; }
-        quranTextPageController?.dispose();
-        quranTextPageController = null;
+        quranPdfController?.dispose();
+        quranPdfController = null;
         SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
         setState(() { showQuranReader = false; });
         return false;
@@ -2547,6 +2563,34 @@ class _MentorHomeState extends State<MentorHome> {
             ]),
           ),
         ),
+        const SizedBox(height: 24),
+        const Text('Qur’an PDF ရွေးချယ်ရန်', style: TextStyle(color: emerald, fontSize: 18, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 6),
+        const Text('PDF တစ်မျိုးစီကို ဖုန်းထဲမှ တစ်ကြိမ်ရွေးထည့်ပါ။ App ထဲတွင် သီးသန့်သိမ်းထားမည်။', style: TextStyle(color: emerald, fontSize: 12)),
+        const SizedBox(height: 10),
+        ..._quranEditions.entries.map((entry) {
+          final ready = quranPdfPaths[entry.key] != null && File(quranPdfPaths[entry.key]!).existsSync();
+          final selected = selectedQuranEdition == entry.key;
+          return Card(
+            color: mentorCream,
+            child: ListTile(
+              leading: Icon(selected ? Icons.radio_button_checked : Icons.menu_book_outlined, color: emerald),
+              title: Text(entry.value, style: const TextStyle(color: emerald, fontWeight: FontWeight.w600)),
+              subtitle: Text(ready ? (selected ? 'ရွေးချယ်ထားသည်' : 'PDF ထည့်ပြီး') : 'PDF မထည့်ရသေးပါ', style: const TextStyle(color: emerald, fontSize: 12)),
+              trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                if (ready) IconButton(
+                  tooltip: 'PDF အစားထိုးရန်',
+                  onPressed: () => _selectQuranPdf(entry.key),
+                  icon: const Icon(Icons.refresh, color: emerald),
+                ),
+                TextButton(
+                  onPressed: () => ready ? _chooseQuranEdition(entry.key) : _selectQuranPdf(entry.key),
+                  child: Text(ready ? 'ရွေးမည်' : 'PDF ထည့်မည်'),
+                ),
+              ]),
+            ),
+          );
+        }),
       ],
     );
   }
@@ -3124,243 +3168,106 @@ class _MentorHomeState extends State<MentorHome> {
     return int.tryParse(normalized);
   }
 
-  Future<void> _loadQuranTextData() async {
-    if (quranTextPages.isNotEmpty || quranDataLoading) return;
-
+  Future<void> _loadQuranPdfPreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    final edition = prefs.getString('mentor_quran_pdf_edition') ?? 'madinah_green';
+    final paths = <String, String>{};
+    for (final key in _quranEditions.keys) {
+      final path = prefs.getString('mentor_quran_pdf_$key');
+      if (path != null && path.isNotEmpty && File(path).existsSync()) paths[key] = path;
+    }
+    if (!mounted) return;
     setState(() {
-      quranDataLoading = true;
-      quranDataError = '';
+      selectedQuranEdition = _quranEditions.containsKey(edition) ? edition : 'madinah_green';
+      quranPdfPaths
+        ..clear()
+        ..addAll(paths);
     });
+  }
 
+  Future<void> _selectQuranPdf(String edition) async {
     try {
-      final loaded = <int, List<Map<String, dynamic>>>{};
-
-      for (var page = 1; page <= 604; page++) {
-        final fileName =
-            'assets/data/quran_tmp/page-${page.toString().padLeft(3, '0')}.json';
-
-        final raw =
-            await DefaultAssetBundle.of(context).loadString(fileName);
-
-        final decoded = jsonDecode(raw) as Map<String, dynamic>;
-
-        if ((decoded['page'] as num).toInt() != page) {
-          throw FormatException('စာမျက်နှာ $page နံပါတ် မကိုက်ညီပါ။');
-        }
-
-        final rawVerses = decoded['verses'] as List;
-        final rawLines = decoded['lines'] as List;
-
-        final wordsByKey = <String, String>{};
-        final wordCounts = <String, int>{};
-
-        for (final rawVerse in rawVerses) {
-          final verse = Map<String, dynamic>.from(rawVerse as Map);
-
-          final surah = (verse['surah_number'] as num).toInt();
-          final ayah = (verse['ayah_number'] as num).toInt();
-          final words = verse['words'] as List;
-
-          wordCounts['$surah:$ayah'] = words.length;
-
-          for (final rawWord in words) {
-            final word = Map<String, dynamic>.from(rawWord as Map);
-            final index = (word['word_index'] as num).toInt();
-
-            wordsByKey['$surah:$ayah:$index'] =
-                word['text'].toString();
-          }
-        }
-
-        final pageLines = <Map<String, dynamic>>[];
-
-        for (final rawLine in rawLines) {
-          final line = Map<String, dynamic>.from(rawLine as Map);
-          final type = line['type']?.toString();
-
-          if (type == 'surah-header') {
-            pageLines.add({
-              'type': 'surah-header',
-              'text': line['text'].toString(),
-            });
-          } else if (type == 'ayah-line') {
-            final tokens = <Map<String, dynamic>>[];
-
-            for (final rawToken in line['tokens'] as List) {
-              final token = Map<String, dynamic>.from(rawToken as Map);
-
-              final surah = (token['s'] as num).toInt();
-              final ayah = (token['a'] as num).toInt();
-              final wordIndex = (token['w'] as num).toInt();
-
-              final key = '$surah:$ayah:$wordIndex';
-              final wordText = wordsByKey[key];
-
-              if (wordText == null) {
-                throw FormatException(
-                  'စာမျက်နှာ $page တွင် စာလုံးဒေတာ မတွေ့ပါ။ $key',
-                );
-              }
-
-              tokens.add({
-                'text': wordText,
-                'ayah': ayah,
-                'ayah_end':
-                    wordIndex == (wordCounts['$surah:$ayah'] ?? 0) - 1,
-              });
-            }
-
-            pageLines.add({
-              'type': 'ayah-line',
-              'tokens': tokens,
-            });
-          }
-        }
-
-        if (pageLines.isEmpty) {
-          throw FormatException('စာမျက်နှာ $page တွင် စာကြောင်းမရှိပါ။');
-        }
-
-        loaded[page] = pageLines;
-      }
-
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['pdf'],
+        withData: false,
+      );
+      if (result == null || result.files.single.path == null) return;
+      final source = File(result.files.single.path!);
+      final directory = await getApplicationDocumentsDirectory();
+      final quranDirectory = Directory('${directory.path}/quran_pdfs');
+      if (!await quranDirectory.exists()) await quranDirectory.create(recursive: true);
+      final safeName = '${edition}_${DateTime.now().millisecondsSinceEpoch}.pdf';
+      final destination = '${quranDirectory.path}/$safeName';
+      await source.copy(destination);
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('mentor_quran_pdf_$edition', destination);
+      await prefs.setString('mentor_quran_pdf_edition', edition);
       if (!mounted) return;
-
       setState(() {
-        quranTextPages.addAll(loaded);
-        quranDataLoading = false;
+        quranPdfPaths[edition] = destination;
+        selectedQuranEdition = edition;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${_quranEditions[edition]} PDF ထည့်သွင်းပြီးပါပြီ။')),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('PDF ထည့်မရပါ: $error')),
+      );
+    }
+  }
+
+  Future<void> _chooseQuranEdition(String edition) async {
+    final path = quranPdfPaths[edition];
+    if (path == null || !File(path).existsSync()) {
+      await _selectQuranPdf(edition);
+      return;
+    }
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('mentor_quran_pdf_edition', edition);
+    if (!mounted) return;
+    setState(() => selectedQuranEdition = edition);
+  }
+
+  Future<void> _openQuranPage(int page) async {
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    final path = quranPdfPaths[selectedQuranEdition];
+    if (path == null || !File(path).existsSync()) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${_quranEditions[selectedQuranEdition]} PDF ကို Settings မှာ အရင်ရွေးထည့်ပါ။')),
+      );
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+      setState(() { selectedIndex = 5; showSettingsFromMore = true; });
+      return;
+    }
+    final safePage = page.clamp(1, 604).toInt();
+    final pageOffset = _quranPdfOffsets[selectedQuranEdition] ?? 0;
+    quranPdfController?.dispose();
+    setState(() {
+      quranPdfLoading = true;
+      showQuranReader = true;
+      showQuranControls = true;
+      selectedQuranPage = safePage;
+    });
+    try {
+      final document = await PdfDocument.openFile(path);
+      if (!mounted) { await document.close(); return; }
+      final count = document.pagesCount;
+      final actualPage = safePage.clamp(1, (count - pageOffset).clamp(1, 604)).toInt();
+      setState(() {
+        quranPdfPageOffset = pageOffset;
+        quranPdfPageCount = (count - pageOffset).clamp(1, 604).toInt();
+        selectedQuranPage = actualPage;
+        quranPdfController = PdfController(document: Future.value(document), initialPage: actualPage + pageOffset);
+        quranPdfLoading = false;
       });
     } catch (error) {
       if (!mounted) return;
-
-      setState(() {
-        quranDataLoading = false;
-        quranDataError =
-            'ကုရ်အာန်စာသားဒေတာ ဖွင့်မရပါ။\n$error';
-      });
+      setState(() { quranPdfLoading = false; showQuranReader = false; });
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Qur’an PDF ဖွင့်မရပါ: $error')));
     }
-  }
-
-  void _openQuranPage(int page) {
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-    final safePage = page.clamp(1, 604).toInt();
-    quranTextPageController?.dispose();
-    quranTextPageController = PageController(initialPage: safePage - 1);
-    setState(() { selectedQuranPage = safePage; showQuranReader = true; showQuranControls = false; });
-    _loadQuranTextData();
-  }
-
-  String _quranArabicNumber(int number) {
-    const western = '0123456789';
-    const arabic = '٠١٢٣٤٥٦٧٨٩';
-    var result = '$number';
-    for (var i = 0; i < western.length; i++) {
-      result = result.replaceAll(western[i], arabic[i]);
-    }
-    return result;
-  }
-
-  Widget _quranTextPage(int page) {
-    final lines = quranTextPages[page] ?? const <Map<String, dynamic>>[];
-    if (lines.isEmpty) {
-      return const Center(
-        child: Text("ဤစာမျက်နှာ၏ စာသား မတွေ့ပါ။",
-            style: TextStyle(color: emerald)),
-      );
-    }
-
-    return Directionality(
-      textDirection: ui.TextDirection.rtl,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final pagePadding = 10.0;
-          final innerHeight = constraints.maxHeight - (pagePadding * 2) - 10;
-          final lineCount = lines.length;
-          final rowHeight = innerHeight / lineCount;
-          final scale = (rowHeight / 2.0).clamp(0.75, 1.0);
-          final arabicSize = _quranArabicSize * scale;
-          final headerSize = _quranHeaderArabicSize * scale;
-          final endMarkSize = _quranEndMarkSize * scale;
-
-          return Container(
-            margin: const EdgeInsets.all(5),
-            padding: EdgeInsets.all(pagePadding),
-            decoration: BoxDecoration(
-              color: mentorCream,
-              border: Border.all(color: emerald.withOpacity(.65), width: 1.5),
-              borderRadius: BorderRadius.circular(5),
-            ),
-            child: Column(
-              children: [
-                for (final line in lines)
-                  Expanded(
-                    child: Center(
-                      child: line["type"] == "surah-header"
-                          ? Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 3),
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                    color: emerald.withOpacity(.55)),
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: Text(
-                                  line["text"].toString(),
-                                  textDirection: ui.TextDirection.rtl,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontFamily: _selectedArabicFontFamily,
-                                    fontSize: headerSize,
-                                    color: emerald,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                            )
-                          : FittedBox(fit: BoxFit.scaleDown, child: Text.rich(
-                              TextSpan(
-                                children: [
-                                  for (final token in
-                                      (line["tokens"] as List)
-                                          .cast<Map<String, dynamic>>()) ...[
-                                    TextSpan(
-                                      text: "${token["text"]} ",
-                                      style: TextStyle(
-                                        fontFamily: _selectedArabicFontFamily,
-                                        fontSize: arabicSize,
-                                        height: 1.35,
-                                        color: emerald,
-                                      ),
-                                    ),
-                                    if (token["ayah_end"] == true)
-                                      TextSpan(
-                                        text:
-                                            "۝${_quranArabicNumber((token["ayah"] as num).toInt())} ",
-                                        style: TextStyle(
-                                          fontFamily: _selectedArabicFontFamily,
-                                          fontSize: endMarkSize,
-                                          height: 1.35,
-                                          color: gold,
-                                        ),
-                                      ),
-                                  ],
-                                ],
-                              ),
-                              textDirection: ui.TextDirection.rtl,
-                              textAlign: TextAlign.center,
-                              softWrap: false,
-                            )),
-                    ),
-                  ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
   }
 
   Future<void> _showQuranIndex(bool para) async {
@@ -3400,19 +3307,26 @@ class _MentorHomeState extends State<MentorHome> {
         Container(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(color: const Color(0xFFE9E6D7), borderRadius: BorderRadius.circular(18)),
-          child: const Column(children: [
-            Text('الْقُرْآنُ الْكَرِيمُ', textDirection: ui.TextDirection.rtl, style: TextStyle(fontSize: 28, color: emerald, fontWeight: FontWeight.bold)),
-            SizedBox(height: 6),
-            Text('မဒီနာမူရှဖ် • Uthmani Arabic Text', style: TextStyle(color: emerald, fontWeight: FontWeight.w600)),
-            Text('ပါရာဟ် ၃၀ • စူရာဟ် ၁၁၄ • မဒီနာစာမျက်နှာ ၆၀၄', style: TextStyle(color: emerald, fontSize: 12)),
+          child: Column(children: [
+            const Text('الْقُرْآنُ الْكَرِيمُ', textDirection: ui.TextDirection.rtl, style: TextStyle(fontSize: 28, color: emerald, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 6),
+            Text('ရွေးချယ်ထားသော မူရှဖ် • ${_quranEditions[selectedQuranEdition]}', style: const TextStyle(color: emerald, fontWeight: FontWeight.w600)),
+            const Text('ပါရာဟ် ၃၀ • စူရာဟ် ၁၁၄ • မဒီနာစာမျက်နှာ ၆၀၄', style: TextStyle(color: emerald, fontSize: 12)),
           ]),
         ),
         const SizedBox(height: 18),
+        _duaCategoryCard(
+          title: 'Qur’an PDF ပုံစံရွေးရန်',
+          subtitle: 'Settings ထဲတွင် PDF ၃ မျိုး ထည့်သွင်း/ရွေးချယ်ရန်',
+          icon: Icons.picture_as_pdf_outlined,
+          onTap: () => setState(() { selectedIndex = 5; showSettingsFromMore = true; }),
+        ),
+        const SizedBox(height: 14),
         TextField(
           controller: quranPageSearchController,
           keyboardType: TextInputType.number,
           decoration: InputDecoration(
-            labelText: 'ကုရ်အာန် စာမျက်နှာနံပါတ် ရှာရန် (၁–၆၀၄)',
+            labelText: 'ကုရ်အာန် PDF စာမျက်နှာ ရှာရန်',
             prefixIcon: const Icon(Icons.search),
             suffixIcon: IconButton(icon: const Icon(Icons.arrow_forward), onPressed: () {
               final page = _parseQuranPage(quranPageSearchController.text);
@@ -3453,63 +3367,59 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   Widget _quranReaderPage() {
-    final controller = quranTextPageController;
-    if (controller == null) return const Center(child: CircularProgressIndicator(color: emerald));
+    final controller = quranPdfController;
     return Column(children: [
       if (showQuranControls)
-      Padding(
-        padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
-        child: Row(children: [
-          IconButton(onPressed: () {
-            quranTextPageController?.dispose();
-            quranTextPageController = null;
-        SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-            setState(() { showQuranReader = false; });
-          }, icon: const Icon(Icons.arrow_back, color: emerald)),
-          Expanded(child: Text('Qur\'an • စာမျက်နှာ $selectedQuranPage / 604', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 16))),
-        ]),
-      ),
-      Expanded(
-        child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => setState(() => showQuranControls = !showQuranControls), child: Container(
-          color: mentorCream,
-          child: quranDataLoading
-              ? const Center(child: CircularProgressIndicator(color: emerald))
-              : quranDataError.isNotEmpty
-                  ? Center(child: Padding(padding: const EdgeInsets.all(20), child: Text(quranDataError, textAlign: TextAlign.center, style: const TextStyle(color: emerald))))
-                  : quranTextPages.isEmpty
-                      ? const Center(child: Text('ကုရ်အာန်စာသားဒေတာ မရှိသေးပါ။', style: TextStyle(color: emerald)))
-                      : PageView.builder(
-                          key: const ValueKey('quran-uthmani-madinah-rtl-pages'),
-                          controller: controller,
-                          itemCount: 604,
-                          scrollDirection: Axis.horizontal,
-                          reverse: true,
-                          physics: const PageScrollPhysics(),
-                          onPageChanged: (index) {
-                            if (mounted && selectedQuranPage != index + 1) setState(() => selectedQuranPage = index + 1);
-                          },
-                          itemBuilder: (context, index) => _quranTextPage(index + 1),
-                        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
+          child: Row(children: [
+            IconButton(onPressed: () {
+              quranPdfController?.dispose();
+              quranPdfController = null;
+              SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+              setState(() => showQuranReader = false);
+            }, icon: const Icon(Icons.arrow_back, color: emerald)),
+            Expanded(child: Text('${_quranEditions[selectedQuranEdition]} • $selectedQuranPage / $quranPdfPageCount', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 14))),
+            IconButton(onPressed: () => setState(() => showQuranControls = false), icon: const Icon(Icons.fullscreen, color: emerald)),
+          ]),
         ),
-          ),
-      ),
-      if (showQuranControls)
+      Expanded(child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => setState(() => showQuranControls = !showQuranControls),
+        child: Container(
+          color: mentorCream,
+          child: quranPdfLoading || controller == null
+              ? const Center(child: CircularProgressIndicator(color: emerald))
+              : PdfView(
+                  key: ValueKey('quran-pdf-$selectedQuranEdition'),
+                  controller: controller,
+                  scrollDirection: Axis.horizontal,
+                  reverse: true,
+                  pageSnapping: true,
+                  physics: const PageScrollPhysics(),
+                  backgroundDecoration: const BoxDecoration(color: mentorCream),
+                  renderer: (page) => page.render(width: page.width * 2.0, height: page.height * 2.0, format: PdfPageImageFormat.jpeg, backgroundColor: '#F4F1E2'),
+                  builders: PdfViewBuilders<DefaultBuilderOptions>(
+                    options: const DefaultBuilderOptions(),
+                    documentLoaderBuilder: (_) => const ColoredBox(color: mentorCream, child: Center(child: CircularProgressIndicator(color: emerald))),
+                    pageLoaderBuilder: (_) => const ColoredBox(color: mentorCream, child: Center(child: CircularProgressIndicator(color: emerald))),
+                    errorBuilder: (_, error) => ColoredBox(color: mentorCream, child: Center(child: Text('Qur’an PDF ဖွင့်မရပါ: $error', style: const TextStyle(color: emerald)))),
+                  ),
+                  onPageChanged: (page) { final printedPage = (page - quranPdfPageOffset).clamp(1, quranPdfPageCount).toInt(); if (mounted && printedPage != selectedQuranPage) setState(() => selectedQuranPage = printedPage); },
+                  onDocumentError: (error) { if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Qur’an PDF ဖွင့်မရပါ: $error'))); },
+                ),
+        ),
+      )),
+      if (showQuranControls && controller != null)
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
-        child: Row(children: [
-          IconButton(
-            onPressed: selectedQuranPage < 604 ? () => controller.animateToPage(selectedQuranPage, duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null,
-            icon: const Icon(Icons.chevron_left, color: emerald),
-          ),
-          Expanded(child: Center(child: Text('စာမျက်နှာ $selectedQuranPage', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold)))),
-          IconButton(
-            onPressed: selectedQuranPage > 1 ? () => controller.animateToPage(selectedQuranPage - 2, duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null,
-            icon: const Icon(Icons.chevron_right, color: emerald),
-          ),
-          const SizedBox(width: 4),
-          FilledButton.icon(onPressed: _saveQuranTilawat, icon: const Icon(Icons.bookmark_add_outlined), label: const Text('သိမ်းမည်')),
-        ]),
-      ),
+          child: Row(children: [
+            IconButton(onPressed: selectedQuranPage < quranPdfPageCount ? () => controller.animateToPage(selectedQuranPage + quranPdfPageOffset + 1, duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_left, color: emerald)),
+            Expanded(child: Center(child: Text('စာမျက်နှာ $selectedQuranPage', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold)))),
+            IconButton(onPressed: selectedQuranPage > 1 ? () => controller.animateToPage(selectedQuranPage + quranPdfPageOffset - 1, duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_right, color: emerald)),
+            FilledButton.icon(onPressed: _saveQuranTilawat, icon: const Icon(Icons.bookmark_add_outlined), label: const Text('သိမ်းမည်')),
+          ]),
+        ),
     ]);
   }
 
