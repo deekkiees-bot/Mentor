@@ -3187,13 +3187,12 @@ class _MentorHomeState extends State<MentorHome> {
 
   Future<void> _selectQuranPdf(String edition) async {
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: ['pdf'],
-        withData: false,
       );
-      if (result == null || result.files.single.path == null) return;
-      final source = File(result.files.single.path!);
+      if (result == null || result.path == null) return;
+      final source = File(result.path!);
       final directory = await getApplicationDocumentsDirectory();
       final quranDirectory = Directory('${directory.path}/quran_pdfs');
       if (!await quranDirectory.exists()) await quranDirectory.create(recursive: true);
