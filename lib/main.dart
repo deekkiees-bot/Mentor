@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:adhan/adhan.dart';
 import 'package:geolocator/geolocator.dart';
@@ -832,6 +833,7 @@ class _MentorHomeState extends State<MentorHome> {
   PageController? duaPageController;
   PageController? kalimahPageController;
   bool showQuranReader = false;
+  bool showQuranControls = false;
   int selectedQuranPage = 1;
   PageController? quranTextPageController;
   final Map<int, List<Map<String, dynamic>>> quranTextPages = {};
@@ -851,6 +853,7 @@ class _MentorHomeState extends State<MentorHome> {
   bool showHijriCalendarFromMore = false;
   bool showNamazFromMore = false;
   bool showSettingsFromMore = false;
+  bool showZakatFromMore = false;
   String hijriCountry = 'Myanmar';
   int hijriAdjustmentDays = 0;
   bool showDuaSearch = false;
@@ -1342,8 +1345,10 @@ class _MentorHomeState extends State<MentorHome> {
   Future<bool> _handleSystemBack() async {
     if (selectedIndex == 3) {
       if (showQuranReader) {
+        if (showQuranControls) { setState(() => showQuranControls = false); return false; }
         quranTextPageController?.dispose();
         quranTextPageController = null;
+        SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
         setState(() { showQuranReader = false; });
         return false;
       }
@@ -1361,8 +1366,8 @@ class _MentorHomeState extends State<MentorHome> {
       if (selectedDuaIndex != null) { setState(() => selectedDuaIndex = null); return false; }
       if (duaSection != -1) { setState(() => duaSection = -1); return false; }
     }
-    if (selectedIndex == 5 && (showQiblaFromMore || showHijriCalendarFromMore || showNamazFromMore || showSettingsFromMore)) {
-      setState(() { showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; });
+    if (selectedIndex == 5 && (showQiblaFromMore || showHijriCalendarFromMore || showNamazFromMore || showSettingsFromMore || showZakatFromMore)) {
+      setState(() { showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; showZakatFromMore = false; });
       return false;
     }
     return true;
@@ -1373,16 +1378,16 @@ class _MentorHomeState extends State<MentorHome> {
     return WillPopScope(
       onWillPop: _handleSystemBack,
       child: Scaffold(
-      body: SafeArea(
+      body: SafeArea(top: !(selectedIndex == 3 && showQuranReader), bottom: !(selectedIndex == 3 && showQuranReader),
         child: IndexedStack(
           index: selectedIndex,
           children: [
             homePage(),
-            zakatPage(),
+            mp3Page(),
             duaPage(),
             quranPage(),
             dailyTasksPage(),
-            showQiblaFromMore
+            showZakatFromMore ? zakatPage() : showQiblaFromMore
                 ? qiblaPage()
                 : showHijriCalendarFromMore
                     ? hijriCalendarPage()
@@ -1394,13 +1399,14 @@ class _MentorHomeState extends State<MentorHome> {
           ],
         ),
       ),
-      bottomNavigationBar: NavigationBar(
+        bottomNavigationBar: (selectedIndex == 3 && showQuranReader && !showQuranControls) ? null : NavigationBar(
         selectedIndex: selectedIndex,
         onDestinationSelected: (index) {
           setState(() {
             selectedIndex = index;
             showQiblaFromMore = false;
             showHijriCalendarFromMore = false;
+            showZakatFromMore = false;
             showNamazFromMore = false;
             showSettingsFromMore = false;
           });
@@ -1413,8 +1419,8 @@ class _MentorHomeState extends State<MentorHome> {
             label: 'Home',
           ),
           NavigationDestination(
-            icon: Icon(Icons.calculate_outlined),
-            label: 'Zakat',
+            icon: Icon(Icons.headphones_outlined),
+            label: 'MP3',
           ),
           NavigationDestination(
             icon: Icon(Icons.volunteer_activism_outlined),
@@ -2011,14 +2017,15 @@ class _MentorHomeState extends State<MentorHome> {
           setState(() { showSettingsFromMore = true; showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; });
         }),
         _moreTile('Qibla Direction', 'Compass and direction to the Kaaba', Icons.explore_outlined, () {
-          setState(() { showQiblaFromMore = true; showHijriCalendarFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; });
+          setState(() { showQiblaFromMore = true; showHijriCalendarFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; showZakatFromMore = false; });
         }),
         _moreTile('Hijri Calendar', 'Islamic date and Hijri month view', Icons.calendar_month_outlined, () {
-          setState(() { showHijriCalendarFromMore = true; showQiblaFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; hijriMonthOffset = 0; });
+          setState(() { showHijriCalendarFromMore = true; showQiblaFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; showZakatFromMore = false; hijriMonthOffset = 0; });
         }),
         _moreTile('Namaz Rakats', 'နမားဇ်ရကအသ်ဇယား', Icons.menu_book_outlined, () {
           setState(() { showNamazFromMore = true; showQiblaFromMore = false; showHijriCalendarFromMore = false; showSettingsFromMore = false; });
         }),
+          _moreTile('Zakat Calculator', 'Calculate and manage Zakat', Icons.calculate_outlined, () { setState(() { showZakatFromMore = true; showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; }); }),
       ],
     );
   }
@@ -2232,6 +2239,8 @@ class _MentorHomeState extends State<MentorHome> {
       ),
     );
   }
+  Widget mp3Page() { return ListView(padding: const EdgeInsets.all(20), children: [Text("MP3 Audio", style: TextStyle(color: emerald, fontSize: 25, fontWeight: FontWeight.bold)), const SizedBox(height: 20), Container(padding: const EdgeInsets.all(24), decoration: BoxDecoration(color: mentorCream, borderRadius: BorderRadius.circular(18), border: Border.all(color: emerald.withOpacity(.35))), child: const Column(children: [Icon(Icons.headphones_outlined, color: emerald, size: 56), SizedBox(height: 12), Text("Qur’an MP3 အသံဖိုင်များ", style: TextStyle(color: emerald, fontSize: 18, fontWeight: FontWeight.bold)), SizedBox(height: 8), Text("အသံဖိုင်များကို နောက်ပိုင်းတွင် ထည့်သွင်းနိုင်ပါမည်။", textAlign: TextAlign.center, style: TextStyle(color: emerald))]))]); }
+
 
   Widget _zakatSection(String title, IconData icon, List<Widget> children) {
     return Container(
@@ -3233,10 +3242,11 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   void _openQuranPage(int page) {
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     final safePage = page.clamp(1, 604).toInt();
     quranTextPageController?.dispose();
     quranTextPageController = PageController(initialPage: safePage - 1);
-    setState(() { selectedQuranPage = safePage; showQuranReader = true; });
+    setState(() { selectedQuranPage = safePage; showQuranReader = true; showQuranControls = false; });
     _loadQuranTextData();
   }
 
@@ -3251,96 +3261,104 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   Widget _quranTextPage(int page) {
-    final lines =
-        quranTextPages[page] ?? const <Map<String, dynamic>>[];
-
+    final lines = quranTextPages[page] ?? const <Map<String, dynamic>>[];
     if (lines.isEmpty) {
       return const Center(
-        child: Text(
-          'ဤစာမျက်နှာ၏ စာသား မတွေ့ပါ။',
-          style: TextStyle(color: emerald),
-        ),
+        child: Text("ဤစာမျက်နှာ၏ စာသား မတွေ့ပါ။",
+            style: TextStyle(color: emerald)),
       );
     }
 
     return Directionality(
       textDirection: ui.TextDirection.rtl,
-      child: ListView(
-        key: PageStorageKey<int>(page),
-        padding: const EdgeInsets.fromLTRB(14, 14, 14, 20),
-        children: [
-          for (final line in lines)
-            if (line['type'] == 'surah-header')
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 7),
-                child: Center(
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 9,
-                    ),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: emerald.withOpacity(.55),
-                        width: 1.2,
-                      ),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      line['text'].toString(),
-                      textDirection: ui.TextDirection.rtl,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: _selectedArabicFontFamily,
-                        fontSize: _quranHeaderArabicSize,
-                        color: emerald,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
-              )
-            else if (line['type'] == 'ayah-line')
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 3),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        for (final token in
-                            (line['tokens'] as List).cast<Map<String, dynamic>>()) ...[
-                          TextSpan(
-                            text: '${token['text']} ',
-                            style: TextStyle(
-                              fontFamily: _selectedArabicFontFamily,
-                              fontSize: _quranArabicSize,
-                              height: 1.8,
-                              color: emerald,
-                            ),
-                          ),
-                          if (token['ayah_end'] == true)
-                            TextSpan(
-                              text:
-                                  '۝${_quranArabicNumber((token['ayah'] as num).toInt())} ',
-                              style: TextStyle(
-                                fontFamily: _selectedArabicFontFamily,
-                                fontSize: _quranEndMarkSize,
-                                height: 1.8,
-                                color: gold,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final pagePadding = 10.0;
+          final innerHeight = constraints.maxHeight - (pagePadding * 2) - 10;
+          final lineCount = lines.length;
+          final rowHeight = innerHeight / lineCount;
+          final scale = (rowHeight / 2.0).clamp(0.75, 1.0);
+          final arabicSize = _quranArabicSize * scale;
+          final headerSize = _quranHeaderArabicSize * scale;
+          final endMarkSize = _quranEndMarkSize * scale;
+
+          return Container(
+            margin: const EdgeInsets.all(5),
+            padding: const EdgeInsets.all(pagePadding),
+            decoration: BoxDecoration(
+              color: mentorCream,
+              border: Border.all(color: emerald.withOpacity(.65), width: 1.5),
+              borderRadius: BorderRadius.circular(5),
+            ),
+            child: Column(
+              children: [
+                for (final line in lines)
+                  Expanded(
+                    child: Center(
+                      child: line["type"] == "surah-header"
+                          ? Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 3),
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                    color: emerald.withOpacity(.55)),
+                                borderRadius: BorderRadius.circular(8),
                               ),
-                            ),
-                        ],
-                      ],
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  line["text"].toString(),
+                                  textDirection: ui.TextDirection.rtl,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontFamily: _selectedArabicFontFamily,
+                                    fontSize: headerSize,
+                                    color: emerald,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            )
+                          : FittedBox(fit: BoxFit.scaleDown, child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  for (final token in
+                                      (line["tokens"] as List)
+                                          .cast<Map<String, dynamic>>()) ...[
+                                    TextSpan(
+                                      text: "${token["text"]} ",
+                                      style: TextStyle(
+                                        fontFamily: _selectedArabicFontFamily,
+                                        fontSize: arabicSize,
+                                        height: 1.35,
+                                        color: emerald,
+                                      ),
+                                    ),
+                                    if (token["ayah_end"] == true)
+                                      TextSpan(
+                                        text:
+                                            "۝${_quranArabicNumber((token["ayah"] as num).toInt())} ",
+                                        style: TextStyle(
+                                          fontFamily: _selectedArabicFontFamily,
+                                          fontSize: endMarkSize,
+                                          height: 1.35,
+                                          color: gold,
+                                        ),
+                                      ),
+                                  ],
+                                ],
+                              ),
+                              textDirection: ui.TextDirection.rtl,
+                              textAlign: TextAlign.center,
+                              softWrap: false,
+                            )),
                     ),
-                    textDirection: ui.TextDirection.rtl,
-                    textAlign: TextAlign.center,
-                    softWrap: true,
                   ),
-                ),
-              ),
-        ],
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -3438,19 +3456,21 @@ class _MentorHomeState extends State<MentorHome> {
     final controller = quranTextPageController;
     if (controller == null) return const Center(child: CircularProgressIndicator(color: emerald));
     return Column(children: [
+      if (showQuranControls)
       Padding(
         padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
         child: Row(children: [
           IconButton(onPressed: () {
             quranTextPageController?.dispose();
             quranTextPageController = null;
+        SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
             setState(() { showQuranReader = false; });
           }, icon: const Icon(Icons.arrow_back, color: emerald)),
           Expanded(child: Text('Qur\'an • စာမျက်နှာ $selectedQuranPage / 604', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 16))),
         ]),
       ),
       Expanded(
-        child: Container(
+        child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => setState(() => showQuranControls = !showQuranControls), child: Container(
           color: mentorCream,
           child: quranDataLoading
               ? const Center(child: CircularProgressIndicator(color: emerald))
@@ -3471,20 +3491,11 @@ class _MentorHomeState extends State<MentorHome> {
                           itemBuilder: (context, index) => _quranTextPage(index + 1),
                         ),
         ),
+          ),
       ),
-      Container(
-        width: double.infinity,
-        margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(color: const Color(0xFFE9E6D7), borderRadius: BorderRadius.circular(12)),
-        child: const Row(children: [
-          Icon(Icons.headphones_outlined, color: emerald),
-          SizedBox(width: 9),
-          Expanded(child: Text('MP3 အသံဖိုင်များ ထည့်ရန်နေရာ (နောက်ပိုင်း)', style: TextStyle(color: emerald, fontSize: 12))),
-        ]),
-      ),
-      Padding(
-        padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
+      if (showQuranControls)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
         child: Row(children: [
           IconButton(
             onPressed: selectedQuranPage < 604 ? () => controller.animateToPage(selectedQuranPage, duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null,
