@@ -19,7 +19,7 @@ dependencies:
   flutter_compass: ^0.8.1
   hijri: ^3.0.1
   pdfx: ^2.11.1
-  file_picker: ^10.3.7
+  file_picker: ^13.6.3
   path_provider: ^2.1.5
 
 dev_dependencies:
