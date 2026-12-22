@@ -21,6 +21,8 @@ dependencies:
   pdfx: ^2.11.1
   file_picker: ^13.6.3
   path_provider: ^2.1.5
+  flutter_local_notifications: ^19.5.0
+  timezone: ^0.10.1
 
 dev_dependencies:
   flutter_test:
@@ -45,6 +47,7 @@ flutter:
     - assets/docs/kalimah_7_cream.pdf
     - assets/docs/rabbana_556_to_625_cream.pdf
     - assets/data/quran_tmp/
+    - assets/quran/quran_1.pdf
     - assets/docs/masnoon/
     - assets/fonts/licenses/
   fonts:

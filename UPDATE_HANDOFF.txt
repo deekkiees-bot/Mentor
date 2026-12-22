@@ -1,0 +1,16 @@
+MENTOR source update handoff
+
+Included changes:
+- Home prayer status card no longer shows an upcoming prayer; it only appears for the active prayer window and shows the active prayer countdown.
+- Date frame presents Gregorian date, weekday, Hijri date, and current location once.
+- Prayer timetable contains Sehri (10 minutes before Fajr), Fajr, sunrise, zawal, Dhuhr, Asr, sunset, Maghrib, Isha, and Tahajjud (start of the final third of the night).
+- The supplied smaller `mentor quran2.pdf` is bundled as `assets/quran/quran_1.pdf` and is the protected default edition.
+- Settings provides a second slot for importing an alternate PDF. Deleting the alternate PDF, or finding its saved file missing on launch, returns selection to the bundled default.
+- On first launch, the bundled default PDF is copied into the app's private documents folder and its path is saved.
+- Added prayer-time notifications for Fajr, Dhuhr, Asr, Maghrib, and Isha. The app schedules 14 days ahead after obtaining the current location and refreshes the schedule when the date changes. Android notification permission is requested at runtime.
+- Existing two-slot PDF selector and file_picker 13 API are retained.
+
+Build notes:
+- Codemagic runs `bash tool/assemble_quran_pdfs.sh` before `flutter pub get`.
+- The two full assembled PDFs are intentionally excluded from the source archive and reconstructed from the numbered parts during build.
+- Flutter build and physical-device testing have NOT been run in this environment. Verify prayer notifications, both PDFs, page alignment, full-screen reader, and APK installation on an Android device before release.
