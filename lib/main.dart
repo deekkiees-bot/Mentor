@@ -16,8 +16,22 @@ import 'package:hijri/hijri_calendar.dart';
 import 'package:pdfx/pdfx.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/data/latest.dart' as tz_data;
+import 'package:timezone/timezone.dart' as tz;
 
-void main() {
+final FlutterLocalNotificationsPlugin mentorNotifications =
+    FlutterLocalNotificationsPlugin();
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  tz_data.initializeTimeZones();
+  // MENTOR's initial launch region is Myanmar. Prayer calculations remain
+  // based on the device's current GPS coordinates.
+  tz.setLocalLocation(tz.getLocation('Asia/Yangon'));
+  const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+  const initSettings = InitializationSettings(android: androidInit);
+  await mentorNotifications.initialize(initSettings);
   runApp(const MentorApp());
 }
 
@@ -842,17 +856,15 @@ class _MentorHomeState extends State<MentorHome> {
   int quranPdfPageCount = 604;
   int quranPdfPageOffset = 0;
   static const Map<String, int> _quranPdfOffsets = {
-    'madinah_green': 3,
-    'indopak_nastaleeq': 6,
-    'madinah_compact': 0,
+    'quran_1': 0,
+    'quran_2': 0,
   };
   bool quranPdfLoading = false;
-  String selectedQuranEdition = 'madinah_green';
+  String selectedQuranEdition = 'quran_1';
   final Map<String, String> quranPdfPaths = {};
   static const Map<String, String> _quranEditions = {
-    'madinah_green': 'Madinah Green',
-    'indopak_nastaleeq': 'IndoPak Nastaleeq',
-    'madinah_compact': 'Madinah Compact',
+    'quran_1': 'Default Qur’an PDF',
+    'quran_2': 'အခြား Qur’an PDF',
   };
   PdfController? masnoonPdfController;
   int? selectedMasnoonPdfIndex;
@@ -1160,6 +1172,72 @@ class _MentorHomeState extends State<MentorHome> {
     ]),
   );
 
+  Future<void> _schedulePrayerNotifications() async {
+    final currentPosition = position;
+    if (currentPosition == null) return;
+    try {
+      final android = mentorNotifications.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+      await android?.requestNotificationsPermission();
+
+      // Refresh the next 14 days whenever prayer times are recalculated.
+      // Inexact alarms avoid requiring the special exact-alarm permission.
+      await mentorNotifications.cancelAll();
+      final coordinates = Coordinates(
+        currentPosition.latitude,
+        currentPosition.longitude,
+      );
+      final params = CalculationMethod.karachi.getParameters()
+        ..madhab = Madhab.hanafi;
+      const prayerNames = <String>[
+        'ဖဂျရ်',
+        'ဇိုဟိုရ်',
+        'အဆွရ်',
+        'မဂ်ရိဗ်',
+        'အိရှာ',
+      ];
+      for (var day = 0; day < 14; day++) {
+        final date = DateTime(now.year, now.month, now.day)
+            .add(Duration(days: day));
+        final times = PrayerTimes(
+          coordinates,
+          DateComponents(date.year, date.month, date.day),
+          params,
+        );
+        final prayerDates = <DateTime>[
+          times.fajr,
+          times.dhuhr,
+          times.asr,
+          times.maghrib,
+          times.isha,
+        ];
+        for (var i = 0; i < prayerDates.length; i++) {
+          final prayerDate = prayerDates[i];
+          if (!prayerDate.isAfter(DateTime.now())) continue;
+          final id = (day * 5) + i + 1;
+          await mentorNotifications.zonedSchedule(
+            id,
+            'MENTOR • နမားဇ်အချိန်',
+            '${prayerNames[i]} အချိန် ရောက်ပါပြီ။',
+            tz.TZDateTime.from(prayerDate, tz.local),
+            const NotificationDetails(
+              android: AndroidNotificationDetails(
+                'mentor_prayer_times',
+                'နမားဇ် အချိန်အသိပေးချက်',
+                channelDescription: 'နေ့စဉ် နမားဇ် ၅ ကြိမ်အတွက် အသိပေးချက်',
+                importance: Importance.high,
+                priority: Priority.high,
+              ),
+            ),
+            androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          );
+        }
+      }
+    } catch (e) {
+      debugPrint('MENTOR prayer notification scheduling failed: $e');
+    }
+  }
+
   void _recalculatePrayerTimesForDate() {
     final currentPosition = position;
     if (currentPosition == null) return;
@@ -1183,6 +1261,7 @@ class _MentorHomeState extends State<MentorHome> {
       yesterdayIsha = yesterdayTimes.isha;
       prayerDateKey = DateFormat('yyyy-MM-dd').format(now);
     });
+    _schedulePrayerNotifications();
   }
 
   @override
@@ -1275,6 +1354,7 @@ class _MentorHomeState extends State<MentorHome> {
         city = cityName;
         loading = false;
       });
+      _schedulePrayerNotifications();
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -1295,6 +1375,40 @@ class _MentorHomeState extends State<MentorHome> {
       MapEntry('Asr', prayerTimes!.asr),
       MapEntry('Maghrib', prayerTimes!.maghrib),
       MapEntry('Isha', prayerTimes!.isha),
+    ];
+  }
+
+  List<(String, DateTime?, String)> get prayerTimetableRows {
+    final times = prayerTimes;
+    if (times == null) {
+      return const [
+        ('စဲဟ်ရီ', null, 'السحور'),
+        ('ဖဂျရ်', null, 'الفجر'),
+        ('နေထွက်', null, 'الشروق'),
+        ('မွန်းတည့်', null, 'الزوال'),
+        ('ဇိုဟိုရ်', null, 'الظهر'),
+        ('အဆွရ်', null, 'العصر'),
+        ('နေဝင်', null, 'الغروب'),
+        ('မဂ်ရိဗ်', null, 'المغرب'),
+        ('အိရှာ', null, 'العشاء'),
+        ('သဟဂ်ျဂျွတ်', null, 'التهجد'),
+      ];
+    }
+    final fajrTomorrow = tomorrowFajr;
+    final nightEnd = fajrTomorrow ?? times.fajr.add(const Duration(days: 1));
+    final nightDuration = nightEnd.difference(times.maghrib);
+    final tahajjudStart = times.maghrib.add(Duration(seconds: (nightDuration.inSeconds * 2 / 3).round()));
+    return [
+      ('စဲဟ်ရီ', times.fajr.subtract(const Duration(minutes: 10)), 'السحور'),
+      ('ဖဂျရ်', times.fajr, 'الفجر'),
+      ('နေထွက်', times.sunrise, 'الشروق'),
+      ('မွန်းတည့်', times.dhuhr.subtract(const Duration(minutes: 5)), 'الزوال'),
+      ('ဇိုဟိုရ်', times.dhuhr, 'الظهر'),
+      ('အဆွရ်', times.asr, 'العصر'),
+      ('နေဝင်', times.sunset, 'الغروب'),
+      ('မဂ်ရိဗ်', times.maghrib, 'المغرب'),
+      ('အိရှာ', times.isha, 'العشاء'),
+      ('သဟဂ်ျဂျွတ်', tahajjudStart, 'التهجد'),
     ];
   }
 
@@ -1800,28 +1914,44 @@ class _MentorHomeState extends State<MentorHome> {
               ),
             ),
             const SizedBox(height: 6),
-            Text(
-              DateFormat('EEEE, dd MMMM yyyy').format(now),
-              style: const TextStyle(color: const Color(0xFF55745F)),
-            ),
-            const SizedBox(height: 7),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
               decoration: BoxDecoration(
                 color: const Color(0xFFDCE6D9),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: gold.withOpacity(.55)),
               ),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                const Icon(Icons.calendar_month, color: emerald, size: 17),
-                const SizedBox(width: 8),
-                Text(
-                  'Hijri: ${_hijriFor(now).toFormat("dd MMMM yyyy") } AH',
-                  style: const TextStyle(color: emerald, fontWeight: FontWeight.w600, fontSize: 13),
-                ),
+              child: Column(children: [
+                Row(children: [
+                  Expanded(
+                    child: Text(DateFormat('dd MMM yyyy').format(now),
+                      textAlign: TextAlign.left,
+                      style: const TextStyle(color: emerald, fontWeight: FontWeight.w600, fontSize: 12)),
+                  ),
+                  Expanded(
+                    child: Text(DateFormat('EEEE').format(now),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 13)),
+                  ),
+                  Expanded(
+                    child: Text('${_hijriFor(now).toFormat("dd MMM yyyy")} AH',
+                      textAlign: TextAlign.right,
+                      style: const TextStyle(color: emerald, fontWeight: FontWeight.w600, fontSize: 12)),
+                  ),
+                ]),
+                const SizedBox(height: 7),
+                Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  const Icon(Icons.location_on_outlined, color: emerald, size: 15),
+                  const SizedBox(width: 5),
+                  Flexible(child: Text(city, textAlign: TextAlign.center,
+                    style: const TextStyle(color: emerald, fontSize: 12))),
+                ]),
               ]),
             ),
             const SizedBox(height: 22),
-            Container(
+            if (isPrayerWindowActive)
+              Container(
               width: double.infinity,
               padding: const EdgeInsets.all(22),
               decoration: BoxDecoration(
@@ -1833,42 +1963,23 @@ class _MentorHomeState extends State<MentorHome> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.location_on_outlined,
-                        color: gold,
-                        size: 18,
+                  if (loading)
+                    const Align(
+                      alignment: Alignment.centerRight,
+                      child: SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(color: gold, strokeWidth: 2),
                       ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          city,
-                          style: const TextStyle(
-                            color: emerald,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ),
-                      if (loading)
-                        const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(
-                            color: gold,
-                            strokeWidth: 2,
-                          ),
-                        ),
-                    ],
-                  ),
+                    ),
                   const SizedBox(height: 20),
                   Text(
-                    isPrayerWindowActive ? 'CURRENT PRAYER' : 'UPCOMING PRAYER',
+                    'CURRENT PRAYER',
                     style: const TextStyle(color: emerald, letterSpacing: 0.7),
                   ),
                   const SizedBox(height: 5),
                   Text(
-                    displayedPrayer?.key ?? 'Fajr',
+                    activePrayerWindow?.key ?? '',
                     style: const TextStyle(
                       color: emerald,
                       fontSize: 27,
@@ -1879,9 +1990,7 @@ class _MentorHomeState extends State<MentorHome> {
                   Text(
                     prayerCountdownTarget == null
                         ? 'Prayer time unavailable'
-                        : isPrayerWindowActive
-                            ? 'Ends at ${formatTime(prayerCountdownTarget!)}'
-                            : 'Starts at ${formatTime(prayerCountdownTarget!)}',
+                        : 'Ends at ${formatTime(prayerCountdownTarget!)}',
                     style: const TextStyle(color: emerald),
                   ),
                   const SizedBox(height: 20),
@@ -1896,7 +2005,7 @@ class _MentorHomeState extends State<MentorHome> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          isPrayerWindowActive ? 'TIME UNTIL THIS PRAYER ENDS' : 'TIME UNTIL NEXT PRAYER',
+                          'TIME UNTIL THIS PRAYER ENDS',
                           style: TextStyle(
                             color: gold,
                             fontSize: 10,
@@ -1918,16 +2027,10 @@ class _MentorHomeState extends State<MentorHome> {
                 ],
               ),
             ),
-            const SizedBox(height: 18),
-            sehriCard(),
-            const SizedBox(height: 25),
+            const SizedBox(height: 22),
             const Text(
-              'Daily Prayers',
-              style: TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.bold,
-                color: emerald,
-              ),
+              'နမားဇ် အချိန်ဇယား',
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold, color: emerald),
             ),
             const SizedBox(height: 12),
             if (loading && prayerTimes == null)
@@ -1962,32 +2065,23 @@ class _MentorHomeState extends State<MentorHome> {
                 decoration: BoxDecoration(
                   color: mentorCream,
                   borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: gold.withOpacity(.45)),
                 ),
                 child: Column(
-                  children: prayerList.map((prayer) {
-                    return ListTile(
-                      leading: const CircleAvatar(
-                        backgroundColor: Color(0xFFDCE6D9),
-                        child: Icon(
-                          Icons.access_time,
-                          color: emerald,
-                        ),
-                      ),
-                      title: Text(
-                        prayer.key,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      trailing: Text(
-                        formatTime(prayer.value),
-                        style: const TextStyle(
-                          color: emerald,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    );
-                  }).toList(),
+                  children: prayerTimetableRows.map((row) => Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+                    child: Row(children: [
+                      Expanded(flex: 4, child: Text(row.$1,
+                        style: const TextStyle(color: emerald, fontWeight: FontWeight.w600, fontSize: 13))),
+                      Expanded(flex: 3, child: Text(row.$2 == null ? '--:--' : formatTime(row.$2!),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 13))),
+                      Expanded(flex: 3, child: Text(row.$3,
+                        textDirection: ui.TextDirection.rtl,
+                        textAlign: TextAlign.right,
+                        style: const TextStyle(color: emerald, fontWeight: FontWeight.w600, fontSize: 14))),
+                    ]),
+                  )).toList(),
                 ),
               ),
             const SizedBox(height: 25),
@@ -2566,7 +2660,7 @@ class _MentorHomeState extends State<MentorHome> {
         const SizedBox(height: 24),
         const Text('Qur’an PDF ရွေးချယ်ရန်', style: TextStyle(color: emerald, fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 6),
-        const Text('PDF တစ်မျိုးစီကို ဖုန်းထဲမှ တစ်ကြိမ်ရွေးထည့်ပါ။ App ထဲတွင် သီးသန့်သိမ်းထားမည်။', style: TextStyle(color: emerald, fontSize: 12)),
+        const Text('Default Qur’an PDF ကို App ထဲတွင် ထည့်ထားသည်။ ဒုတိယနေရာတွင် မိမိ PDF ကို Import လုပ်နိုင်ပြီး ဖျက်ပါက Default သို့ ပြန်ပြောင်းမည်။', style: TextStyle(color: emerald, fontSize: 12)),
         const SizedBox(height: 10),
         ..._quranEditions.entries.map((entry) {
           final ready = quranPdfPaths[entry.key] != null && File(quranPdfPaths[entry.key]!).existsSync();
@@ -2578,6 +2672,11 @@ class _MentorHomeState extends State<MentorHome> {
               title: Text(entry.value, style: const TextStyle(color: emerald, fontWeight: FontWeight.w600)),
               subtitle: Text(ready ? (selected ? 'ရွေးချယ်ထားသည်' : 'PDF ထည့်ပြီး') : 'PDF မထည့်ရသေးပါ', style: const TextStyle(color: emerald, fontSize: 12)),
               trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                if (ready && entry.key != 'quran_1') IconButton(
+                  tooltip: 'ထည့်ထားသော PDF ဖျက်ရန်',
+                  onPressed: () => _deleteQuranPdf(entry.key),
+                  icon: const Icon(Icons.delete_outline, color: emerald),
+                ),
                 if (ready) IconButton(
                   tooltip: 'PDF အစားထိုးရန်',
                   onPressed: () => _selectQuranPdf(entry.key),
@@ -3170,15 +3269,38 @@ class _MentorHomeState extends State<MentorHome> {
 
   Future<void> _loadQuranPdfPreferences() async {
     final prefs = await SharedPreferences.getInstance();
-    final edition = prefs.getString('mentor_quran_pdf_edition') ?? 'madinah_green';
+    final edition = prefs.getString('mentor_quran_pdf_edition') ?? 'quran_1';
     final paths = <String, String>{};
+    final directory = await getApplicationDocumentsDirectory();
+    final quranDirectory = Directory('${directory.path}/quran_pdfs');
+    if (!await quranDirectory.exists()) {
+      await quranDirectory.create(recursive: true);
+    }
     for (final key in _quranEditions.keys) {
-      final path = prefs.getString('mentor_quran_pdf_$key');
-      if (path != null && path.isNotEmpty && File(path).existsSync()) paths[key] = path;
+      final savedPath = prefs.getString('mentor_quran_pdf_$key');
+      if (savedPath != null && savedPath.isNotEmpty &&
+          await File(savedPath).exists()) {
+        paths[key] = savedPath;
+        continue;
+      }
+      // Install the bundled PDF into private app storage on first launch.
+      final bundledPath = 'assets/quran/$key.pdf';
+      try {
+        final data = await rootBundle.load(bundledPath);
+        final destination = '${quranDirectory.path}/$key.pdf';
+        await File(destination).writeAsBytes(
+          data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+          flush: true,
+        );
+        paths[key] = destination;
+        await prefs.setString('mentor_quran_pdf_$key', destination);
+      } catch (e) {
+        debugPrint('Bundled Quran PDF unavailable ($key): $e');
+      }
     }
     if (!mounted) return;
     setState(() {
-      selectedQuranEdition = _quranEditions.containsKey(edition) ? edition : 'madinah_green';
+      selectedQuranEdition = (paths.containsKey(edition) && _quranEditions.containsKey(edition)) ? edition : 'quran_1';
       quranPdfPaths
         ..clear()
         ..addAll(paths);
@@ -3216,6 +3338,35 @@ class _MentorHomeState extends State<MentorHome> {
         SnackBar(content: Text('PDF ထည့်မရပါ: $error')),
       );
     }
+  }
+
+  Future<void> _deleteQuranPdf(String edition) async {
+    if (edition == 'quran_1') return; // Keep the bundled default protected.
+    final path = quranPdfPaths[edition];
+    final prefs = await SharedPreferences.getInstance();
+    if (path != null) {
+      try {
+        final file = File(path);
+        if (await file.exists()) await file.delete();
+      } catch (e) {
+        debugPrint('Could not delete alternate Qur’an PDF: $e');
+      }
+    }
+    await prefs.remove('mentor_quran_pdf_$edition');
+    final wasSelected = selectedQuranEdition == edition;
+    if (wasSelected) {
+      await prefs.setString('mentor_quran_pdf_edition', 'quran_1');
+    }
+    if (!mounted) return;
+    setState(() {
+      quranPdfPaths.remove(edition);
+      if (wasSelected) selectedQuranEdition = 'quran_1';
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(wasSelected
+          ? 'PDF ဖျက်ပြီး Default Qur’an PDF သို့ ပြန်ပြောင်းလိုက်ပါပြီ။'
+          : 'ထည့်ထားသော PDF ကို ဖျက်ပြီးပါပြီ။')),
+    );
   }
 
   Future<void> _chooseQuranEdition(String edition) async {
@@ -3316,7 +3467,7 @@ class _MentorHomeState extends State<MentorHome> {
         const SizedBox(height: 18),
         _duaCategoryCard(
           title: 'Qur’an PDF ပုံစံရွေးရန်',
-          subtitle: 'Settings ထဲတွင် PDF ၃ မျိုး ထည့်သွင်း/ရွေးချယ်ရန်',
+          subtitle: 'Settings ထဲတွင် PDF ၂ မျိုး ထည့်သွင်း/ရွေးချယ်ရန်',
           icon: Icons.picture_as_pdf_outlined,
           onTap: () => setState(() { selectedIndex = 5; showSettingsFromMore = true; }),
         ),
