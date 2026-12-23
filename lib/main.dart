@@ -1405,7 +1405,7 @@ class _MentorHomeState extends State<MentorHome> {
       ('မွန်းတည့်', times.dhuhr.subtract(const Duration(minutes: 5)), 'الزوال'),
       ('ဇိုဟိုရ်', times.dhuhr, 'الظهر'),
       ('အဆွရ်', times.asr, 'العصر'),
-      ('နေဝင်', times.sunset, 'الغروب'),
+      ('နေဝင်', times.maghrib, 'الغروب'),
       ('မဂ်ရိဗ်', times.maghrib, 'المغرب'),
       ('အိရှာ', times.isha, 'العشاء'),
       ('သဟဂ်ျဂျွတ်', tahajjudStart, 'التهجد'),
