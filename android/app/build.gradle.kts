@@ -1,3 +1,4 @@
+
 import java.util.Properties
 import java.io.FileInputStream
 
@@ -12,6 +13,11 @@ val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
+
+val cmKeystorePath = System.getenv("CM_KEYSTORE_PATH")
+val cmStorePassword = System.getenv("CM_KEYSTORE_PASSWORD")
+val cmKeyAlias = System.getenv("CM_KEY_ALIAS")
+val cmKeyPassword = System.getenv("CM_KEY_PASSWORD")
 
 android {
     namespace = "com.mentor.mentor"
@@ -34,20 +40,33 @@ android {
 
     signingConfigs {
         create("release") {
-            if (keystorePropertiesFile.exists()) {
-                keyAlias = keystoreProperties["keyAlias"] as String
-                keyPassword = keystoreProperties["keyPassword"] as String
-                storeFile = file(keystoreProperties["storeFile"] as String)
-                storePassword = keystoreProperties["storePassword"] as String
+            if (!cmKeystorePath.isNullOrBlank()) {
+                storeFile = file(cmKeystorePath)
+                storePassword = cmStorePassword
+                    ?: throw GradleException("Missing CM_KEYSTORE_PASSWORD")
+                keyAlias = cmKeyAlias
+                    ?: throw GradleException("Missing CM_KEY_ALIAS")
+                keyPassword = cmKeyPassword
+                    ?: throw GradleException("Missing CM_KEY_PASSWORD")
+            } else if (keystorePropertiesFile.exists()) {
+                storeFile = file(
+                    keystoreProperties["storeFile"] as String
+                )
+                storePassword =
+                    keystoreProperties["storePassword"] as String
+                keyAlias =
+                    keystoreProperties["keyAlias"] as String
+                keyPassword =
+                    keystoreProperties["keyPassword"] as String
+            } else {
+                throw GradleException("Android release keystore not found")
             }
         }
     }
 
     buildTypes {
         release {
-            if (keystorePropertiesFile.exists()) {
-                signingConfig = signingConfigs.getByName("release")
-            }
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 }
