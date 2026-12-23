@@ -29,10 +29,22 @@ Future<void> main() async {
   // MENTOR's initial launch region is Myanmar. Prayer calculations remain
   // based on the device's current GPS coordinates.
   tz.setLocalLocation(tz.getLocation('Asia/Yangon'));
-  const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
-  const initSettings = InitializationSettings(android: androidInit);
-  await mentorNotifications.initialize(initSettings);
+
+  // Show the Flutter application before initializing optional notifications.
+  // A notification plugin/platform error must never prevent the app UI opening.
   runApp(const MentorApp());
+  unawaited(_initializeMentorNotifications());
+}
+
+Future<void> _initializeMentorNotifications() async {
+  try {
+    const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const initSettings = InitializationSettings(android: androidInit);
+    await mentorNotifications.initialize(initSettings);
+  } catch (error, stackTrace) {
+    debugPrint('MENTOR notification initialization failed: $error');
+    debugPrintStack(stackTrace: stackTrace);
+  }
 }
 
 const Color emerald = Color(0xFF3C644C);
