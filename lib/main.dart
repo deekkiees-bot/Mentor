@@ -831,7 +831,9 @@ class MentorApp extends StatelessWidget {
       themeMode: ThemeMode.light,
       theme: appTheme,
       darkTheme: appTheme,
-      home: const MentorHome(),
+      home: const Scaffold(
+  body: Center(child: Text('MENTOR TEST')),
+),
     );
   }
 }
