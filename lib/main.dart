@@ -868,7 +868,7 @@ class _MentorHomeState extends State<MentorHome> {
   bool showQuranReader = false;
   bool showQuranControls = false;
   int selectedQuranPage = 1;
-  PdfController? quranPdfController;
+  PdfControllerPinch? quranPdfController;
   int quranPdfPageCount = 604;
   int quranPdfPageOffset = 0;
   static const Map<String, int> _quranPdfOffsets = {
@@ -897,6 +897,82 @@ class _MentorHomeState extends State<MentorHome> {
   bool showNamazFromMore = false;
   bool showSettingsFromMore = false;
   bool showZakatFromMore = false;
+  bool showNotificationSettingsFromMore = false;
+  bool prayerNotificationsEnabled = true;
+
+  static const Map<String, Map<String, List<double>>> myanmarCities = {
+    'ကချင်ပြည်နယ်': {
+      'မြစ်ကြီးနား': [25.3833, 97.4000],
+      'ဗန်းမော်': [24.2667, 97.2333],
+      'ပူတာအို': [27.3333, 97.4167],
+    },
+    'ကယားပြည်နယ်': {
+      'လွိုင်ကော်': [19.6742, 97.2094],
+      'ဘောလခဲ': [19.2833, 97.2167],
+    },
+    'ကရင်ပြည်နယ်': {
+      'ဘားအံ': [16.8895, 97.6348],
+      'မြဝတီ': [16.6891, 98.5089],
+      'ကော့ကရိတ်': [16.5667, 98.2500],
+    },
+    'ချင်းပြည်နယ်': {
+      'ဟားခါး': [22.6500, 93.6167],
+      'ဖလမ်း': [22.9167, 93.6833],
+      'မင်းတပ်': [21.3833, 93.9667],
+    },
+    'မွန်ပြည်နယ်': {
+      'မော်လမြိုင်': [16.4905, 97.6283],
+      'သထုံ': [16.9200, 97.3700],
+      'ရေး': [15.2500, 97.8500],
+    },
+    'ရခိုင်ပြည်နယ်': {
+      'စစ်တွေ': [20.1500, 92.9000],
+      'ကျောက်ဖြူ': [19.4333, 93.5500],
+      'သံတွဲ': [18.4667, 94.3667],
+    },
+    'ရှမ်းပြည်နယ်': {
+      'တောင်ကြီး': [20.7833, 97.0333],
+      'လားရှိုး': [22.9333, 97.7500],
+      'ကျိုင်းတုံ': [21.2833, 99.6000],
+      'တာချီလိတ်': [20.4500, 99.8833],
+    },
+    'ဧရာဝတီတိုင်းဒေသကြီး': {
+      'ပုသိမ်': [16.7792, 94.7321],
+      'ဟင်္သာတ': [17.6500, 95.4667],
+      'မအူပင်': [16.7333, 95.6500],
+    },
+    'ပဲခူးတိုင်းဒေသကြီး': {
+      'ပဲခူး': [17.3352, 96.4814],
+      'ပြည်': [18.8240, 95.2221],
+      'တောင်ငူ': [18.9429, 96.4341],
+    },
+    'မကွေးတိုင်းဒေသကြီး': {
+      'မကွေး': [20.1500, 94.9333],
+      'ပခုက္ကူ': [21.3333, 95.0833],
+      'ချောက်': [20.9000, 94.8167],
+    },
+    'မန္တလေးတိုင်းဒေသကြီး': {
+      'မန္တလေး': [21.9588, 96.0891],
+      'ပြင်ဦးလွင်': [22.0333, 96.4667],
+      'မြင်းခြံ': [21.4667, 95.3833],
+    },
+    'စစ်ကိုင်းတိုင်းဒေသကြီး': {
+      'မုံရွာ': [22.1167, 95.1333],
+      'ကလေး': [23.1880, 94.0750],
+      'ရွှေဘို': [22.5667, 95.7000],
+    },
+    'တနင်္သာရီတိုင်းဒေသကြီး': {
+      'ထားဝယ်': [14.0833, 98.2000],
+      'မြိတ်': [12.4333, 98.6000],
+      'ကော့သောင်း': [9.9833, 98.5500],
+    },
+    'ရန်ကုန်တိုင်းဒေသကြီး': {
+      'ရန်ကုန်': [16.8409, 96.1735],
+    },
+    'နေပြည်တော် ပြည်ထောင်စုနယ်မြေ': {
+      'နေပြည်တော်': [19.7633, 96.0785],
+    },
+  };
   String hijriCountry = 'Myanmar';
   int hijriAdjustmentDays = 0;
   bool showDuaSearch = false;
@@ -932,7 +1008,8 @@ class _MentorHomeState extends State<MentorHome> {
         updateAutomaticTaskStatuses();
       }
     });
-    getLocation();
+    _loadSavedCityOrGps();
+  _loadPrayerNotificationPreferences();
     loadTaskData();
     _loadHijriPreferences();
     _loadArabicDisplayPreferences();
@@ -1188,7 +1265,87 @@ class _MentorHomeState extends State<MentorHome> {
     ]),
   );
 
+
+  Future<void> _loadPrayerNotificationPreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    final enabled =
+        prefs.getBool('mentor_prayer_notifications_enabled') ?? true;
+    if (!mounted) return;
+    setState(() => prayerNotificationsEnabled = enabled);
+    if (!enabled) await mentorNotifications.cancelAll();
+  }
+
+  Future<void> _setPrayerNotificationsEnabled(bool enabled) async {
+    setState(() => prayerNotificationsEnabled = enabled);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('mentor_prayer_notifications_enabled', enabled);
+    if (enabled) {
+      await _schedulePrayerNotifications();
+    } else {
+      await mentorNotifications.cancelAll();
+    }
+  }
+
+  Widget notificationSettingsPage() {
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        Row(children: [
+          IconButton(
+            onPressed: () => setState(
+              () => showNotificationSettingsFromMore = false,
+            ),
+            icon: const Icon(Icons.arrow_back, color: emerald),
+          ),
+          const Expanded(
+            child: Text(
+              'Notification Settings',
+              style: TextStyle(
+                color: emerald,
+                fontSize: 21,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ]),
+        const SizedBox(height: 12),
+        Container(
+          decoration: BoxDecoration(
+            color: mentorCream,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: gold.withOpacity(.5)),
+          ),
+          child: SwitchListTile(
+            value: prayerNotificationsEnabled,
+            activeColor: emerald,
+            title: const Text(
+              'နမားဇ် အချိန်အသိပေးချက်',
+              style: TextStyle(
+                color: emerald,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            subtitle: const Text(
+              'ဖဂျရ်၊ ဇိုဟိုရ်၊ အဆွရ်၊ မဂ်ရိဗ်၊ အိရှာ',
+              style: TextStyle(color: emerald),
+            ),
+            onChanged: _setPrayerNotificationsEnabled,
+          ),
+        ),
+        const SizedBox(height: 12),
+        const Text(
+          'အသိပေးချက်သည် နေ့စဉ် နမားဇ် ၅ ကြိမ်အတွက်သာ ဖြစ်ပါသည်။',
+          style: TextStyle(color: emerald, fontSize: 13),
+        ),
+      ],
+    );
+  }
+
   Future<void> _schedulePrayerNotifications() async {
+    if (!prayerNotificationsEnabled) {
+      await mentorNotifications.cancelAll();
+      return;
+    }
     final currentPosition = position;
     if (currentPosition == null) return;
     try {
@@ -1296,6 +1453,150 @@ class _MentorHomeState extends State<MentorHome> {
     super.dispose();
   }
 
+
+  Future<void> _loadSavedCityOrGps() async {
+    final prefs = await SharedPreferences.getInstance();
+    final region = prefs.getString('mentor_manual_region');
+    final selectedCity = prefs.getString('mentor_manual_city');
+
+    if (region != null &&
+        selectedCity != null &&
+        myanmarCities[region]?[selectedCity] != null) {
+      await _applySelectedCity(region, selectedCity);
+    } else {
+      await getLocation();
+    }
+  }
+
+  Future<void> _applySelectedCity(String region, String selectedCity) async {
+    final coordinates = myanmarCities[region]?[selectedCity];
+    if (coordinates == null) return;
+
+    final selectedPosition = Position(
+      longitude: coordinates[1],
+      latitude: coordinates[0],
+      timestamp: DateTime.now(),
+      accuracy: 0,
+      altitude: 0,
+      altitudeAccuracy: 0,
+      heading: 0,
+      headingAccuracy: 0,
+      speed: 0,
+      speedAccuracy: 0,
+    );
+
+    if (!mounted) return;
+    setState(() {
+      position = selectedPosition;
+      city = '$selectedCity၊ $region';
+      loading = false;
+      error = '';
+    });
+    _recalculatePrayerTimesForDate();
+  }
+
+  Future<void> showMyanmarCityPicker() async {
+    String selectedRegion = myanmarCities.keys.first;
+    String selectedCity = myanmarCities[selectedRegion]!.keys.first;
+
+    final prefs = await SharedPreferences.getInstance();
+    final savedRegion = prefs.getString('mentor_manual_region');
+    final savedCity = prefs.getString('mentor_manual_city');
+
+    if (savedRegion != null && myanmarCities.containsKey(savedRegion)) {
+      selectedRegion = savedRegion;
+      if (savedCity != null &&
+          myanmarCities[savedRegion]!.containsKey(savedCity)) {
+        selectedCity = savedCity;
+      } else {
+        selectedCity = myanmarCities[savedRegion]!.keys.first;
+      }
+    }
+
+    if (!mounted) return;
+
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (context, dialogSetState) {
+            final cityNames = myanmarCities[selectedRegion]!.keys.toList();
+            if (!cityNames.contains(selectedCity)) {
+              selectedCity = cityNames.first;
+            }
+
+            return AlertDialog(
+              backgroundColor: mentorCream,
+              title: const Text(
+                'မြို့ရွေးချယ်ရန်',
+                style: TextStyle(color: emerald, fontWeight: FontWeight.bold),
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  DropdownButtonFormField<String>(
+                    value: selectedRegion,
+                    isExpanded: true,
+                    decoration: const InputDecoration(
+                      labelText: 'တိုင်းဒေသကြီး / ပြည်နယ်',
+                    ),
+                    items: myanmarCities.keys.map((region) {
+                      return DropdownMenuItem(
+                        value: region,
+                        child: Text(region),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      if (value == null) return;
+                      dialogSetState(() {
+                        selectedRegion = value;
+                        selectedCity = myanmarCities[value]!.keys.first;
+                      });
+                    },
+                  ),
+                  const SizedBox(height: 14),
+                  DropdownButtonFormField<String>(
+                    value: selectedCity,
+                    isExpanded: true,
+                    decoration: const InputDecoration(labelText: 'မြို့'),
+                    items: cityNames.map((name) {
+                      return DropdownMenuItem(
+                        value: name,
+                        child: Text(name),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      if (value != null) {
+                        dialogSetState(() => selectedCity = value);
+                      }
+                    },
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  child: const Text('မလုပ်တော့ပါ'),
+                ),
+                FilledButton(
+                  onPressed: () async {
+                    await prefs.setString('mentor_manual_region', selectedRegion);
+                    await prefs.setString('mentor_manual_city', selectedCity);
+                    if (!dialogContext.mounted) return;
+                    Navigator.pop(dialogContext);
+                    await _applySelectedCity(selectedRegion, selectedCity);
+                  },
+                  style: FilledButton.styleFrom(backgroundColor: emerald),
+                  child: const Text('ရွေးချယ်မည်'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
   Future<void> getLocation() async {
     setState(() {
       loading = true;
@@ -1359,6 +1660,10 @@ class _MentorHomeState extends State<MentorHome> {
       } catch (_) {
         // Prayer times can still be shown if reverse geocoding is unavailable.
       }
+
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove('mentor_manual_region');
+      await prefs.remove('mentor_manual_city');
 
       if (!mounted) return;
       setState(() {
@@ -1512,8 +1817,8 @@ class _MentorHomeState extends State<MentorHome> {
       if (selectedDuaIndex != null) { setState(() => selectedDuaIndex = null); return false; }
       if (duaSection != -1) { setState(() => duaSection = -1); return false; }
     }
-    if (selectedIndex == 5 && (showQiblaFromMore || showHijriCalendarFromMore || showNamazFromMore || showSettingsFromMore || showZakatFromMore)) {
-      setState(() { showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; showZakatFromMore = false; });
+    if (selectedIndex == 5 && (showQiblaFromMore || showHijriCalendarFromMore || showNamazFromMore || showSettingsFromMore || showZakatFromMore || showNotificationSettingsFromMore)) {
+      setState(() { showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; showZakatFromMore = false; showNotificationSettingsFromMore = false; });
       return false;
     }
     return true;
@@ -1533,7 +1838,7 @@ class _MentorHomeState extends State<MentorHome> {
             duaPage(),
             quranPage(),
             dailyTasksPage(),
-            showZakatFromMore ? zakatPage() : showQiblaFromMore
+            showNotificationSettingsFromMore ? notificationSettingsPage() : showZakatFromMore ? zakatPage() : showQiblaFromMore
                 ? qiblaPage()
                 : showHijriCalendarFromMore
                     ? hijriCalendarPage()
@@ -1555,6 +1860,7 @@ class _MentorHomeState extends State<MentorHome> {
             showZakatFromMore = false;
             showNamazFromMore = false;
             showSettingsFromMore = false;
+            showNotificationSettingsFromMore = false;
           });
         },
         backgroundColor: Theme.of(context).colorScheme.surface,
@@ -1877,46 +2183,64 @@ class _MentorHomeState extends State<MentorHome> {
             Row(
               children: [
                 Container(
-                  width: 48,
-                  height: 48,
+                  width: 44,
+                  height: 44,
                   decoration: BoxDecoration(
                     color: emerald,
-                    borderRadius: BorderRadius.circular(15),
+                    borderRadius: BorderRadius.circular(14),
                   ),
                   child: const Icon(
                     Icons.nightlight_round,
                     color: gold,
-                    size: 29,
+                    size: 27,
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 10),
                 const Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'MENTOR',
-                        style: TextStyle(
-                          color: emerald,
-                          fontSize: 21,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 2,
-                        ),
-                      ),
-                      Text(
-                        'YOUR TIME. YOUR DIRECTION.',
-                        style: TextStyle(
-                          color: const Color(0xFF55745F),
-                          fontSize: 9,
-                          letterSpacing: 1,
-                        ),
-                      ),
-                    ],
+                  child: Text(
+                    'NAMAZ TIME TABLE',
+                    style: TextStyle(
+                      color: emerald,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: .7,
+                    ),
                   ),
                 ),
                 IconButton(
+                  tooltip: 'Refresh GPS location',
                   onPressed: getLocation,
                   icon: const Icon(Icons.refresh, color: emerald),
+                ),
+                IconButton(
+                  tooltip: 'Notification Settings',
+                  onPressed: () {
+                    setState(() {
+                      selectedIndex = 5;
+                      showNotificationSettingsFromMore = true;
+                      showSettingsFromMore = false;
+                      showQiblaFromMore = false;
+                      showHijriCalendarFromMore = false;
+                      showNamazFromMore = false;
+                      showZakatFromMore = false;
+                    });
+                  },
+                  icon: const Icon(Icons.notifications_none, color: emerald),
+                ),
+                IconButton(
+                  tooltip: 'Settings',
+                  onPressed: () {
+                    setState(() {
+                      selectedIndex = 5;
+                      showSettingsFromMore = true;
+                      showNotificationSettingsFromMore = false;
+                      showQiblaFromMore = false;
+                      showHijriCalendarFromMore = false;
+                      showNamazFromMore = false;
+                      showZakatFromMore = false;
+                    });
+                  },
+                  icon: const Icon(Icons.settings_outlined, color: emerald),
                 ),
               ],
             ),
@@ -1957,91 +2281,27 @@ class _MentorHomeState extends State<MentorHome> {
                   ),
                 ]),
                 const SizedBox(height: 7),
-                Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                InkWell(
+              onTap: showMyanmarCityPicker,
+              borderRadius: BorderRadius.circular(8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
                   const Icon(Icons.location_on_outlined, color: emerald, size: 15),
                   const SizedBox(width: 5),
-                  Flexible(child: Text(city, textAlign: TextAlign.center,
-                    style: const TextStyle(color: emerald, fontSize: 12))),
-                ]),
-              ]),
-            ),
-            const SizedBox(height: 22),
-            if (isPrayerWindowActive)
-              Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(22),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [mentorCream, const Color(0xFFE9E6D7)],
-                ),
-                borderRadius: BorderRadius.circular(24),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (loading)
-                    const Align(
-                      alignment: Alignment.centerRight,
-                      child: SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(color: gold, strokeWidth: 2),
-                      ),
-                    ),
-                  const SizedBox(height: 20),
-                  Text(
-                    'CURRENT PRAYER',
-                    style: const TextStyle(color: emerald, letterSpacing: 0.7),
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    activePrayerWindow?.key ?? '',
-                    style: const TextStyle(
-                      color: emerald,
-                      fontSize: 27,
-                      fontWeight: FontWeight.bold,
+                  Flexible(
+                    child: Text(
+                      city,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: emerald, fontSize: 12),
                     ),
                   ),
-                  const SizedBox(height: 5),
-                  Text(
-                    prayerCountdownTarget == null
-                        ? 'Prayer time unavailable'
-                        : 'Ends at ${formatTime(prayerCountdownTarget!)}',
-                    style: const TextStyle(color: emerald),
-                  ),
-                  const SizedBox(height: 20),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(15),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFDCE6D9),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'TIME UNTIL THIS PRAYER ENDS',
-                          style: TextStyle(
-                            color: gold,
-                            fontSize: 10,
-                            letterSpacing: 1,
-                          ),
-                        ),
-                        const SizedBox(height: 7),
-                        Text(
-                          countdown,
-                          style: const TextStyle(
-                            color: emerald,
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  const SizedBox(width: 4),
+                  const Icon(Icons.arrow_drop_down, color: emerald, size: 18),
                 ],
               ),
+            ),
+              ]),
             ),
             const SizedBox(height: 22),
             const Text(
@@ -2084,20 +2344,42 @@ class _MentorHomeState extends State<MentorHome> {
                   border: Border.all(color: gold.withOpacity(.45)),
                 ),
                 child: Column(
-                  children: prayerTimetableRows.map((row) => Padding(
+                  children: prayerTimetableRows.map((row) {
+                  final activeName = <String, String>{
+                    'Fajr': 'ဖဂျရ်',
+                    'Dhuhr': 'ဇိုဟိုရ်',
+                    'Asr': 'အဆွရ်',
+                    'Maghrib': 'မဂ်ရိဗ်',
+                    'Isha': 'အိရှာ',
+                  }[activePrayerWindow?.key];
+                  final isActive = activeName != null && row.$1 == activeName;
+                  return Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                     padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: isActive ? const Color(0xFFDCE6D9) : Colors.transparent,
+                      borderRadius: BorderRadius.circular(10),
+                      border: isActive ? Border.all(color: gold, width: 1) : null,
+                    ),
                     child: Row(children: [
                       Expanded(flex: 4, child: Text(row.$1,
-                        style: const TextStyle(color: emerald, fontWeight: FontWeight.w600, fontSize: 13))),
-                      Expanded(flex: 3, child: Text(row.$2 == null ? '--:--' : formatTime(row.$2!),
+                        style: TextStyle(color: emerald,
+                          fontWeight: isActive ? FontWeight.bold : FontWeight.w600,
+                          fontSize: 13))),
+                      Expanded(flex: 3, child: Text(
+                        row.$2 == null ? '--:--' : formatTime(row.$2!),
                         textAlign: TextAlign.center,
-                        style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 13))),
+                        style: const TextStyle(color: emerald,
+                          fontWeight: FontWeight.bold, fontSize: 13))),
                       Expanded(flex: 3, child: Text(row.$3,
                         textDirection: ui.TextDirection.rtl,
                         textAlign: TextAlign.right,
-                        style: const TextStyle(color: emerald, fontWeight: FontWeight.w600, fontSize: 14))),
+                        style: TextStyle(color: emerald,
+                          fontWeight: isActive ? FontWeight.bold : FontWeight.w600,
+                          fontSize: 14))),
                     ]),
-                  )).toList(),
+                  );
+                }).toList(),
                 ),
               ),
             const SizedBox(height: 25),
@@ -2139,6 +2421,21 @@ class _MentorHomeState extends State<MentorHome> {
           ),
         ),
         const SizedBox(height: 14),
+        _moreTile(
+          'Notification Settings',
+          'နမားဇ် ၅ ကြိမ် အသိပေးချက် ဖွင့်/ပိတ်',
+          Icons.notifications_none,
+          () {
+            setState(() {
+              showNotificationSettingsFromMore = true;
+              showSettingsFromMore = false;
+              showQiblaFromMore = false;
+              showHijriCalendarFromMore = false;
+              showNamazFromMore = false;
+              showZakatFromMore = false;
+            });
+          },
+        ),
         _moreTile('Settings', 'Arabic font and text size', Icons.settings_outlined, () {
           setState(() { showSettingsFromMore = true; showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; });
         }),
@@ -3426,7 +3723,7 @@ class _MentorHomeState extends State<MentorHome> {
         quranPdfPageOffset = pageOffset;
         quranPdfPageCount = (count - pageOffset).clamp(1, 604).toInt();
         selectedQuranPage = actualPage;
-        quranPdfController = PdfController(document: Future.value(document), initialPage: actualPage + pageOffset);
+        quranPdfController = PdfControllerPinch(document: Future.value(document), initialPage: actualPage + pageOffset);
         quranPdfLoading = false;
       });
     } catch (error) {
@@ -3539,51 +3836,147 @@ class _MentorHomeState extends State<MentorHome> {
         Padding(
           padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
           child: Row(children: [
-            IconButton(onPressed: () {
-              quranPdfController?.dispose();
-              quranPdfController = null;
-              SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-              setState(() => showQuranReader = false);
-            }, icon: const Icon(Icons.arrow_back, color: emerald)),
-            Expanded(child: Text('${_quranEditions[selectedQuranEdition]} • $selectedQuranPage / $quranPdfPageCount', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 14))),
-            IconButton(onPressed: () => setState(() => showQuranControls = false), icon: const Icon(Icons.fullscreen, color: emerald)),
+            IconButton(
+              onPressed: () {
+                quranPdfController?.dispose();
+                quranPdfController = null;
+                SystemChrome.setEnabledSystemUIMode(
+                  SystemUiMode.edgeToEdge,
+                );
+                setState(() => showQuranReader = false);
+              },
+              icon: const Icon(Icons.arrow_back, color: emerald),
+            ),
+            Expanded(
+              child: Text(
+                '${_quranEditions[selectedQuranEdition]} • '
+                '$selectedQuranPage / $quranPdfPageCount',
+                style: const TextStyle(
+                  color: emerald,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                ),
+              ),
+            ),
+            IconButton(
+              onPressed: () => setState(() => showQuranControls = false),
+              icon: const Icon(Icons.fullscreen, color: emerald),
+            ),
           ]),
         ),
-      Expanded(child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => setState(() => showQuranControls = !showQuranControls),
-        child: Container(
-          color: mentorCream,
-          child: quranPdfLoading || controller == null
-              ? const Center(child: CircularProgressIndicator(color: emerald))
-              : PdfView(
-                  key: ValueKey('quran-pdf-$selectedQuranEdition'),
-                  controller: controller,
-                  scrollDirection: Axis.horizontal,
-                  reverse: true,
-                  pageSnapping: true,
-                  physics: const PageScrollPhysics(),
-                  backgroundDecoration: const BoxDecoration(color: mentorCream),
-                  renderer: (page) => page.render(width: page.width * 2.0, height: page.height * 2.0, format: PdfPageImageFormat.jpeg, backgroundColor: '#F4F1E2'),
-                  builders: PdfViewBuilders<DefaultBuilderOptions>(
-                    options: const DefaultBuilderOptions(),
-                    documentLoaderBuilder: (_) => const ColoredBox(color: mentorCream, child: Center(child: CircularProgressIndicator(color: emerald))),
-                    pageLoaderBuilder: (_) => const ColoredBox(color: mentorCream, child: Center(child: CircularProgressIndicator(color: emerald))),
-                    errorBuilder: (_, error) => ColoredBox(color: mentorCream, child: Center(child: Text('Qur’an PDF ဖွင့်မရပါ: $error', style: const TextStyle(color: emerald)))),
+      Expanded(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => setState(
+            () => showQuranControls = !showQuranControls,
+          ),
+          child: Container(
+            color: mentorCream,
+            child: quranPdfLoading || controller == null
+                ? const Center(
+                    child: CircularProgressIndicator(color: emerald),
+                  )
+                : Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: PdfViewPinch(
+                      key: ValueKey('quran-pdf-$selectedQuranEdition'),
+                      controller: controller,
+                      scrollDirection: Axis.horizontal,
+                      padding: 0,
+                      minScale: 1.0,
+                      maxScale: 5.0,
+                      backgroundDecoration: const BoxDecoration(
+                        color: mentorCream,
+                      ),
+                      builders:
+                          PdfViewPinchBuilders<DefaultBuilderOptions>(
+                        options: const DefaultBuilderOptions(),
+                        documentLoaderBuilder: (_) => const ColoredBox(
+                          color: mentorCream,
+                          child: Center(
+                            child: CircularProgressIndicator(color: emerald),
+                          ),
+                        ),
+                        pageLoaderBuilder: (_) => const ColoredBox(
+                          color: mentorCream,
+                          child: Center(
+                            child: CircularProgressIndicator(color: emerald),
+                          ),
+                        ),
+                        errorBuilder: (_, error) => ColoredBox(
+                          color: mentorCream,
+                          child: Center(
+                            child: Text(
+                              'Qur’an PDF ဖွင့်မရပါ: $error',
+                              style: const TextStyle(color: emerald),
+                            ),
+                          ),
+                        ),
+                      ),
+                      onPageChanged: (page) {
+                        final printedPage = (page - quranPdfPageOffset)
+                            .clamp(1, quranPdfPageCount)
+                            .toInt();
+                        if (mounted && printedPage != selectedQuranPage) {
+                          setState(() => selectedQuranPage = printedPage);
+                        }
+                      },
+                      onDocumentError: (error) {
+                        if (mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('Qur’an PDF ဖွင့်မရပါ: $error'),
+                            ),
+                          );
+                        }
+                      },
+                    ),
                   ),
-                  onPageChanged: (page) { final printedPage = (page - quranPdfPageOffset).clamp(1, quranPdfPageCount).toInt(); if (mounted && printedPage != selectedQuranPage) setState(() => selectedQuranPage = printedPage); },
-                  onDocumentError: (error) { if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Qur’an PDF ဖွင့်မရပါ: $error'))); },
-                ),
+          ),
         ),
-      )),
+      ),
       if (showQuranControls && controller != null)
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
           child: Row(children: [
-            IconButton(onPressed: selectedQuranPage < quranPdfPageCount ? () => controller.animateToPage(selectedQuranPage + quranPdfPageOffset + 1, duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_left, color: emerald)),
-            Expanded(child: Center(child: Text('စာမျက်နှာ $selectedQuranPage', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold)))),
-            IconButton(onPressed: selectedQuranPage > 1 ? () => controller.animateToPage(selectedQuranPage + quranPdfPageOffset - 1, duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_right, color: emerald)),
-            FilledButton.icon(onPressed: _saveQuranTilawat, icon: const Icon(Icons.bookmark_add_outlined), label: const Text('သိမ်းမည်')),
+            IconButton(
+              onPressed: selectedQuranPage < quranPdfPageCount
+                  ? () => controller.animateToPage(
+                        pageNumber:
+                            selectedQuranPage + quranPdfPageOffset + 1,
+                        duration: const Duration(milliseconds: 220),
+                        curve: Curves.easeOut,
+                      )
+                  : null,
+              icon: const Icon(Icons.chevron_left, color: emerald),
+            ),
+            Expanded(
+              child: Center(
+                child: Text(
+                  'စာမျက်နှာ $selectedQuranPage',
+                  style: const TextStyle(
+                    color: emerald,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+            IconButton(
+              onPressed: selectedQuranPage > 1
+                  ? () => controller.animateToPage(
+                        pageNumber:
+                            selectedQuranPage + quranPdfPageOffset - 1,
+                        duration: const Duration(milliseconds: 220),
+                        curve: Curves.easeOut,
+                      )
+                  : null,
+              icon: const Icon(Icons.chevron_right, color: emerald),
+            ),
+            FilledButton.icon(
+              onPressed: _saveQuranTilawat,
+              icon: const Icon(Icons.bookmark_add_outlined),
+              label: const Text('သိမ်းမည်'),
+            ),
           ]),
         ),
     ]);
