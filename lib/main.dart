@@ -25,19 +25,23 @@ final FlutterLocalNotificationsPlugin mentorNotifications =
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  tz_data.initializeTimeZones();
-  // MENTOR's initial launch region is Myanmar. Prayer calculations remain
-  // based on the device's current GPS coordinates.
-  tz.setLocalLocation(tz.getLocation('Asia/Yangon'));
 
-  // Show the Flutter application before initializing optional notifications.
-  // A notification plugin/platform error must never prevent the app UI opening.
+  // Start the Flutter UI first. Optional notification/time-zone setup must
+  // never prevent the first frame from being displayed.
   runApp(const MentorApp());
+
+  // Initialize notifications in the background after the UI has started.
   unawaited(_initializeMentorNotifications());
 }
 
 Future<void> _initializeMentorNotifications() async {
   try {
+    tz_data.initializeTimeZones();
+
+    // MENTOR's initial launch region is Myanmar. Prayer calculations remain
+    // based on the device's current GPS coordinates.
+    tz.setLocalLocation(tz.getLocation('Asia/Yangon'));
+
     const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
     const initSettings = InitializationSettings(android: androidInit);
     await mentorNotifications.initialize(initSettings);
@@ -831,9 +835,7 @@ class MentorApp extends StatelessWidget {
       themeMode: ThemeMode.light,
       theme: appTheme,
       darkTheme: appTheme,
-      home: const Scaffold(
-  body: Center(child: Text('MENTOR TEST')),
-),
+      home: const MentorHome(),
     );
   }
 }
@@ -1523,7 +1525,25 @@ class _MentorHomeState extends State<MentorHome> {
       onWillPop: _handleSystemBack,
       child: Scaffold(
       body: SafeArea(top: !(selectedIndex == 3 && showQuranReader), bottom: !(selectedIndex == 3 && showQuranReader),
-                child: homePage(),
+        child: IndexedStack(
+          index: selectedIndex,
+          children: [
+            homePage(),
+            mp3Page(),
+            duaPage(),
+            quranPage(),
+            dailyTasksPage(),
+            showZakatFromMore ? zakatPage() : showQiblaFromMore
+                ? qiblaPage()
+                : showHijriCalendarFromMore
+                    ? hijriCalendarPage()
+                    : showNamazFromMore
+                        ? namazGuidePage()
+                        : showSettingsFromMore
+                            ? settingsPage()
+                            : morePage(),
+          ],
+        ),
       ),
         bottomNavigationBar: (selectedIndex == 3 && showQuranReader && !showQuranControls) ? null : NavigationBar(
         selectedIndex: selectedIndex,
