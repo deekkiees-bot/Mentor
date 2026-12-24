@@ -1521,25 +1521,7 @@ class _MentorHomeState extends State<MentorHome> {
       onWillPop: _handleSystemBack,
       child: Scaffold(
       body: SafeArea(top: !(selectedIndex == 3 && showQuranReader), bottom: !(selectedIndex == 3 && showQuranReader),
-        child: IndexedStack(
-          index: selectedIndex,
-          children: [
-            homePage(),
-            mp3Page(),
-            duaPage(),
-            quranPage(),
-            dailyTasksPage(),
-            showZakatFromMore ? zakatPage() : showQiblaFromMore
-                ? qiblaPage()
-                : showHijriCalendarFromMore
-                    ? hijriCalendarPage()
-                    : showNamazFromMore
-                        ? namazGuidePage()
-                        : showSettingsFromMore
-                            ? settingsPage()
-                            : morePage(),
-          ],
-        ),
+                child: homePage(),
       ),
         bottomNavigationBar: (selectedIndex == 3 && showQuranReader && !showQuranControls) ? null : NavigationBar(
         selectedIndex: selectedIndex,
