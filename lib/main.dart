@@ -3877,7 +3877,7 @@ class _MentorHomeState extends State<MentorHome> {
                     child: CircularProgressIndicator(color: emerald),
                   )
                 : Directionality(
-                    textDirection: TextDirection.rtl,
+                    textDirection: ui.TextDirection.rtl,
                     child: PdfViewPinch(
                       key: ValueKey('quran-pdf-$selectedQuranEdition'),
                       controller: controller,
