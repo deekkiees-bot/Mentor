@@ -848,6 +848,8 @@ class MentorHome extends StatefulWidget {
 }
 
 class _MentorHomeState extends State<MentorHome> {
+  static const MethodChannel _notificationSoundChannel =
+      MethodChannel('com.mentor.mentor/notification_sound');
   Position? position;
   PrayerTimes? prayerTimes;
   DateTime? tomorrowFajr;
@@ -868,7 +870,7 @@ class _MentorHomeState extends State<MentorHome> {
   bool showQuranReader = false;
   bool showQuranControls = false;
   int selectedQuranPage = 1;
-  PdfControllerPinch? quranPdfController;
+  PdfController? quranPdfController;
   int quranPdfPageCount = 604;
   int quranPdfPageOffset = 0;
   static const Map<String, int> _quranPdfOffsets = {
@@ -899,6 +901,9 @@ class _MentorHomeState extends State<MentorHome> {
   bool showZakatFromMore = false;
   bool showNotificationSettingsFromMore = false;
   bool prayerNotificationsEnabled = true;
+  String? notificationSoundUri;
+  String? notificationSoundName;
+  String? notificationSoundChannelId;
 
   static const Map<String, Map<String, List<double>>> myanmarCities = {
     'ကချင်ပြည်နယ်': {
@@ -1010,6 +1015,7 @@ class _MentorHomeState extends State<MentorHome> {
     });
     _loadSavedCityOrGps();
   _loadPrayerNotificationPreferences();
+  _loadNotificationSoundPreference();
     loadTaskData();
     _loadHijriPreferences();
     _loadArabicDisplayPreferences();
@@ -1286,6 +1292,88 @@ class _MentorHomeState extends State<MentorHome> {
     }
   }
 
+
+  Future<void> _loadNotificationSoundPreference() async {
+    final prefs = await SharedPreferences.getInstance();
+    final uri = prefs.getString('mentor_notification_sound_uri');
+    final name = prefs.getString('mentor_notification_sound_name');
+    var channelId =
+        prefs.getString('mentor_notification_sound_channel_id');
+
+    if (uri != null && uri.isNotEmpty &&
+        (channelId == null || channelId.isEmpty)) {
+      channelId =
+          'mentor_prayer_custom_${DateTime.now().microsecondsSinceEpoch}';
+      await prefs.setString(
+        'mentor_notification_sound_channel_id',
+        channelId,
+      );
+    }
+
+    if (!mounted) return;
+    setState(() {
+      notificationSoundUri = uri;
+      notificationSoundName = name;
+      notificationSoundChannelId = channelId;
+    });
+
+    if (prayerNotificationsEnabled && position != null) {
+      await _schedulePrayerNotifications();
+    }
+  }
+
+  Future<void> _selectNotificationSound() async {
+    try {
+      final result = await FilePicker.pickFile(
+        type: FileType.custom,
+        allowedExtensions: ['mp3'],
+      );
+
+      if (result == null || result.path == null) return;
+
+      final uri = await _notificationSoundChannel.invokeMethod<String>(
+        'saveNotificationSound',
+        {'path': result.path!},
+      );
+
+      if (uri == null || uri.isEmpty) {
+        throw Exception('အသံဖိုင် သိမ်းဆည်း၍ မရပါ။');
+      }
+
+      final channelId =
+          'mentor_prayer_custom_${DateTime.now().microsecondsSinceEpoch}';
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('mentor_notification_sound_uri', uri);
+      await prefs.setString('mentor_notification_sound_name', result.name);
+      await prefs.setString(
+        'mentor_notification_sound_channel_id',
+        channelId,
+      );
+
+      if (!mounted) return;
+      setState(() {
+        notificationSoundUri = uri;
+        notificationSoundName = result.name;
+        notificationSoundChannelId = channelId;
+      });
+
+      if (prayerNotificationsEnabled) {
+        await _schedulePrayerNotifications();
+      }
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Notification အသံဖိုင် သိမ်းပြီးပါပြီ။')),
+      );
+    } catch (e) {
+      debugPrint('Notification sound selection failed: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('အသံဖိုင်ရွေးမရပါ: $e')),
+      );
+    }
+  }
+
   Widget notificationSettingsPage() {
     return ListView(
       padding: const EdgeInsets.all(20),
@@ -1330,6 +1418,51 @@ class _MentorHomeState extends State<MentorHome> {
               style: TextStyle(color: emerald),
             ),
             onChanged: _setPrayerNotificationsEnabled,
+          ),
+        ),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: mentorCream,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: gold.withOpacity(.5)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Notification အသံ (MP3)',
+                style: TextStyle(
+                  color: emerald,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                notificationSoundName ?? 'MP3 အသံဖိုင် မရွေးရသေးပါ။',
+                style: const TextStyle(color: emerald, fontSize: 13),
+              ),
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                onPressed: _selectNotificationSound,
+                icon: const Icon(Icons.audio_file),
+                label: Text(
+                  notificationSoundName == null
+                      ? 'MP3 အသံဖိုင် ရွေးရန်'
+                      : 'အခြား MP3 ဖိုင် ပြောင်းရွေးရန်',
+                ),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: emerald,
+                  side: const BorderSide(color: emerald),
+                ),
+              ),
+              const Text(
+                'ရွေးထားသောအသံကို နမားဇ် ၅ ကြိမ်လုံးတွင် အသုံးပြုပါမည်။',
+                style: TextStyle(color: emerald, fontSize: 12),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 12),
@@ -1393,16 +1526,23 @@ class _MentorHomeState extends State<MentorHome> {
             'MENTOR • နမားဇ်အချိန်',
             '${prayerNames[i]} အချိန် ရောက်ပါပြီ။',
             tz.TZDateTime.from(prayerDate, tz.local),
-            const NotificationDetails(
-              android: AndroidNotificationDetails(
-                'mentor_prayer_times',
-                'နမားဇ် အချိန်အသိပေးချက်',
-                channelDescription: 'နေ့စဉ် နမားဇ် ၅ ကြိမ်အတွက် အသိပေးချက်',
-                importance: Importance.high,
-                priority: Priority.high,
-              ),
+            NotificationDetails(
+            android: AndroidNotificationDetails(
+              notificationSoundUri != null &&
+                      notificationSoundUri!.isNotEmpty
+                  ? (notificationSoundChannelId ?? 'mentor_prayer_custom')
+                  : 'mentor_prayer_times',
+              'နမားဇ် အချိန်အသိပေးချက်',
+              channelDescription: 'နေ့စဉ် နမားဇ် ၅ ကြိမ်အတွက် အသိပေးချက်',
+              importance: Importance.high,
+              priority: Priority.high,
+              sound: notificationSoundUri != null &&
+                      notificationSoundUri!.isNotEmpty
+                  ? UriAndroidNotificationSound(notificationSoundUri!)
+                  : null,
             ),
-            androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          ),
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
           );
         }
       }
@@ -3723,7 +3863,7 @@ class _MentorHomeState extends State<MentorHome> {
         quranPdfPageOffset = pageOffset;
         quranPdfPageCount = (count - pageOffset).clamp(1, 604).toInt();
         selectedQuranPage = actualPage;
-        quranPdfController = PdfControllerPinch(document: Future.value(document), initialPage: actualPage + pageOffset);
+        quranPdfController = PdfController(document: Future.value(document), initialPage: actualPage + pageOffset);
         quranPdfLoading = false;
       });
     } catch (error) {
@@ -3859,7 +3999,12 @@ class _MentorHomeState extends State<MentorHome> {
               ),
             ),
             IconButton(
-              onPressed: () => setState(() => showQuranControls = false),
+              onPressed: () {
+                  SystemChrome.setEnabledSystemUIMode(
+                    SystemUiMode.immersiveSticky,
+                  );
+                  setState(() => showQuranControls = false);
+                },
               icon: const Icon(Icons.fullscreen, color: emerald),
             ),
           ]),
@@ -3876,20 +4021,20 @@ class _MentorHomeState extends State<MentorHome> {
                 ? const Center(
                     child: CircularProgressIndicator(color: emerald),
                   )
-                : Directionality(
-                    textDirection: ui.TextDirection.rtl,
-                    child: PdfViewPinch(
+                 : PdfView(
                       key: ValueKey('quran-pdf-$selectedQuranEdition'),
                       controller: controller,
                       scrollDirection: Axis.horizontal,
-                      padding: 0,
-                      minScale: 1.0,
-                      maxScale: 5.0,
-                      backgroundDecoration: const BoxDecoration(
-                        color: mentorCream,
+                      reverse: true,
+                      pageSnapping: true,
+                      physics: const PageScrollPhysics(),
+                      renderer: (page) => page.render(
+                        width: page.width * 2.0,
+                        height: page.height * 2.0,
+                        format: PdfPageImageFormat.jpeg,
+                        backgroundColor: '#F4F1E2',
                       ),
-                      builders:
-                          PdfViewPinchBuilders<DefaultBuilderOptions>(
+                      builders: PdfViewBuilders<DefaultBuilderOptions>(
                         options: const DefaultBuilderOptions(),
                         documentLoaderBuilder: (_) => const ColoredBox(
                           color: mentorCream,
@@ -3931,7 +4076,6 @@ class _MentorHomeState extends State<MentorHome> {
                         }
                       },
                     ),
-                  ),
           ),
         ),
       ),
@@ -3942,8 +4086,7 @@ class _MentorHomeState extends State<MentorHome> {
             IconButton(
               onPressed: selectedQuranPage < quranPdfPageCount
                   ? () => controller.animateToPage(
-                        pageNumber:
-                            selectedQuranPage + quranPdfPageOffset + 1,
+                          selectedQuranPage + quranPdfPageOffset + 1,
                         duration: const Duration(milliseconds: 220),
                         curve: Curves.easeOut,
                       )
@@ -3964,8 +4107,7 @@ class _MentorHomeState extends State<MentorHome> {
             IconButton(
               onPressed: selectedQuranPage > 1
                   ? () => controller.animateToPage(
-                        pageNumber:
-                            selectedQuranPage + quranPdfPageOffset - 1,
+                          selectedQuranPage + quranPdfPageOffset - 1,
                         duration: const Duration(milliseconds: 220),
                         curve: Curves.easeOut,
                       )
