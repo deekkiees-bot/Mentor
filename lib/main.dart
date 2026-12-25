@@ -871,7 +871,7 @@ class _MentorHomeState extends State<MentorHome> {
   bool showQuranControls = false;
   int selectedQuranPage = 1;
   PdfController? quranPdfController;
-  int quranPdfPageCount = 604;
+  int quranPdfPageCount = 616;
   int quranPdfPageOffset = 0;
   static const Map<String, int> _quranPdfOffsets = {
     'quran_1': 0,
@@ -2189,7 +2189,7 @@ class _MentorHomeState extends State<MentorHome> {
     final total = isFriday ? 11 : 10;
     final previousPage = (taskHistory[_yesterdayKey] as Map?)?['hifzPage'] as num?;
     final pagesRead = hifzPage != null
-        ? (hifzPage! - (previousPage?.toInt() ?? 0)).clamp(0, 604)
+        ? (hifzPage! - (previousPage?.toInt() ?? 0)).clamp(0, 616)
         : 0;
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 20, 18, 24),
@@ -3398,7 +3398,7 @@ class _MentorHomeState extends State<MentorHome> {
           onPageChanged: (index) => setState(() => selectedKalimah = index),
           itemBuilder: (context, index) {
             
-            final pageWidth = MediaQuery.of(context).size.width * (index == 4 ? 1.4 : 1.0);
+            final pageWidth = MediaQuery.of(context).size.width - 8;
             return SingleChildScrollView(
               padding: EdgeInsets.fromLTRB(4, 0, 4, index == 4 ? 20 : 10),
               child: SingleChildScrollView(
@@ -3656,48 +3656,138 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   static const List<MapEntry<String, int>> _quranParaStarts = [
-    MapEntry('ပါရာဟ် ၁', 1), MapEntry('ပါရာဟ် ၂', 22), MapEntry('ပါရာဟ် ၃', 42),
-    MapEntry('ပါရာဟ် ၄', 62), MapEntry('ပါရာဟ် ၅', 82), MapEntry('ပါရာဟ် ၆', 102),
-    MapEntry('ပါရာဟ် ၇', 121), MapEntry('ပါရာဟ် ၈', 142), MapEntry('ပါရာဟ် ၉', 162),
-    MapEntry('ပါရာဟ် ၁၀', 182), MapEntry('ပါရာဟ် ၁၁', 201), MapEntry('ပါရာဟ် ၁၂', 222),
-    MapEntry('ပါရာဟ် ၁၃', 242), MapEntry('ပါရာဟ် ၁၄', 262), MapEntry('ပါရာဟ် ၁၅', 282),
-    MapEntry('ပါရာဟ် ၁၆', 302), MapEntry('ပါရာဟ် ၁၇', 322), MapEntry('ပါရာဟ် ၁၈', 342),
-    MapEntry('ပါရာဟ် ၁၉', 362), MapEntry('ပါရာဟ် ၂၀', 382), MapEntry('ပါရာဟ် ၂၁', 402),
-    MapEntry('ပါရာဟ် ၂၂', 422), MapEntry('ပါရာဟ် ၂၃', 442), MapEntry('ပါရာဟ် ၂၄', 462),
-    MapEntry('ပါရာဟ် ၂၅', 482), MapEntry('ပါရာဟ် ၂၆', 502), MapEntry('ပါရာဟ် ၂၇', 522),
-    MapEntry('ပါရာဟ် ၂၈', 542), MapEntry('ပါရာဟ် ၂၉', 562), MapEntry('ပါရာဟ် ၃၀', 582),
+    MapEntry('ပါရာဟ် ၁', 3), MapEntry('ပါရာဟ် ၂', 23),
+    MapEntry('ပါရာဟ် ၃', 43), MapEntry('ပါရာဟ် ၄', 63),
+    MapEntry('ပါရာဟ် ၅', 83), MapEntry('ပါရာဟ် ၆', 103),
+    MapEntry('ပါရာဟ် ၇', 123), MapEntry('ပါရာဟ် ၈', 143),
+    MapEntry('ပါရာဟ် ၉', 163), MapEntry('ပါရာဟ် ၁၀', 183),
+    MapEntry('ပါရာဟ် ၁၁', 203), MapEntry('ပါရာဟ် ၁၂', 223),
+    MapEntry('ပါရာဟ် ၁၃', 243), MapEntry('ပါရာဟ် ၁၄', 263),
+    MapEntry('ပါရာဟ် ၁၅', 283), MapEntry('ပါရာဟ် ၁၆', 303),
+    MapEntry('ပါရာဟ် ၁၇', 323), MapEntry('ပါရာဟ် ၁၈', 343),
+    MapEntry('ပါရာဟ် ၁၉', 363), MapEntry('ပါရာဟ် ၂၀', 383),
+    MapEntry('ပါရာဟ် ၂၁', 403), MapEntry('ပါရာဟ် ၂၂', 423),
+    MapEntry('ပါရာဟ် ၂၃', 443), MapEntry('ပါရာဟ် ၂၄', 463),
+    MapEntry('ပါရာဟ် ၂၅', 483), MapEntry('ပါရာဟ် ၂၆', 503),
+    MapEntry('ပါရာဟ် ၂၇', 523), MapEntry('ပါရာဟ် ၂၈', 543),
+    MapEntry('ပါရာဟ် ၂၉', 563), MapEntry('ပါရာဟ် ၃၀', 587),
   ];
 
   static const List<MapEntry<String, int>> _quranSurahStarts = [
-    MapEntry('1. Al-Fatihah', 1), MapEntry('2. Al-Baqarah', 2), MapEntry('3. Aal-Imran', 50), MapEntry('4. An-Nisa', 77),
-    MapEntry('5. Al-Maidah', 106), MapEntry('6. Al-Anam', 128), MapEntry('7. Al-Araf', 151), MapEntry('8. Al-Anfal', 177),
-    MapEntry('9. At-Tawbah', 187), MapEntry('10. Yunus', 208), MapEntry('11. Hud', 221), MapEntry('12. Yusuf', 235),
-    MapEntry('13. Ar-Rad', 249), MapEntry('14. Ibrahim', 255), MapEntry('15. Al-Hijr', 262), MapEntry('16. An-Nahl', 267),
-    MapEntry('17. Al-Isra', 282), MapEntry('18. Al-Kahf', 293), MapEntry('19. Maryam', 305), MapEntry('20. Ta-Ha', 312),
-    MapEntry('21. Al-Anbiya', 322), MapEntry('22. Al-Hajj', 332), MapEntry('23. Al-Muminun', 342), MapEntry('24. An-Nur', 350),
-    MapEntry('25. Al-Furqan', 359), MapEntry('26. Ash-Shuara', 367), MapEntry('27. An-Naml', 377), MapEntry('28. Al-Qasas', 385),
-    MapEntry('29. Al-Ankabut', 396), MapEntry('30. Ar-Rum', 404), MapEntry('31. Luqman', 411), MapEntry('32. As-Sajdah', 415),
-    MapEntry('33. Al-Ahzab', 418), MapEntry('34. Saba', 428), MapEntry('35. Fatir', 434), MapEntry('36. Ya-Sin', 440),
-    MapEntry('37. As-Saffat', 446), MapEntry('38. Sad', 453), MapEntry('39. Az-Zumar', 458), MapEntry('40. Ghafir', 467),
-    MapEntry('41. Fussilat', 477), MapEntry('42. Ash-Shura', 483), MapEntry('43. Az-Zukhruf', 489), MapEntry('44. Ad-Dukhan', 496),
-    MapEntry('45. Al-Jathiyah', 499), MapEntry('46. Al-Ahqaf', 502), MapEntry('47. Muhammad', 507), MapEntry('48. Al-Fath', 511),
-    MapEntry('49. Al-Hujurat', 515), MapEntry('50. Qaf', 518), MapEntry('51. Adh-Dhariyat', 520), MapEntry('52. At-Tur', 523),
-    MapEntry('53. An-Najm', 526), MapEntry('54. Al-Qamar', 528), MapEntry('55. Ar-Rahman', 531), MapEntry('56. Al-Waqiah', 534),
-    MapEntry('57. Al-Hadid', 537), MapEntry('58. Al-Mujadilah', 542), MapEntry('59. Al-Hashr', 545), MapEntry('60. Al-Mumtahanah', 549),
-    MapEntry('61. As-Saff', 551), MapEntry('62. Al-Jumuah', 553), MapEntry('63. Al-Munafiqun', 554), MapEntry('64. At-Taghabun', 556),
-    MapEntry('65. At-Talaq', 558), MapEntry('66. At-Tahrim', 560), MapEntry('67. Al-Mulk', 562), MapEntry('68. Al-Qalam', 564),
-    MapEntry('69. Al-Haqqah', 566), MapEntry('70. Al-Maarij', 568), MapEntry('71. Nuh', 570), MapEntry('72. Al-Jinn', 572),
-    MapEntry('73. Al-Muzzammil', 574), MapEntry('74. Al-Muddaththir', 575), MapEntry('75. Al-Qiyamah', 577), MapEntry('76. Al-Insan', 578),
-    MapEntry('77. Al-Mursalat', 580), MapEntry('78. An-Naba', 582), MapEntry('79. An-Naziat', 583), MapEntry('80. Abasa', 585),
-    MapEntry('81. At-Takwir', 586), MapEntry('82. Al-Infitar', 587), MapEntry('83. Al-Mutaffifin', 587), MapEntry('84. Al-Inshiqaq', 589),
-    MapEntry('85. Al-Buruj', 590), MapEntry('86. At-Tariq', 591), MapEntry('87. Al-Ala', 591), MapEntry('88. Al-Ghashiyah', 592),
-    MapEntry('89. Al-Fajr', 593), MapEntry('90. Al-Balad', 594), MapEntry('91. Ash-Shams', 595), MapEntry('92. Al-Layl', 595),
-    MapEntry('93. Ad-Duha', 596), MapEntry('94. Ash-Sharh', 596), MapEntry('95. At-Tin', 597), MapEntry('96. Al-Alaq', 597),
-    MapEntry('97. Al-Qadr', 598), MapEntry('98. Al-Bayyinah', 598), MapEntry('99. Az-Zalzalah', 599), MapEntry('100. Al-Adiyat', 599),
-    MapEntry('101. Al-Qariah', 600), MapEntry('102. At-Takathur', 600), MapEntry('103. Al-Asr', 601), MapEntry('104. Al-Humazah', 601),
-    MapEntry('105. Al-Fil', 601), MapEntry('106. Quraysh', 602), MapEntry('107. Al-Maun', 602), MapEntry('108. Al-Kawthar', 602),
-    MapEntry('109. Al-Kafirun', 603), MapEntry('110. An-Nasr', 603), MapEntry('111. Al-Masad', 603), MapEntry('112. Al-Ikhlas', 604),
-    MapEntry('113. Al-Falaq', 604), MapEntry('114. An-Nas', 604),
+    MapEntry('1. Al-Fatihah', 2),
+    MapEntry('2. Al-Baqarah', 3),
+    MapEntry('3. Aal-Imran', 51),
+    MapEntry('4. An-Nisa', 78),
+    MapEntry('5. Al-Maidah', 107),
+    MapEntry('6. Al-Anam', 129),
+    MapEntry('7. Al-Araf', 152),
+    MapEntry('8. Al-Anfal', 178),
+    MapEntry('9. At-Tawbah', 188),
+    MapEntry('10. Yunus', 209),
+    MapEntry('11. Hud', 222),
+    MapEntry('12. Yusuf', 236),
+    MapEntry('13. Ar-Rad', 250),
+    MapEntry('14. Ibrahim', 256),
+    MapEntry('15. Al-Hijr', 262),
+    MapEntry('16. An-Nahl', 268),
+    MapEntry('17. Al-Isra', 283),
+    MapEntry('18. Al-Kahf', 294),
+    MapEntry('19. Maryam', 306),
+    MapEntry('20. Ta-Ha', 313),
+    MapEntry('21. Al-Anbiya', 323),
+    MapEntry('22. Al-Hajj', 332),
+    MapEntry('23. Al-Muminun', 343),
+    MapEntry('24. An-Nur', 351),
+    MapEntry('25. Al-Furqan', 360),
+    MapEntry('26. Ash-Shuara', 367),
+    MapEntry('27. An-Naml', 377),
+    MapEntry('28. Al-Qasas', 386),
+    MapEntry('29. Al-Ankabut', 397),
+    MapEntry('30. Ar-Rum', 405),
+    MapEntry('31. Luqman', 412),
+    MapEntry('32. As-Sajdah', 416),
+    MapEntry('33. Al-Ahzab', 419),
+    MapEntry('34. Saba', 429),
+    MapEntry('35. Fatir', 435),
+    MapEntry('36. Ya-Sin', 441),
+    MapEntry('37. As-Saffat', 446),
+    MapEntry('38. Sad', 453),
+    MapEntry('39. Az-Zumar', 459),
+    MapEntry('40. Ghafir', 468),
+    MapEntry('41. Fussilat', 478),
+    MapEntry('42. Ash-Shura', 484),
+    MapEntry('43. Az-Zukhruf', 490),
+    MapEntry('44. Ad-Dukhan', 496),
+    MapEntry('45. Al-Jathiyah', 499),
+    MapEntry('46. Al-Ahqaf', 503),
+    MapEntry('47. Muhammad', 507),
+    MapEntry('48. Al-Fath', 512),
+    MapEntry('49. Al-Hujurat', 516),
+    MapEntry('50. Qaf', 519),
+    MapEntry('51. Adh-Dhariyat', 521),
+    MapEntry('52. At-Tur', 524),
+    MapEntry('53. An-Najm', 527),
+    MapEntry('54. Al-Qamar', 529),
+    MapEntry('55. Ar-Rahman', 532),
+    MapEntry('56. Al-Waqiah', 535),
+    MapEntry('57. Al-Hadid', 538),
+    MapEntry('58. Al-Mujadilah', 543),
+    MapEntry('59. Al-Hashr', 546),
+    MapEntry('60. Al-Mumtahanah', 550),
+    MapEntry('61. As-Saff', 552),
+    MapEntry('62. Al-Jumuah', 554),
+    MapEntry('63. Al-Munafiqun', 555),
+    MapEntry('64. At-Taghabun', 557),
+    MapEntry('65. At-Talaq', 559),
+    MapEntry('66. At-Tahrim', 561),
+    MapEntry('67. Al-Mulk', 563),
+    MapEntry('68. Al-Qalam', 565),
+    MapEntry('69. Al-Haqqah', 568),
+    MapEntry('70. Al-Maarij', 570),
+    MapEntry('71. Nuh', 572),
+    MapEntry('72. Al-Jinn', 574),
+    MapEntry('73. Al-Muzzammil', 577),
+    MapEntry('74. Al-Muddaththir', 579),
+    MapEntry('75. Al-Qiyamah', 581),
+    MapEntry('76. Al-Insan', 583),
+    MapEntry('77. Al-Mursalat', 585),
+    MapEntry('78. An-Naba', 587),
+    MapEntry('79. An-Naziat', 588),
+    MapEntry('80. Abasa', 590),
+    MapEntry('81. At-Takwir', 591),
+    MapEntry('82. Al-Infitar', 592),
+    MapEntry('83. Al-Mutaffifin', 593),
+    MapEntry('84. Al-Inshiqaq', 595),
+    MapEntry('85. Al-Buruj', 596),
+    MapEntry('86. At-Tariq', 597),
+    MapEntry('87. Al-Ala', 598),
+    MapEntry('88. Al-Ghashiyah', 598),
+    MapEntry('89. Al-Fajr', 599),
+    MapEntry('90. Al-Balad', 601),
+    MapEntry('91. Ash-Shams', 601),
+    MapEntry('92. Al-Layl', 602),
+    MapEntry('93. Ad-Duha', 603),
+    MapEntry('94. Ash-Sharh', 603),
+    MapEntry('95. At-Tin', 604),
+    MapEntry('96. Al-Alaq', 604),
+    MapEntry('97. Al-Qadr', 605),
+    MapEntry('98. Al-Bayyinah', 605),
+    MapEntry('99. Az-Zalzalah', 606),
+    MapEntry('100. Al-Adiyat', 606),
+    MapEntry('101. Al-Qariah', 607),
+    MapEntry('102. At-Takathur', 607),
+    MapEntry('103. Al-Asr', 608),
+    MapEntry('104. Al-Humazah', 608),
+    MapEntry('105. Al-Fil', 608),
+    MapEntry('106. Quraysh', 609),
+    MapEntry('107. Al-Maun', 609),
+    MapEntry('108. Al-Kawthar', 609),
+    MapEntry('109. Al-Kafirun', 609),
+    MapEntry('110. An-Nasr', 610),
+    MapEntry('111. Al-Masad', 610),
+    MapEntry('112. Al-Ikhlas', 610),
+    MapEntry('113. Al-Falaq', 611),
+    MapEntry('114. An-Nas', 611),
   ];
 
   int get _lastSavedQuranPage {
@@ -3705,7 +3795,7 @@ class _MentorHomeState extends State<MentorHome> {
       ..sort((a, b) => b.key.compareTo(a.key));
     for (final entry in entries) {
       final value = (entry.value as Map?)?['hifzPage'];
-      if (value is num && value.toInt() >= 1 && value.toInt() <= 604) {
+      if (value is num && value.toInt() >= 1 && value.toInt() <= 616) {
         return value.toInt();
       }
     }
@@ -3723,7 +3813,10 @@ class _MentorHomeState extends State<MentorHome> {
 
   Future<void> _loadQuranPdfPreferences() async {
     final prefs = await SharedPreferences.getInstance();
-    final edition = prefs.getString('mentor_quran_pdf_edition') ?? 'quran_1';
+    var edition = prefs.getString('mentor_quran_pdf_edition') ?? 'quran_1';
+    const defaultPdfVersion = 'indopak_15line_616_v1';
+    final refreshDefaultPdf =
+        prefs.getString('mentor_quran_default_version') != defaultPdfVersion;
     final paths = <String, String>{};
     final directory = await getApplicationDocumentsDirectory();
     final quranDirectory = Directory('${directory.path}/quran_pdfs');
@@ -3732,7 +3825,9 @@ class _MentorHomeState extends State<MentorHome> {
     }
     for (final key in _quranEditions.keys) {
       final savedPath = prefs.getString('mentor_quran_pdf_$key');
-      if (savedPath != null && savedPath.isNotEmpty &&
+      if (!(key == 'quran_1' && refreshDefaultPdf) &&
+          savedPath != null &&
+          savedPath.isNotEmpty &&
           await File(savedPath).exists()) {
         paths[key] = savedPath;
         continue;
@@ -3751,6 +3846,11 @@ class _MentorHomeState extends State<MentorHome> {
       } catch (e) {
         debugPrint('Bundled Quran PDF unavailable ($key): $e');
       }
+    }
+    if (refreshDefaultPdf && paths.containsKey('quran_1')) {
+      await prefs.setString('mentor_quran_default_version', defaultPdfVersion);
+      edition = 'quran_1';
+      await prefs.setString('mentor_quran_pdf_edition', edition);
     }
     if (!mounted) return;
     setState(() {
@@ -3846,7 +3946,7 @@ class _MentorHomeState extends State<MentorHome> {
       setState(() { selectedIndex = 5; showSettingsFromMore = true; });
       return;
     }
-    final safePage = page.clamp(1, 604).toInt();
+    final safePage = page.clamp(1, 616).toInt();
     final pageOffset = _quranPdfOffsets[selectedQuranEdition] ?? 0;
     quranPdfController?.dispose();
     setState(() {
@@ -3859,10 +3959,11 @@ class _MentorHomeState extends State<MentorHome> {
       final document = await PdfDocument.openFile(path);
       if (!mounted) { await document.close(); return; }
       final count = document.pagesCount;
-      final actualPage = safePage.clamp(1, (count - pageOffset).clamp(1, 604)).toInt();
+      final availablePages = (count - pageOffset).clamp(1, count).toInt();
+      final actualPage = safePage.clamp(1, availablePages).toInt();
       setState(() {
         quranPdfPageOffset = pageOffset;
-        quranPdfPageCount = (count - pageOffset).clamp(1, 604).toInt();
+        quranPdfPageCount = availablePages;
         selectedQuranPage = actualPage;
         quranPdfController = PdfController(document: Future.value(document), initialPage: actualPage + pageOffset);
         quranPdfLoading = false;
@@ -3934,14 +4035,14 @@ class _MentorHomeState extends State<MentorHome> {
             prefixIcon: const Icon(Icons.search),
             suffixIcon: IconButton(icon: const Icon(Icons.arrow_forward), onPressed: () {
               final page = _parseQuranPage(quranPageSearchController.text);
-              if (page == null || page < 1 || page > 604) {
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('စာမျက်နှာ ၁ မှ ၆၀၄ အတွင်း ထည့်ပါ။')));
+              if (page == null || page < 1 || page > 616) {
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('စာမျက်နှာ ၁ မှ ၆၁၆ အတွင်း ထည့်ပါ။')));
               } else { _openQuranPage(page); }
             }),
           ),
           onSubmitted: (value) {
             final page = _parseQuranPage(value);
-            if (page != null && page >= 1 && page <= 604) _openQuranPage(page);
+            if (page != null && page >= 1 && page <= 616) _openQuranPage(page);
           },
         ),
         const SizedBox(height: 14),
