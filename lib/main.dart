@@ -1514,7 +1514,7 @@ class _MentorHomeState extends State<MentorHome> {
           times.fajr,
           times.dhuhr,
           times.asr,
-          times.maghrib,
+          times.maghrib.add(const Duration(minutes: 3)),
           times.isha,
         ];
         for (var i = 0; i < prayerDates.length; i++) {
@@ -1829,12 +1829,13 @@ class _MentorHomeState extends State<MentorHome> {
 
   List<MapEntry<String, DateTime>> get prayerList {
     if (prayerTimes == null) return [];
+    final maghrib = prayerTimes!.maghrib.add(const Duration(minutes: 3));
     return [
       MapEntry('Fajr', prayerTimes!.fajr),
       MapEntry('Sunrise', prayerTimes!.sunrise),
       MapEntry('Dhuhr', prayerTimes!.dhuhr),
       MapEntry('Asr', prayerTimes!.asr),
-      MapEntry('Maghrib', prayerTimes!.maghrib),
+      MapEntry('Maghrib', maghrib),
       MapEntry('Isha', prayerTimes!.isha),
     ];
   }
@@ -1856,9 +1857,10 @@ class _MentorHomeState extends State<MentorHome> {
       ];
     }
     final fajrTomorrow = tomorrowFajr;
+    final maghrib = times.maghrib.add(const Duration(minutes: 3));
     final nightEnd = fajrTomorrow ?? times.fajr.add(const Duration(days: 1));
-    final nightDuration = nightEnd.difference(times.maghrib);
-    final tahajjudStart = times.maghrib.add(Duration(seconds: (nightDuration.inSeconds * 2 / 3).round()));
+    final nightDuration = nightEnd.difference(maghrib);
+    final tahajjudStart = maghrib.add(Duration(seconds: (nightDuration.inSeconds * 2 / 3).round()));
     return [
       ('စဲဟ်ရီ', times.fajr.subtract(const Duration(minutes: 10)), 'السحور'),
       ('ဖဂျရ်', times.fajr, 'الفجر'),
@@ -1867,7 +1869,7 @@ class _MentorHomeState extends State<MentorHome> {
       ('ဇိုဟိုရ်', times.dhuhr, 'الظهر'),
       ('အဆွရ်', times.asr, 'العصر'),
       ('နေဝင်', times.maghrib, 'الغروب'),
-      ('မဂ်ရိဗ်', times.maghrib, 'المغرب'),
+      ('မဂ်ရိဗ်', maghrib, 'المغرب'),
       ('အိရှာ', times.isha, 'العشاء'),
       ('သဟဂ်ျဂျွတ်', tahajjudStart, 'التهجد'),
     ];
@@ -1876,6 +1878,7 @@ class _MentorHomeState extends State<MentorHome> {
   MapEntry<String, DateTime>? get activePrayerWindow {
     final times = prayerTimes;
     if (times == null) return null;
+    final maghrib = times.maghrib.add(const Duration(minutes: 3));
 
     // Isha remains the current prayer window after midnight until today's Fajr.
     if (yesterdayIsha != null &&
@@ -1888,10 +1891,10 @@ class _MentorHomeState extends State<MentorHome> {
     if (!now.isBefore(times.dhuhr) && now.isBefore(times.asr)) {
       return MapEntry('Dhuhr', times.asr);
     }
-    if (!now.isBefore(times.asr) && now.isBefore(times.maghrib)) {
-      return MapEntry('Asr', times.maghrib);
+    if (!now.isBefore(times.asr) && now.isBefore(maghrib)) {
+      return MapEntry('Asr', maghrib);
     }
-    if (!now.isBefore(times.maghrib) && now.isBefore(times.isha)) {
+    if (!now.isBefore(maghrib) && now.isBefore(times.isha)) {
       return MapEntry('Maghrib', times.isha);
     }
     if (!now.isBefore(times.isha) && tomorrowFajr != null && now.isBefore(tomorrowFajr!)) {
@@ -1903,11 +1906,12 @@ class _MentorHomeState extends State<MentorHome> {
   MapEntry<String, DateTime>? get nextPrayer {
     final times = prayerTimes;
     if (times == null) return null;
+    final maghrib = times.maghrib.add(const Duration(minutes: 3));
     final candidates = <MapEntry<String, DateTime>>[
       MapEntry('Fajr', times.fajr),
       MapEntry('Dhuhr', times.dhuhr),
       MapEntry('Asr', times.asr),
-      MapEntry('Maghrib', times.maghrib),
+      MapEntry('Maghrib', maghrib),
       MapEntry('Isha', times.isha),
       if (tomorrowFajr != null) MapEntry('Fajr', tomorrowFajr!),
     ];
@@ -2087,7 +2091,8 @@ class _MentorHomeState extends State<MentorHome> {
     switch (key) {
       case 'Fajr': return prayerTimes!.sunrise;
       case 'Dhuhr': return prayerTimes!.asr;
-      case 'Asr': return prayerTimes!.maghrib;
+      case 'Jumuah': return prayerTimes!.asr;
+      case 'Asr': return prayerTimes!.maghrib.add(const Duration(minutes: 3));
       case 'Maghrib': return prayerTimes!.isha;
       case 'Isha': return DateTime(now.year, now.month, now.day, 23, 59, 59);
     }
@@ -2097,7 +2102,7 @@ class _MentorHomeState extends State<MentorHome> {
   void updateAutomaticTaskStatuses() {
     if (!tasksLoaded) return;
     bool changed = false;
-    for (final name in ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']) {
+    for (final name in ['Fajr', if (now.weekday == DateTime.friday) 'Jumuah' else 'Dhuhr', 'Asr', 'Maghrib', 'Isha']) {
       if (taskData[name] == null) {
         final deadline = _prayerDeadline(name);
         if (deadline != null && now.isAfter(deadline)) {
@@ -2179,7 +2184,7 @@ class _MentorHomeState extends State<MentorHome> {
   Widget dailyTasksPage() {
     if (!tasksLoaded) return const Center(child: CircularProgressIndicator());
     final isFriday = now.weekday == DateTime.friday;
-    final completed = ['Fajr','Dhuhr','Asr','Maghrib','Isha','Yaseen','Waqiah','Mulk','Muntakhab','Hikayat', if (isFriday) 'Kahf']
+    final completed = ['Fajr', if (isFriday) 'Jumuah' else 'Dhuhr', 'Asr','Maghrib','Isha','Yaseen','Waqiah','Mulk','Muntakhab','Hikayat', if (isFriday) 'Kahf']
         .where((k) => taskData[k] == true).length;
     final total = isFriday ? 11 : 10;
     final previousPage = (taskHistory[_yesterdayKey] as Map?)?['hifzPage'] as num?;
@@ -2211,7 +2216,7 @@ class _MentorHomeState extends State<MentorHome> {
           icon: Icons.access_time,
           child: Column(children: [
             _taskCheckRow('Fajr', 'Fajr', subtitle: 'ဖဂျရ်'),
-            _taskCheckRow('Dhuhr', 'Dhuhr', subtitle: 'ဇုဟ်ရ်'),
+            if (isFriday) _taskCheckRow('Jumu‘ah', 'Jumuah', subtitle: 'ဂျူမုအဟ်') else _taskCheckRow('Dhuhr', 'Dhuhr', subtitle: 'ဇုဟ်ရ်'),
             _taskCheckRow('Asr', 'Asr', subtitle: 'အဆ်ရ်'),
             _taskCheckRow('Maghrib', 'Maghrib', subtitle: 'မဂ်ရိဗ်'),
             _taskCheckRow('Isha', 'Isha', subtitle: 'အိရှာ'),
@@ -2244,11 +2249,7 @@ class _MentorHomeState extends State<MentorHome> {
             _taskCheckRow('Surah Yaseen', 'Yaseen'),
             _taskCheckRow('Surah Waqiah', 'Waqiah'),
             _taskCheckRow('Surah Mulk', 'Mulk'),
-            if (isFriday) _taskCheckRow('Surah Al-Kahf', 'Kahf', subtitle: 'သောကြာနေ့သာ'),
-            if (!isFriday) const Align(
-              alignment: Alignment.centerLeft,
-              child: Text('Surah Al-Kahf ကို သောကြာနေ့တွင်သာ ပြသပါမည်။', style: TextStyle(color: const Color(0xFF55745F), fontSize: 12)),
-            ),
+            if (isFriday) _taskCheckRow('Surah Al-Kahf', 'Kahf'),
           ]),
         ),
         _taskCard(
@@ -2688,14 +2689,14 @@ class _MentorHomeState extends State<MentorHome> {
               return Container(
                 margin: const EdgeInsets.all(3),
                 decoration: BoxDecoration(
-                  color: isToday ? mentorCream : mentorCream,
+                  color: isToday ? emerald : mentorCream,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: isToday ? mentorCream : const Color(0xFFD6DCCB)),
+                  border: Border.all(color: isToday ? const Color(0xFFD4AF37) : const Color(0xFFD6DCCB), width: isToday ? 2 : 1),
                 ),
                 alignment: Alignment.center,
                 child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Text('${h.hDay}', style: TextStyle(color: isToday ? emerald : emerald, fontWeight: FontWeight.bold, fontSize: 15)),
-                  Text('${date.day}', style: TextStyle(color: isToday ? emerald : const Color(0xFF55745F), fontSize: 9)),
+                  Text('${h.hDay}', style: TextStyle(color: isToday ? mentorCream : emerald, fontWeight: FontWeight.bold, fontSize: 15)),
+                  Text('${date.day}', style: TextStyle(color: isToday ? const Color(0xFFFFD98A) : const Color(0xFF55745F), fontSize: 9, fontWeight: isToday ? FontWeight.bold : FontWeight.normal)),
                 ]),
               );
             },
