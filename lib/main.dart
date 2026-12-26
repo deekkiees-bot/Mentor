@@ -1731,6 +1731,32 @@ class _MentorHomeState extends State<MentorHome> {
     );
   }
 
+  Future<String> _ensurePrayerNotificationChannel() async {
+    final uri = notificationSoundUri;
+    final hasCustomSound = uri != null && uri.isNotEmpty;
+    final channelId = hasCustomSound
+        ? (notificationSoundChannelId ?? 'mentor_prayer_custom')
+        : 'mentor_prayer_times';
+
+    final android = mentorNotifications.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+
+    await android?.createNotificationChannel(
+      AndroidNotificationChannel(
+        channelId,
+        'နမားဇ် အချိန်အသိပေးချက်',
+        description: 'နေ့စဉ် နမားဇ် ၅ ကြိမ်အတွက် အသိပေးချက်',
+        importance: Importance.high,
+        playSound: true,
+        sound: hasCustomSound
+            ? UriAndroidNotificationSound(uri)
+            : null,
+      ),
+    );
+
+    return channelId;
+  }
+
   Future<void> _sendTestNotification() async {
     try {
       final android = mentorNotifications.resolvePlatformSpecificImplementation<
@@ -1746,19 +1772,24 @@ class _MentorHomeState extends State<MentorHome> {
         return;
       }
 
+      final channelId = await _ensurePrayerNotificationChannel();
+
       await mentorNotifications.show(
         999999,
         'MENTOR • Test Notification',
         'အသိပေးချက် စမ်းသပ်မှု အောင်မြင်ပါသည်။',
-        const NotificationDetails(
+        NotificationDetails(
           android: AndroidNotificationDetails(
-            'mentor_notification_test',
-            'MENTOR Test Notification',
-            channelDescription: 'Notification စမ်းသပ်ရန်',
+            channelId,
+            'နမားဇ် အချိန်အသိပေးချက်',
+            channelDescription: 'နေ့စဉ် နမားဇ် ၅ ကြိမ်အတွက် အသိပေးချက်',
             icon: 'ic_notification',
             importance: Importance.max,
             priority: Priority.max,
-            playSound: true,
+            sound: notificationSoundUri != null &&
+                    notificationSoundUri!.isNotEmpty
+                ? UriAndroidNotificationSound(notificationSoundUri!)
+                : null,
           ),
         ),
       );
@@ -1787,6 +1818,7 @@ class _MentorHomeState extends State<MentorHome> {
       final android = mentorNotifications.resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin>();
       await android?.requestNotificationsPermission();
+      final channelId = await _ensurePrayerNotificationChannel();
 
       // Refresh the next 14 days whenever prayer times are recalculated.
       // Inexact alarms avoid requiring the special exact-alarm permission.
@@ -1830,10 +1862,7 @@ class _MentorHomeState extends State<MentorHome> {
             tz.TZDateTime.from(prayerDate, tz.local),
             NotificationDetails(
             android: AndroidNotificationDetails(
-              notificationSoundUri != null &&
-                      notificationSoundUri!.isNotEmpty
-                  ? (notificationSoundChannelId ?? 'mentor_prayer_custom')
-                  : 'mentor_prayer_times',
+              channelId,
               'နမားဇ် အချိန်အသိပေးချက်',
               channelDescription: 'နေ့စဉ် နမားဇ် ၅ ကြိမ်အတွက် အသိပေးချက်',
               icon: 'ic_notification',
