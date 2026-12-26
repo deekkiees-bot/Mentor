@@ -1225,6 +1225,7 @@ class _MentorHomeState extends State<MentorHome> {
   bool showDuaSearch = false;
   final TextEditingController duaSearchController = TextEditingController();
   int hijriMonthOffset = 0;
+  DateTime? selectedHijriCalendarDate;
   bool zakatHawlCompleted = false;
   bool zakatCalculated = false;
   final TextEditingController zakatNisabController = TextEditingController(text: '7500000');
@@ -2359,6 +2360,52 @@ class _MentorHomeState extends State<MentorHome> {
   HijriCalendar _hijriFor(DateTime date) =>
       HijriCalendar.fromDate(date.add(Duration(days: hijriAdjustmentDays)));
 
+  HijriCalendar _currentHijriForNow() {
+    final today = DateTime(now.year, now.month, now.day);
+    final maghrib = prayerTimes?.maghrib;
+    final afterMaghrib = maghrib != null &&
+        DateUtils.isSameDay(maghrib, now) &&
+        !now.isBefore(maghrib);
+    return _hijriFor(
+      afterMaghrib ? today.add(const Duration(days: 1)) : today,
+    );
+  }
+
+  HijriCalendar _hijriForCalendarDate(DateTime date) =>
+      DateUtils.isSameDay(date, now)
+          ? _currentHijriForNow()
+          : _hijriFor(date);
+
+  String? _islamicEventLabel(HijriCalendar h) {
+    if (h.hMonth == 1 && h.hDay == 1) return 'အစ္စလာမ်နှစ်သစ်ကူး';
+    if (h.hMonth == 1 && h.hDay == 10) return 'အာရှုရာဟ်နေ့';
+    if (h.hMonth == 7 && h.hDay == 27) return 'မေ့ရာဂျ်ည';
+    if (h.hMonth == 8 && h.hDay == 15) return 'ရှာဗေဗရာအသ်';
+    if (h.hMonth == 10 && h.hDay == 1) return 'အီးဒွလ်ဖိသိရ်';
+    if (h.hMonth == 12 && h.hDay == 9) return 'အာရဖသ်';
+    if (h.hMonth == 12 && h.hDay == 10) return 'အီးဒွလ်အဒ်ွဟာ';
+    return null;
+  }
+
+  bool _isRamadanOddNight(HijriCalendar h) =>
+      h.hMonth == 9 &&
+      h.hDay >= 21 &&
+      h.hDay <= 29 &&
+      h.hDay.isOdd;
+
+  String? _islamicDateMarker(HijriCalendar h) {
+    if (_isRamadanOddNight(h)) return '✓';
+    if (_islamicEventLabel(h) != null) return '⭐';
+    return null;
+  }
+
+  String? _islamicDateDescription(HijriCalendar h) {
+    if (_isRamadanOddNight(h)) {
+      return 'ရမ်ဇာန် ${h.hDay} ရက်ည — လိုက်လသွလ်ကဒရ်ကို ရှာဖွေသောည';
+    }
+    return _islamicEventLabel(h);
+  }
+
   String get _todayKey => DateFormat('yyyy-MM-dd').format(now);
   String get _yesterdayKey => DateFormat('yyyy-MM-dd').format(now.subtract(const Duration(days: 1)));
 
@@ -2717,7 +2764,7 @@ class _MentorHomeState extends State<MentorHome> {
                       style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 13)),
                   ),
                   Expanded(
-                    child: Text('${_hijriFor(now).toFormat("dd MMM yyyy")} AH',
+                    child: Text('${_currentHijriForNow().toFormat("dd MMM yyyy")} AH',
                       textAlign: TextAlign.right,
                       style: const TextStyle(color: emerald, fontWeight: FontWeight.w600, fontSize: 12)),
                   ),
@@ -2745,6 +2792,43 @@ class _MentorHomeState extends State<MentorHome> {
             ),
               ]),
             ),
+            if (_islamicDateDescription(_currentHijriForNow()) != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 13,
+                  ),
+                  decoration: BoxDecoration(
+                    color: mentorCream,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: const Color(0xFFD6DCCB)),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        _isRamadanOddNight(_currentHijriForNow())
+                            ? Icons.nightlight_round
+                            : Icons.star_rounded,
+                        color: const Color(0xFFD4AF37),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          _islamicDateDescription(_currentHijriForNow())!,
+                          style: const TextStyle(
+                            color: emerald,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             const SizedBox(height: 22),
             const Text(
               'နမားဇ် အချိန်ဇယား',
@@ -2890,120 +2974,348 @@ class _MentorHomeState extends State<MentorHome> {
         _moreTile('Namaz Rakats', 'နမားဇ်ရကအသ်ဇယား', Icons.menu_book_outlined, () {
           setState(() { showNamazFromMore = true; showQiblaFromMore = false; showHijriCalendarFromMore = false; showSettingsFromMore = false; });
         }),
-          _moreTile('Zakat Calculator', 'Calculate and manage Zakat', Icons.calculate_outlined, () { setState(() { showZakatFromMore = true; showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; }); }),
-      ],
-    );
-  }
-
-
-  Widget hijriCalendarPage() {
-    final todayHijri = _hijriFor(now);
+          _moreTile('Zakat Calculator', 'Calculate and manage Zakat', Icons.calculate_outlined, () { setState(() { showZakatFromMore   Widget hijriCalendarPage() {
+    final todayHijri = _currentHijriForNow();
     var targetYear = todayHijri.hYear;
     var targetMonth = todayHijri.hMonth + hijriMonthOffset;
-    while (targetMonth > 12) { targetMonth -= 12; targetYear++; }
-    while (targetMonth < 1) { targetMonth += 12; targetYear--; }
 
-    // Build the selected Hijri month by scanning Gregorian dates. This avoids
-    // the package conversion path that could leave the old calendar blank.
+    while (targetMonth > 12) {
+      targetMonth -= 12;
+      targetYear++;
+    }
+    while (targetMonth < 1) {
+      targetMonth += 12;
+      targetYear--;
+    }
+
     final matches = <DateTime>[];
     final scanStart = DateTime(now.year - 2, 1, 1);
     final scanEnd = DateTime(now.year + 3, 1, 1);
+
     for (var d = scanStart; d.isBefore(scanEnd); d = d.add(const Duration(days: 1))) {
-      final h = _hijriFor(d);
-      if (h.hYear == targetYear && h.hMonth == targetMonth) matches.add(d);
+      final h = _hijriForCalendarDate(d);
+      if (h.hYear == targetYear && h.hMonth == targetMonth) {
+        matches.add(d);
+      }
     }
+
     final monthLength = matches.length;
     final firstGregorian = monthLength > 0 ? matches.first : null;
     final leadingBlanks = firstGregorian == null ? 0 : firstGregorian.weekday - 1;
     final monthName = monthLength > 0
-        ? _hijriFor(firstGregorian!).getLongMonthName()
+        ? _hijriForCalendarDate(firstGregorian!).getLongMonthName()
         : 'Hijri month';
 
-    return Column(children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(8, 10, 16, 12),
-        child: Row(children: [
-          IconButton(onPressed: () => setState(() => showHijriCalendarFromMore = false), icon: const Icon(Icons.arrow_back)),
-          const Expanded(child: Text('Hijri Calendar', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold))),
-          IconButton(onPressed: () => setState(() => hijriMonthOffset--), icon: const Icon(Icons.chevron_left)),
-          IconButton(onPressed: () => setState(() => hijriMonthOffset++), icon: const Icon(Icons.chevron_right)),
-        ]),
-      ),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: DropdownButtonFormField<String>(
-          value: hijriCountry,
-          decoration: const InputDecoration(labelText: 'Country / moon-sighting region', border: OutlineInputBorder()),
-          items: const [
-            DropdownMenuItem(value: 'Myanmar', child: Text('Myanmar')),
-            DropdownMenuItem(value: 'Saudi Arabia', child: Text('Saudi Arabia')),
-            DropdownMenuItem(value: 'Malaysia', child: Text('Malaysia')),
-            DropdownMenuItem(value: 'Indonesia', child: Text('Indonesia')),
-          ],
-          onChanged: (v) async {
-            if (v == null) return;
-            final prefs = await SharedPreferences.getInstance();
-            await prefs.setString('mentor_hijri_country', v);
-            setState(() {
-              hijriCountry = v;
-              hijriMonthOffset = 0;
-              hijriAdjustmentDays = prefs.getInt('mentor_hijri_adjustment_$v') ?? 0;
-            });
-          },
-        ),
-      ),
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-        child: Row(children: [
-          const Text('Manual date adjustment', style: TextStyle(fontWeight: FontWeight.w600)),
-          const Spacer(),
-          IconButton(onPressed: hijriAdjustmentDays > -2 ? () async { setState(() => hijriAdjustmentDays--); await _saveHijriPreferences(); } : null, icon: const Icon(Icons.remove_circle_outline)),
-          Text('${hijriAdjustmentDays > 0 ? '+' : ''}$hijriAdjustmentDays day(s)'),
-          IconButton(onPressed: hijriAdjustmentDays < 2 ? () async { setState(() => hijriAdjustmentDays++); await _saveHijriPreferences(); } : null, icon: const Icon(Icons.add_circle_outline)),
-        ]),
-      ),
-      Container(
-        margin: const EdgeInsets.all(16), padding: const EdgeInsets.all(16), width: double.infinity,
-        decoration: BoxDecoration(color: mentorCream, borderRadius: BorderRadius.circular(18)),
-        child: Column(children: [
-          Text('$monthName $targetYear AH', style: const TextStyle(color: emerald, fontSize: 21, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 6),
-          Text('Today • ${todayHijri.hDay} ${todayHijri.getLongMonthName()} ${todayHijri.hYear} AH', style: const TextStyle(color: emerald, fontSize: 13)),
-        ]),
-      ),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Row(children: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d) => Expanded(child: Center(child: Text(d, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12))))).toList()),
-      ),
-      const SizedBox(height: 8),
-      Expanded(child: monthLength == 0
-        ? const Center(child: Text('Calendar data is unavailable for this month.'))
-        : GridView.builder(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 18),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 7, childAspectRatio: 0.9),
-            itemCount: leadingBlanks + monthLength,
-            itemBuilder: (context, index) {
-              if (index < leadingBlanks) return const SizedBox.shrink();
-              final date = matches[index - leadingBlanks];
-              final h = _hijriFor(date);
-              final isToday = DateUtils.isSameDay(date, now);
-              return Container(
-                margin: const EdgeInsets.all(3),
-                decoration: BoxDecoration(
-                  color: isToday ? emerald : mentorCream,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: isToday ? const Color(0xFFD4AF37) : const Color(0xFFD6DCCB), width: isToday ? 2 : 1),
+    final selectedDate = selectedHijriCalendarDate;
+    final selectedHijri = selectedDate == null ? null : _hijriForCalendarDate(selectedDate);
+    final selectedDescription = selectedHijri == null
+        ? null
+        : _islamicDateDescription(selectedHijri);
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 10, 16, 12),
+          child: Row(
+            children: [
+              IconButton(
+                onPressed: () => setState(() => showHijriCalendarFromMore = false),
+                icon: const Icon(Icons.arrow_back),
+              ),
+              const Expanded(
+                child: Text(
+                  'Hijri Calendar',
+                  style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
                 ),
-                alignment: Alignment.center,
-                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Text('${h.hDay}', style: TextStyle(color: isToday ? mentorCream : emerald, fontWeight: FontWeight.bold, fontSize: 15)),
-                  Text('${date.day}', style: TextStyle(color: isToday ? const Color(0xFFFFD98A) : const Color(0xFF55745F), fontSize: 9, fontWeight: isToday ? FontWeight.bold : FontWeight.normal)),
-                ]),
-              );
+              ),
+              IconButton(
+                onPressed: () => setState(() {
+                  hijriMonthOffset--;
+                  selectedHijriCalendarDate = null;
+                }),
+                icon: const Icon(Icons.chevron_left),
+              ),
+              IconButton(
+                onPressed: () => setState(() {
+                  hijriMonthOffset++;
+                  selectedHijriCalendarDate = null;
+                }),
+                icon: const Icon(Icons.chevron_right),
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: DropdownButtonFormField<String>(
+            value: hijriCountry,
+            decoration: const InputDecoration(
+              labelText: 'Country / moon-sighting region',
+              border: OutlineInputBorder(),
+            ),
+            items: const [
+              DropdownMenuItem(value: 'Myanmar', child: Text('Myanmar')),
+              DropdownMenuItem(value: 'Saudi Arabia', child: Text('Saudi Arabia')),
+              DropdownMenuItem(value: 'Malaysia', child: Text('Malaysia')),
+              DropdownMenuItem(value: 'Indonesia', child: Text('Indonesia')),
+            ],
+            onChanged: (v) async {
+              if (v == null) return;
+              final prefs = await SharedPreferences.getInstance();
+              await prefs.setString('mentor_hijri_country', v);
+              setState(() {
+                hijriCountry = v;
+                hijriMonthOffset = 0;
+                selectedHijriCalendarDate = null;
+                hijriAdjustmentDays =
+                    prefs.getInt('mentor_hijri_adjustment_$v') ?? 0;
+              });
             },
-          )),
-      const Padding(padding: EdgeInsets.fromLTRB(16, 0, 16, 12), child: Text('Estimated calendar. Local moon-sighting announcements may differ. Use manual adjustment to match your local announcement.', textAlign: TextAlign.center, style: TextStyle(color: const Color(0xFF55745F), fontSize: 11))),
-    ]);
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+          child: Row(
+            children: [
+              const Text(
+                'Manual date adjustment',
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
+              const Spacer(),
+              IconButton(
+                onPressed: hijriAdjustmentDays > -2
+                    ? () async {
+                        setState(() {
+                          hijriAdjustmentDays--;
+                          selectedHijriCalendarDate = null;
+                        });
+                        await _saveHijriPreferences();
+                      }
+                    : null,
+                icon: const Icon(Icons.remove_circle_outline),
+              ),
+              Text(
+                '${hijriAdjustmentDays > 0 ? '+' : ''}$hijriAdjustmentDays day(s)',
+              ),
+              IconButton(
+                onPressed: hijriAdjustmentDays < 2
+                    ? () async {
+                        setState(() {
+                          hijriAdjustmentDays++;
+                          selectedHijriCalendarDate = null;
+                        });
+                        await _saveHijriPreferences();
+                      }
+                    : null,
+                icon: const Icon(Icons.add_circle_outline),
+              ),
+            ],
+          ),
+        ),
+        Container(
+          margin: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: mentorCream,
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Column(
+            children: [
+              Text(
+                '$monthName $targetYear AH',
+                style: const TextStyle(
+                  color: emerald,
+                  fontSize: 21,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Today • ${todayHijri.hDay} ${todayHijri.getLongMonthName()} ${todayHijri.hYear} AH',
+                style: const TextStyle(color: emerald, fontSize: 13),
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Row(
+            children: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+                .map(
+                  (d) => Expanded(
+                    child: Center(
+                      child: Text(
+                        d,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+                .toList(),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Expanded(
+          child: monthLength == 0
+              ? const Center(
+                  child: Text('Calendar data is unavailable for this month.'),
+                )
+              : GridView.builder(
+                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                  gridDelegate:
+                      const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 7,
+                    childAspectRatio: 0.9,
+                  ),
+                  itemCount: leadingBlanks + monthLength,
+                  itemBuilder: (context, index) {
+                    if (index < leadingBlanks) {
+                      return const SizedBox.shrink();
+                    }
+
+                    final date = matches[index - leadingBlanks];
+                    final h = _hijriForCalendarDate(date);
+                    final isToday = DateUtils.isSameDay(date, now);
+                    final isSelected = selectedDate != null &&
+                        DateUtils.isSameDay(date, selectedDate);
+                    final marker = _islamicDateMarker(h);
+
+                    return GestureDetector(
+                      onTap: marker == null
+                          ? null
+                          : () {
+                              setState(() {
+                                selectedHijriCalendarDate =
+                                    isSelected ? null : date;
+                              });
+                            },
+                      child: Container(
+                        margin: const EdgeInsets.all(3),
+                        decoration: BoxDecoration(
+                          color: isToday ? emerald : mentorCream,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: isSelected
+                                ? const Color(0xFFD4AF37)
+                                : isToday
+                                    ? const Color(0xFFD4AF37)
+                                    : const Color(0xFFD6DCCB),
+                            width: isSelected || isToday ? 2 : 1,
+                          ),
+                        ),
+                        alignment: Alignment.center,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              '${h.hDay}',
+                              style: TextStyle(
+                                color: isToday ? mentorCream : emerald,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15,
+                              ),
+                            ),
+                            Text(
+                              '${date.day}',
+                              style: TextStyle(
+                                color: isToday
+                                    ? const Color(0xFFFFD98A)
+                                    : const Color(0xFF55745F),
+                                fontSize: 9,
+                                fontWeight: isToday
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
+                              ),
+                            ),
+                            if (marker != null)
+                              Text(
+                                marker,
+                                style: TextStyle(
+                                  fontSize: marker == '⭐' ? 10 : 13,
+                                  height: 1,
+                                  color: marker == '✓'
+                                      ? (isToday
+                                          ? const Color(0xFFB7F7C8)
+                                          : const Color(0xFF168A45))
+                                      : isToday
+                                          ? const Color(0xFFFFD98A)
+                                          : const Color(0xFFD4AF37),
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+        ),
+        if (selectedDescription != null && selectedHijri != null)
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: mentorCream,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: const Color(0xFFD4AF37)),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  _isRamadanOddNight(selectedHijri)
+                      ? Icons.nightlight_round
+                      : Icons.star_rounded,
+                  color: const Color(0xFFD4AF37),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    selectedDescription,
+                    style: const TextStyle(
+                      color: emerald,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () => setState(() {
+                    selectedHijriCalendarDate = null;
+                  }),
+                  icon: const Icon(Icons.close, size: 18),
+                ),
+              ],
+            ),
+          ),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: Text(
+            'Estimated calendar. Local moon-sighting announcements may differ. Use manual adjustment to match your local announcement.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Color(0xFF55745F),
+              fontSize: 11,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+           style: TextStyle(
+              color: Color(0xFF55745F),
+              fontSize: 11,
+            ),
+          ),
+        ),
+      ],
+    );
   }
 
   Widget namazGuidePage() {
