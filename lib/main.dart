@@ -863,6 +863,7 @@ class _MentorHomeState extends State<MentorHome> {
   int selectedArabicFontSize = 1;
   int duaSection = -1;
   bool showKalimahs = false;
+  bool showDuroodTest = false;
   int? selectedKalimah;
   int? selectedDuaIndex;
   PageController? duaPageController;
@@ -2283,6 +2284,10 @@ class _MentorHomeState extends State<MentorHome> {
     }
     if (selectedIndex == 2) {
       if (showDuaSearch) { setState(() => showDuaSearch = false); return false; }
+      if (showDuroodTest) {
+        setState(() => showDuroodTest = false);
+        return false;
+      }
       if (showKalimahs) {
         if (selectedKalimah != null) {
           setState(() { selectedKalimah = null; kalimahPageController?.dispose(); kalimahPageController = null; });
@@ -4228,8 +4233,74 @@ class _MentorHomeState extends State<MentorHome> {
     return _quranHomePage();
   }
 
+  Widget _duroodTestPage() {
+    const durood1 =
+        'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ';
+
+    const durood2 =
+        'اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ';
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+          child: Row(
+            children: [
+              IconButton(
+                onPressed: () => setState(() => showDuroodTest = false),
+                icon: Icon(Icons.arrow_back,
+                    color: Theme.of(context).colorScheme.primary),
+              ),
+              Expanded(
+                child: Text(
+                  'Durood Ibrahim - Font Test',
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.primary,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 30),
+            child: Column(
+              children: [
+                Text(
+                  durood1,
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontFamily: 'AlQuranIndoPak',
+                    fontSize: 30,
+                    height: 2.1,
+                  ),
+                ),
+                const SizedBox(height: 28),
+                Text(
+                  durood2,
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontFamily: 'AlQuranIndoPak',
+                    fontSize: 30,
+                    height: 2.1,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget duaPage() {
     if (showDuaSearch) return duaSearchPage();
+    if (showDuroodTest) return _duroodTestPage();
     if (showKalimahs) {
       if (selectedKalimah == null) {
         return Column(
@@ -4360,6 +4431,13 @@ class _MentorHomeState extends State<MentorHome> {
               subtitle: 'ကလေမာဟ် ခုနစ်ပုဒ်',
               icon: Icons.auto_awesome_outlined,
               onTap: () => setState(() { showKalimahs = true; selectedKalimah = null; }),
+            ),
+            const SizedBox(height: 16),
+            _duaCategoryCard(
+              title: 'Durood Ibrahim',
+              subtitle: 'ဒရူးဒ်အိဗ်ရာဟီမ် - IndoPak Font စမ်းသပ်ရန်',
+              icon: Icons.text_fields_outlined,
+              onTap: () => setState(() => showDuroodTest = true),
             ),
           ],
         ),

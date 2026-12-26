@@ -71,3 +71,6 @@ flutter:
     - family: ScheherazadeNew
       fonts:
         - asset: assets/fonts/ScheherazadeNew-Regular.ttf
+    - family: AlQuranIndoPak
+      fonts:
+        - asset: assets/fonts/AlQuran-IndoPak.ttf
