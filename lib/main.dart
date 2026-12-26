@@ -16,6 +16,8 @@ import 'package:hijri/hijri_calendar.dart';
 import 'package:pdfx/pdfx.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:archive/archive.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
@@ -26,12 +28,10 @@ final FlutterLocalNotificationsPlugin mentorNotifications =
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Start the Flutter UI first. Optional notification/time-zone setup must
-  // never prevent the first frame from being displayed.
-  runApp(const MentorApp());
+  // Initialize notifications before starting the app.
+  await _initializeMentorNotifications();
 
-  // Initialize notifications in the background after the UI has started.
-  unawaited(_initializeMentorNotifications());
+  runApp(const MentorApp());
 }
 
 Future<void> _initializeMentorNotifications() async {
@@ -903,7 +903,249 @@ class _MentorHomeState extends State<MentorHome> {
   bool prayerNotificationsEnabled = true;
   String? notificationSoundUri;
   String? notificationSoundName;
+
   String? notificationSoundChannelId;
+
+  // Qur'an MP3 player (separate from prayer notification sounds)
+  final AudioPlayer _quranAudioPlayer = AudioPlayer();
+  int selectedMp3Surah = 0;
+  bool mp3Downloading = false;
+  int? downloadingMp3Surah;
+  double mp3DownloadProgress = 0;
+  String? mp3Error;
+  String? mp3NowPlaying;
+
+  final Set<int> downloadedMp3Surahs = {};
+  String? mp3StoragePath;
+
+  Future<Directory> _getMp3Directory() async {
+    final base = await getApplicationSupportDirectory();
+    final dir = Directory('${base.path}/quran_mp3');
+    if (!await dir.exists()) {
+      await dir.create(recursive: true);
+    }
+    mp3StoragePath = dir.path;
+    return dir;
+  }
+
+  Future<File> _mp3FileFor(int index) async {
+    final dir = await _getMp3Directory();
+    final number = (index + 1).toString().padLeft(3, '0');
+    return File('${dir.path}/surah_$number.mp3');
+  }
+
+  Future<void> _loadMp3Preferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getStringList('mentor_downloaded_quran_surahs') ?? [];
+    final valid = <int>{};
+
+    for (final value in saved) {
+      final index = int.tryParse(value);
+      if (index == null || index < 0 || index >= 114) continue;
+      final file = await _mp3FileFor(index);
+      if (await file.exists() && await file.length() > 0) {
+        valid.add(index);
+      }
+    }
+
+    if (!mounted) return;
+    setState(() {
+      downloadedMp3Surahs
+        ..clear()
+        ..addAll(valid);
+      selectedMp3Surah = (prefs.getInt('mentor_mp3_selected_surah') ?? 0)
+          .clamp(0, 113)
+          .toInt();
+    });
+
+    await prefs.setStringList(
+      'mentor_downloaded_quran_surahs',
+      valid.map((e) => e.toString()).toList(),
+    );
+  }
+
+  Future<void> _downloadMp3Surah(int index) async {
+    if (index < 0 || index >= 114 || mp3Downloading) return;
+
+    setState(() {
+      mp3Downloading = true;
+      downloadingMp3Surah = index;
+      mp3DownloadProgress = 0;
+      mp3Error = null;
+    });
+
+    final client = HttpClient();
+    File? zipFile;
+
+    try {
+      final dir = await _getMp3Directory();
+      final number = (index + 1).toString().padLeft(3, '0');
+      zipFile = File('${dir.path}/surah_$number.zip');
+
+      final request = await client.getUrl(
+        Uri.parse('https://www.assabile.com/download/${_mp3DownloadIds[index]}'),
+      );
+      request.headers.set(HttpHeaders.userAgentHeader, 'MENTOR Android App');
+
+      final response = await request.close();
+      if (response.statusCode != HttpStatus.ok) {
+        throw Exception('Download မအောင်မြင်ပါ။ HTTP ${response.statusCode}');
+      }
+
+      final sink = zipFile.openWrite();
+      var received = 0;
+
+      try {
+        await for (final chunk in response) {
+          sink.add(chunk);
+          received += chunk.length;
+
+          if (mounted && response.contentLength > 0) {
+            setState(() {
+              mp3DownloadProgress =
+                  (received / response.contentLength).clamp(0.0, 1.0);
+            });
+          }
+        }
+        await sink.flush();
+      } finally {
+        await sink.close();
+      }
+
+      final zipBytes = await zipFile.readAsBytes();
+      if (zipBytes.length < 4 ||
+          zipBytes[0] != 0x50 ||
+          zipBytes[1] != 0x4B) {
+        throw Exception('ရရှိလာတဲ့ဖိုင်သည် ZIP ဖိုင်မဟုတ်ပါ။');
+      }
+
+      final archive = ZipDecoder().decodeBytes(zipBytes);
+      ArchiveFile? audioEntry;
+
+      for (final entry in archive) {
+        if (entry.isFile && entry.name.toLowerCase().endsWith('.mp3')) {
+          audioEntry = entry;
+          break;
+        }
+      }
+
+      if (audioEntry == null) {
+        throw Exception('ZIP ထဲမှာ MP3 ဖိုင် မတွေ့ပါ။');
+      }
+
+      final audioBytes = audioEntry.readBytes();
+      if (audioBytes == null || audioBytes.isEmpty) {
+        throw Exception('MP3 ဖိုင်ကို ဖတ်လို့မရပါ။');
+      }
+
+      final output = await _mp3FileFor(index);
+      await output.writeAsBytes(audioBytes, flush: true);
+
+      final prefs = await SharedPreferences.getInstance();
+      downloadedMp3Surahs.add(index);
+      await prefs.setStringList(
+        'mentor_downloaded_quran_surahs',
+        downloadedMp3Surahs.map((e) => e.toString()).toList(),
+      );
+
+      if (mounted) {
+        setState(() {
+          selectedMp3Surah = index;
+          mp3DownloadProgress = 1;
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => mp3Error = 'Download အမှား: $e');
+      }
+    } finally {
+      if (zipFile != null && await zipFile.exists()) {
+        await zipFile.delete();
+      }
+      client.close(force: true);
+
+      if (mounted) {
+        setState(() {
+          mp3Downloading = false;
+          downloadingMp3Surah = null;
+        });
+      }
+    }
+  }
+
+  Future<void> _playMp3Surah(int index) async {
+    if (index < 0 || index >= 114) return;
+
+    try {
+      final file = await _mp3FileFor(index);
+      if (!await file.exists()) {
+        throw Exception('ဒီ Surah ကို အရင် Download လုပ်ပါ။');
+      }
+
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt('mentor_mp3_selected_surah', index);
+
+      await _quranAudioPlayer.setFilePath(file.path);
+      if (!mounted) return;
+
+      setState(() {
+        selectedMp3Surah = index;
+        mp3NowPlaying = _quranSurahStarts[index].key;
+        mp3Error = null;
+      });
+
+      await _quranAudioPlayer.play();
+    } catch (e) {
+      if (mounted) {
+        setState(() => mp3Error = 'ဖွင့်မရပါ: $e');
+      }
+    }
+  }
+
+  Future<void> _deleteMp3Surah(int index) async {
+    try {
+      if (selectedMp3Surah == index) {
+        await _quranAudioPlayer.stop();
+      }
+
+      final file = await _mp3FileFor(index);
+      if (await file.exists()) await file.delete();
+
+      downloadedMp3Surahs.remove(index);
+
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(
+        'mentor_downloaded_quran_surahs',
+        downloadedMp3Surahs.map((e) => e.toString()).toList(),
+      );
+
+      if (mounted) {
+        setState(() {
+          if (selectedMp3Surah == index) mp3NowPlaying = null;
+          mp3Error = null;
+        });
+      }
+    } catch (e) {
+      if (mounted) setState(() => mp3Error = 'ဖျက်မရပါ: $e');
+    }
+  }
+
+  Future<void> _playNextMp3Surah() async {
+    final next = selectedMp3Surah + 1;
+    if (next < 114 && downloadedMp3Surahs.contains(next)) {
+      await _playMp3Surah(next);
+    }
+  }
+
+  Future<void> _playPreviousMp3Surah() async {
+    final previous = selectedMp3Surah - 1;
+    if (previous >= 0 && downloadedMp3Surahs.contains(previous)) {
+      await _playMp3Surah(previous);
+    }
+  }
+
+
+
 
   static const Map<String, Map<String, List<double>>> myanmarCities = {
     'ကချင်ပြည်နယ်': {
@@ -1020,6 +1262,7 @@ class _MentorHomeState extends State<MentorHome> {
     _loadHijriPreferences();
     _loadArabicDisplayPreferences();
     _loadQuranPdfPreferences();
+    _loadMp3Preferences();
     _loadZakatPayments();
     _loadZakatNisab();
   }
@@ -1466,12 +1709,69 @@ class _MentorHomeState extends State<MentorHome> {
           ),
         ),
         const SizedBox(height: 12),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton.icon(
+            onPressed: _sendTestNotification,
+            icon: const Icon(Icons.notifications_active),
+            label: const Text('Test Notification စမ်းသပ်ရန်'),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: emerald,
+              foregroundColor: Colors.white,
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
         const Text(
           'အသိပေးချက်သည် နေ့စဉ် နမားဇ် ၅ ကြိမ်အတွက်သာ ဖြစ်ပါသည်။',
           style: TextStyle(color: emerald, fontSize: 13),
         ),
       ],
     );
+  }
+
+  Future<void> _sendTestNotification() async {
+    try {
+      final android = mentorNotifications.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+
+      final granted = await android?.requestNotificationsPermission();
+
+      if (granted == false) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Notification Permission ပိတ်ထားပါတယ်။')),
+        );
+        return;
+      }
+
+      await mentorNotifications.show(
+        999999,
+        'MENTOR • Test Notification',
+        'အသိပေးချက် စမ်းသပ်မှု အောင်မြင်ပါသည်။',
+        const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'mentor_notification_test',
+            'MENTOR Test Notification',
+            channelDescription: 'Notification စမ်းသပ်ရန်',
+            importance: Importance.max,
+            priority: Priority.max,
+            playSound: true,
+          ),
+        ),
+      );
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Test Notification ပို့ပြီးပါပြီ။')),
+      );
+    } catch (e) {
+      debugPrint('MENTOR test notification failed: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Notification Error: $e')),
+      );
+    }
   }
 
   Future<void> _schedulePrayerNotifications() async {
@@ -1580,6 +1880,7 @@ class _MentorHomeState extends State<MentorHome> {
   @override
   void dispose() {
     timer?.cancel();
+    unawaited(_quranAudioPlayer.dispose());
     for (final controller in zakatInputs.values) {
       controller.dispose();
     }
@@ -2803,10 +3104,253 @@ class _MentorHomeState extends State<MentorHome> {
       ),
     );
   }
-  Widget mp3Page() { return ListView(padding: const EdgeInsets.all(20), children: [Text("MP3 Audio", style: TextStyle(color: emerald, fontSize: 25, fontWeight: FontWeight.bold)), const SizedBox(height: 20), Container(padding: const EdgeInsets.all(24), decoration: BoxDecoration(color: mentorCream, borderRadius: BorderRadius.circular(18), border: Border.all(color: emerald.withOpacity(.35))), child: const Column(children: [Icon(Icons.headphones_outlined, color: emerald, size: 56), SizedBox(height: 12), Text("Qur’an MP3 အသံဖိုင်များ", style: TextStyle(color: emerald, fontSize: 18, fontWeight: FontWeight.bold)), SizedBox(height: 8), Text("အသံဖိုင်များကို နောက်ပိုင်းတွင် ထည့်သွင်းနိုင်ပါမည်။", textAlign: TextAlign.center, style: TextStyle(color: emerald))]))]); }
+  Widget mp3Page() {
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        const Text(
+          "Qur’an MP3",
+          style: TextStyle(
+            color: emerald,
+            fontSize: 25,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 6),
+        const Text(
+          "Sheikh Abdul Rahman Al-Sudais",
+          style: TextStyle(color: emerald, fontSize: 14),
+        ),
+        const SizedBox(height: 16),
+
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: mentorCream,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: emerald.withOpacity(.35)),
+          ),
+          child: Column(
+            children: [
+              const Icon(Icons.headphones, color: emerald, size: 36),
+              const SizedBox(height: 8),
+              Text(
+                mp3NowPlaying ?? "Surah မရွေးရသေးပါ",
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: emerald,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 17,
+                ),
+              ),
+              const SizedBox(height: 12),
+              StreamBuilder<PlayerState>(
+                stream: _quranAudioPlayer.playerStateStream,
+                builder: (context, snapshot) {
+                  final playing = snapshot.data?.playing ?? false;
+                  final ready = snapshot.data?.processingState ==
+                      ProcessingState.ready;
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      IconButton(
+                        onPressed: _playPreviousMp3Surah,
+                        icon: const Icon(Icons.skip_previous),
+                        color: emerald,
+                        iconSize: 34,
+                      ),
+                      IconButton(
+                        onPressed: mp3NowPlaying == null
+                            ? null
+                            : () async {
+                                if (playing) {
+                                  await _quranAudioPlayer.pause();
+                                } else if (ready) {
+                                  await _quranAudioPlayer.play();
+                                } else {
+                                  await _playMp3Surah(selectedMp3Surah);
+                                }
+                              },
+                        icon: Icon(
+                          playing ? Icons.pause_circle : Icons.play_circle,
+                        ),
+                        color: emerald,
+                        iconSize: 54,
+                      ),
+                      IconButton(
+                        onPressed: _playNextMp3Surah,
+                        icon: const Icon(Icons.skip_next),
+                        color: emerald,
+                        iconSize: 34,
+                      ),
+                    ],
+                  );
+                },
+              ),
+              StreamBuilder<Duration>(
+                stream: _quranAudioPlayer.positionStream,
+                initialData: Duration.zero,
+                builder: (context, snapshot) {
+                  final position = snapshot.data ?? Duration.zero;
+                  final duration =
+                      _quranAudioPlayer.duration ?? Duration.zero;
+                  final maxValue = duration.inMilliseconds > 0
+                      ? duration.inMilliseconds.toDouble()
+                      : 1.0;
+                  final value = position.inMilliseconds
+                      .toDouble()
+                      .clamp(0.0, maxValue);
+                  return Column(
+                    children: [
+                      Slider(
+                        value: value,
+                        max: maxValue,
+                        activeColor: emerald,
+                        onChanged: duration.inMilliseconds <= 0
+                            ? null
+                            : (v) => _quranAudioPlayer.seek(
+                                  Duration(milliseconds: v.round()),
+                                ),
+                      ),
+                      Text(
+                        "${position.toString().split('.').first} / "
+                        "${duration.toString().split('.').first}",
+                        style: const TextStyle(color: emerald, fontSize: 12),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+
+        if (mp3Error != null) ...[
+          const SizedBox(height: 10),
+          Text(mp3Error!, style: const TextStyle(color: Colors.red)),
+        ],
+
+        const SizedBox(height: 18),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Text(
+              "Surah စာရင်း",
+              style: TextStyle(
+                color: emerald,
+                fontWeight: FontWeight.bold,
+                fontSize: 19,
+              ),
+            ),
+            Text(
+              "${downloadedMp3Surahs.length}/114 Download",
+              style: const TextStyle(color: emerald, fontSize: 12),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+
+        if (mp3Downloading) ...[
+          LinearProgressIndicator(
+            value: mp3DownloadProgress > 0 ? mp3DownloadProgress : null,
+            color: emerald,
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            "Download လုပ်နေပါသည်။ ပြီးဆုံးသည်အထိ စောင့်ပါ။",
+            style: TextStyle(color: emerald, fontSize: 12),
+          ),
+          const SizedBox(height: 8),
+        ],
+
+        ...List.generate(_quranSurahStarts.length, (index) {
+          final entry = _quranSurahStarts[index];
+          final downloaded = downloadedMp3Surahs.contains(index);
+          final selected = selectedMp3Surah == index;
+          final isDownloading = downloadingMp3Surah == index;
+
+          return Container(
+            margin: const EdgeInsets.only(bottom: 7),
+            decoration: BoxDecoration(
+              color: selected
+                  ? emerald.withOpacity(.10)
+                  : mentorCream,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: selected
+                    ? emerald
+                    : emerald.withOpacity(.18),
+              ),
+            ),
+            child: ListTile(
+              dense: true,
+              leading: CircleAvatar(
+                radius: 17,
+                backgroundColor: emerald.withOpacity(.12),
+                child: Text(
+                  "${index + 1}",
+                  style: const TextStyle(
+                    color: emerald,
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+              title: Text(
+                entry.key,
+                style: const TextStyle(
+                  color: emerald,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              subtitle: Text(
+                downloaded ? "Offline အသုံးပြုနိုင်သည်" : "Download မလုပ်ရသေးပါ",
+                style: const TextStyle(fontSize: 11),
+              ),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (downloaded)
+                    IconButton(
+                      tooltip: "Play",
+                      onPressed: () => _playMp3Surah(index),
+                      icon: const Icon(Icons.play_circle_fill),
+                      color: emerald,
+                    )
+                  else
+                    IconButton(
+                      tooltip: "Download",
+                      onPressed: mp3Downloading
+                          ? null
+                          : () => _downloadMp3Surah(index),
+                      icon: isDownloading
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                              ),
+                            )
+                          : const Icon(Icons.download),
+                      color: emerald,
+                    ),
+                  if (downloaded)
+                    IconButton(
+                      tooltip: "Delete",
+                      onPressed: () => _deleteMp3Surah(index),
+                      icon: const Icon(Icons.delete_outline),
+                      color: Colors.red.shade400,
+                    ),
+                ],
+              ),
+            ),
+          );
+        }),
+      ],
+    );
+  }
 
 
-  Widget _zakatSection(String title, IconData icon, List<Widget> children) {
+    Widget _zakatSection(String title, IconData icon, List<Widget> children) {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 14),
@@ -3671,6 +4215,21 @@ class _MentorHomeState extends State<MentorHome> {
     MapEntry('ပါရာဟ် ၂၅', 483), MapEntry('ပါရာဟ် ၂၆', 503),
     MapEntry('ပါရာဟ် ၂၇', 523), MapEntry('ပါရာဟ် ၂၈', 543),
     MapEntry('ပါရာဟ် ၂၉', 563), MapEntry('ပါရာဟ် ၃၀', 587),
+  ];
+
+  static const List<int> _mp3DownloadIds = [
+    3218, 3216, 3217, 3225, 3226, 3227, 3219, 3220, 3221, 3222,
+    3223, 3224, 3228, 3232, 3233, 3234, 3229, 3230, 3231, 3244,
+    3245, 3246, 3247, 3248, 3182, 3183, 3184, 3040, 3041, 3042,
+    3043, 3044, 3045, 3046, 3047, 3048, 3049, 3050, 3051, 3052,
+    3185, 3186, 3187, 3188, 3189, 3190, 3191, 3192, 3029, 3030,
+    3031, 3032, 3033, 3034, 3035, 3036, 3037, 3038, 3039, 3249,
+    3250, 3251, 3252, 3253, 3254, 3255, 3256, 3193, 3194, 3195,
+    3196, 3197, 3198, 3199, 3200, 3201, 3202, 3203, 3204, 3205,
+    3206, 3207, 3208, 3209, 3210, 3211, 3212, 3213, 3214, 3215,
+    3167, 3168, 3169, 3170, 3171, 3172, 3173, 3174, 3175, 3176,
+    3177, 3178, 3179, 3180, 3181, 3235, 3236, 3237, 3238, 3239,
+    3240, 3241, 3242, 3243,
   ];
 
   static const List<MapEntry<String, int>> _quranSurahStarts = [
