@@ -10,10 +10,12 @@ workflows:
     scripts:
       - name: Check Flutter
         script: flutter --version
-      - name: Assemble bundled Qur’an PDFs
-        script: bash tool/assemble_quran_pdfs.sh
       - name: Get packages
         script: flutter pub get
+      - name: Generate Android launcher icons
+        script: dart run flutter_launcher_icons
+      - name: Assemble bundled Qur’an PDFs
+        script: bash tool/assemble_quran_pdfs.sh
       - name: Build signed APK
         script: flutter build apk --release
     artifacts:
