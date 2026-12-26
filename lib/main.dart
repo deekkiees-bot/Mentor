@@ -42,7 +42,7 @@ Future<void> _initializeMentorNotifications() async {
     // based on the device's current GPS coordinates.
     tz.setLocalLocation(tz.getLocation('Asia/Yangon'));
 
-    const androidInit = AndroidInitializationSettings('@drawable/ic_notification');
+    const androidInit = AndroidInitializationSettings('ic_notification');
     const initSettings = InitializationSettings(android: androidInit);
     await mentorNotifications.initialize(initSettings);
   } catch (error, stackTrace) {
