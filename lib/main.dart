@@ -4271,7 +4271,7 @@ class _MentorHomeState extends State<MentorHome> {
               children: [
                 Text(
                   durood1,
-                  textDirection: TextDirection.rtl,
+                  textDirection: ui.TextDirection.rtl,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontFamily: 'AlQuranIndoPak',
@@ -4282,7 +4282,7 @@ class _MentorHomeState extends State<MentorHome> {
                 const SizedBox(height: 28),
                 Text(
                   durood2,
-                  textDirection: TextDirection.rtl,
+                  textDirection: ui.TextDirection.rtl,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontFamily: 'AlQuranIndoPak',
