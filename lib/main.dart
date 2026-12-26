@@ -2974,7 +2974,12 @@ class _MentorHomeState extends State<MentorHome> {
         _moreTile('Namaz Rakats', 'နမားဇ်ရကအသ်ဇယား', Icons.menu_book_outlined, () {
           setState(() { showNamazFromMore = true; showQiblaFromMore = false; showHijriCalendarFromMore = false; showSettingsFromMore = false; });
         }),
-          _moreTile('Zakat Calculator', 'Calculate and manage Zakat', Icons.calculate_outlined, () { setState(() { showZakatFromMore   Widget hijriCalendarPage() {
+          _moreTile('Zakat Calculator', 'Calculate and manage Zakat', Icons.calculate_outlined, () { setState(() { showZakatFromMore = true; showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; }); }),
+      ],
+    );
+  }
+
+  Widget hijriCalendarPage() {
     final todayHijri = _currentHijriForNow();
     var targetYear = todayHijri.hYear;
     var targetMonth = todayHijri.hMonth + hijriMonthOffset;
@@ -3308,15 +3313,6 @@ class _MentorHomeState extends State<MentorHome> {
     );
   }
 
-           style: TextStyle(
-              color: Color(0xFF55745F),
-              fontSize: 11,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
 
   Widget namazGuidePage() {
     return Column(
