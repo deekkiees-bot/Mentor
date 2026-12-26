@@ -21,6 +21,8 @@ dependencies:
   pdfx: ^2.11.1
   file_picker: ^13.6.3
   path_provider: ^2.1.5
+  just_audio: ^0.10.5
+  archive: ^4.0.7
   flutter_local_notifications: ^19.5.0
   timezone: ^0.10.1
 
