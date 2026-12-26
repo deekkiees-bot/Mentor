@@ -7,8 +7,6 @@ mkdir -p "$QDIR"
 PARTS=(
   "$QDIR/mentor_quran2.part00"
   "$QDIR/mentor_quran2.part01"
-  "$QDIR/mentor_quran2.part02"
-  "$QDIR/mentor_quran2.part03"
 )
 for part in "${PARTS[@]}"; do
   if [[ ! -s "$part" ]]; then
