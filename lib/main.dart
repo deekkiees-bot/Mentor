@@ -1755,6 +1755,7 @@ class _MentorHomeState extends State<MentorHome> {
             'mentor_notification_test',
             'MENTOR Test Notification',
             channelDescription: 'Notification စမ်းသပ်ရန်',
+            icon: 'ic_notification',
             importance: Importance.max,
             priority: Priority.max,
             playSound: true,
@@ -1835,6 +1836,7 @@ class _MentorHomeState extends State<MentorHome> {
                   : 'mentor_prayer_times',
               'နမားဇ် အချိန်အသိပေးချက်',
               channelDescription: 'နေ့စဉ် နမားဇ် ၅ ကြိမ်အတွက် အသိပေးချက်',
+              icon: 'ic_notification',
               importance: Importance.high,
               priority: Priority.high,
               sound: notificationSoundUri != null &&
