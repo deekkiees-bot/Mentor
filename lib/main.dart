@@ -110,13 +110,23 @@ class DuaEntry {
 
 
 const List<String> kalimahTitles = [
-  'ကလိမာဟ် သွိုင်ယိဗာဟ်',
-  'ကလိမာဟ် ရှုဟာဒသ်',
+  'ကလိမာဟ် သိုင်ယိဗာဟ်',
+  'ကလိမာဟ် ရှဟာဒတ်',
   'ကလိမာဟ် သမ်ဂျီးဒ်',
-  'ကလိမာဟ် သောင်ဝ်ဟီးဒ်',
-  'ကလိမာဟ် ရဒ်ဒေ ကုဖ်ရ်',
+  'ကလိမာဟ် သောင်ဟီးဒ်',
+  'ကလိမာဟ် အစ်စ်သိဂ်ဖာရ်',
   'အီမာန် မုဂျ်မလ်',
   'အီမာန် မုဖတ်ဆွလ်',
+];
+
+const List<String> kalimahTexts = [
+  'لَآ إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُوْلُ اللّٰهِ',
+  'أَشْهَدُ أَنْ لَّآ إِلٰهَ إِلَّا اللّٰهُ  وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهُ',
+  'سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَآ إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ',
+  'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيٖ وَيُمِيْتُ، وَهُوَ حَيٌّ لَّا يَمُوْتُ أَبَدًا أَبَدًا، ذُو الْجَلَالِ وَالْإِكْرَامِ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ',
+  'اللّٰهُمَّ إِنِّيْ أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَّأَنَا أَعْلَمُ بِهٖ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهٖ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيْبَةِ وَالْبِدْعَةِ وَالنَّمِيْمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِيْ كُلِّهَا وَأَسْلَمْتُ وَأَقُولُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُولُ اللّٰهِ',
+  'اٰمَنْتُ بِاللّٰهِ كَمَا هُوَ بِأَسْمَآئِهٖ وَصِفَاتِهٖ وَقَبِلْتُ جَمِيْعَ أَحْكَامٖهٖ',
+  'اٰمَنْتُ بِاللّٰهِ وَمَلَآئِكَتِهِ وَكُتُبِهٖ وَرُسُلِهٖ وَالْيَوْمِ الْاٰخِرِ وَالْقَدْرِ خَيْرِهٖ وَشَرِّهٖ مِنَ اللّٰهِ تَعَالٰى وَالْبَعْثِ بَعْدَ الْمَوْتِ',
 ];
 
 const List<DuaEntry> _baseMasnoonDuas = [
@@ -861,6 +871,7 @@ class _MentorHomeState extends State<MentorHome> {
   int selectedIndex = 0;
   String selectedArabicFont = 'Amiri';
   int selectedArabicFontSize = 1;
+  int selectedKalimahDuroodSize = 0;
   int duaSection = -1;
   bool showKalimahs = false;
   bool showDuroodTest = false;
@@ -1263,10 +1274,31 @@ class _MentorHomeState extends State<MentorHome> {
     loadTaskData();
     _loadHijriPreferences();
     _loadArabicDisplayPreferences();
+    _loadKalimahDuroodSize();
     _loadQuranPdfPreferences();
     _loadMp3Preferences();
     _loadZakatPayments();
     _loadZakatNisab();
+  }
+
+  double get _kalimahDuroodArabicSize =>
+      const [30.0, 36.0, 40.0][selectedKalimahDuroodSize];
+
+  Future<void> _loadKalimahDuroodSize() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getInt('mentor_kalimah_durood_size') ?? 0;
+    if (!mounted) return;
+    setState(() {
+      selectedKalimahDuroodSize = saved.clamp(0, 2).toInt();
+    });
+  }
+
+  Future<void> _saveKalimahDuroodSize() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(
+      'mentor_kalimah_durood_size',
+      selectedKalimahDuroodSize,
+    );
   }
 
   double get _quranArabicSize => const [22.0, 25.0, 29.0][selectedArabicFontSize];
@@ -4000,6 +4032,36 @@ class _MentorHomeState extends State<MentorHome> {
           ),
         ),
         const SizedBox(height: 24),
+        const SizedBox(height: 22),
+        const Text(
+          'Kalimah & Durood Font Size',
+          style: TextStyle(
+            color: emerald,
+            fontSize: 17,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          color: mentorCream,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: SegmentedButton<int>(
+              segments: const [
+                ButtonSegment(value: 0, label: Text('30')),
+                ButtonSegment(value: 1, label: Text('36')),
+                ButtonSegment(value: 2, label: Text('40')),
+              ],
+              selected: {selectedKalimahDuroodSize},
+              onSelectionChanged: (values) {
+                setState(() {
+                  selectedKalimahDuroodSize = values.first;
+                });
+                _saveKalimahDuroodSize();
+              },
+            ),
+          ),
+        ),
         const Text('Qur’an PDF ရွေးချယ်ရန်', style: TextStyle(color: emerald, fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 6),
         const Text('Default Qur’an PDF ကို App ထဲတွင် ထည့်ထားသည်။ ဒုတိယနေရာတွင် မိမိ PDF ကို Import လုပ်နိုင်ပြီး ဖျက်ပါက Default သို့ ပြန်ပြောင်းမည်။', style: TextStyle(color: emerald, fontSize: 12)),
@@ -4272,9 +4334,9 @@ class _MentorHomeState extends State<MentorHome> {
                   durood1,
                   textDirection: ui.TextDirection.rtl,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'AlQuranIndoPak',
-                    fontSize: 30,
+                    fontSize: _kalimahDuroodArabicSize,
                     height: 2.1,
                   ),
                 ),
@@ -4283,9 +4345,9 @@ class _MentorHomeState extends State<MentorHome> {
                   durood2,
                   textDirection: ui.TextDirection.rtl,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'AlQuranIndoPak',
-                    fontSize: 30,
+                    fontSize: _kalimahDuroodArabicSize,
                     height: 2.1,
                   ),
                 ),
@@ -4358,16 +4420,20 @@ class _MentorHomeState extends State<MentorHome> {
                 scrollDirection: Axis.horizontal,
                 child: SizedBox(
                   width: pageWidth,
-                  child: InteractiveViewer(
-                    minScale: 1,
-                    maxScale: 4,
-                    child: Image.asset(
-                      'assets/images/kalimah/page-${index + 1}.png',
-                      width: pageWidth,
-                      fit: BoxFit.contain,
-                      errorBuilder: (context, error, stackTrace) => const Padding(
-                        padding: EdgeInsets.all(24),
-                        child: Text('Kalimah PDF စာမျက်နှာကို ဖွင့်မရပါ။ assets ဖိုင်များကို စစ်ဆေးပါ။'),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 24,
+                    ),
+                    child: Text(
+                      kalimahTexts[index],
+                      textDirection: ui.TextDirection.rtl,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: 'AlQuranIndoPak',
+                        fontSize: _kalimahDuroodArabicSize,
+                        height: 2.1,
+                        color: emerald,
                       ),
                     ),
                   ),
