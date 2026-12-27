@@ -4244,10 +4244,8 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   Widget _duroodTestPage() {
-    const durood1 =
-        'اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى إِبْرَاهِيْمَ وَعَلٰى اٰلِ إِبْرَاهِيْمَ إِنَّكَ حَمِيْدٌ مَّجِيْدٌ';
-    const durood2 =
-        'اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰى إِبْرَاهِيْمَ وَعَلٰى اٰلِ إِبْرَاهِيْمَ إِنَّكَ حَمِيْدٌ مَّجِيْدٌ';
+    const normalLamAlif = 'لَآ';
+    const presentationLamAlif = 'ﻻٓ';
 
     return Column(
       children: [
@@ -4257,17 +4255,15 @@ class _MentorHomeState extends State<MentorHome> {
             children: [
               IconButton(
                 onPressed: () => setState(() => showDuroodTest = false),
-                icon: Icon(Icons.arrow_back,
-                    color: Theme.of(context).colorScheme.primary),
+                icon: Icon(
+                  Icons.arrow_back,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
               ),
-              Expanded(
+              const Expanded(
                 child: Text(
-                  'Durood Ibrahim - Font Test',
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.primary,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  'Lam-Alif Font Test',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
               ),
             ],
@@ -4275,11 +4271,13 @@ class _MentorHomeState extends State<MentorHome> {
         ),
         Expanded(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 30),
+            padding: const EdgeInsets.all(20),
             child: Column(
               children: [
+                const Text('Normal Unicode: لَآ'),
+                const SizedBox(height: 8),
                 Text(
-                  durood1,
+                  normalLamAlif,
                   textDirection: ui.TextDirection.rtl,
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -4288,9 +4286,11 @@ class _MentorHomeState extends State<MentorHome> {
                     height: 2.1,
                   ),
                 ),
-                const SizedBox(height: 28),
+                const Divider(height: 40),
+                const Text('Presentation Form: ﻻٓ'),
+                const SizedBox(height: 8),
                 Text(
-                  durood2,
+                  presentationLamAlif,
                   textDirection: ui.TextDirection.rtl,
                   textAlign: TextAlign.center,
                   style: TextStyle(
