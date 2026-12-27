@@ -4356,9 +4356,9 @@ class _MentorHomeState extends State<MentorHome> {
   Widget _lamAlifTestPage() {
     const samples = [
       ('Normal Isolated', 'لَآ'),
-      ('Presentation Isolated', 'ﻻٓ'),
+      ('Presentation Isolated - marks preserved', 'ﻻَٓ'),
       ('Normal Final Context', 'بَلَآ'),
-      ('Presentation Final Context', 'بَﻼٓ'),
+      ('Presentation Final Context - marks preserved', 'بَﻼَٓ'),
     ];
 
     return Column(
