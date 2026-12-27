@@ -55,6 +55,87 @@ const Color emerald = Color(0xFF3C644C);
 const Color gold = Color(0xFFB59A55);
 const Color mentorCream = Color(0xFFF4F1E2);
 
+bool _isArabicCombiningMark(int rune) {
+  return (rune >= 0x064B && rune <= 0x065F) ||
+      rune == 0x0670 ||
+      (rune >= 0x06D6 && rune <= 0x06ED) ||
+      (rune >= 0x08D3 && rune <= 0x08FF);
+}
+
+bool _joinsNextArabicLetter(int rune) {
+  const rightJoining = {
+    0x0622, 0x0623, 0x0624, 0x0625, 0x0627, 0x0629,
+    0x062F, 0x0630, 0x0631, 0x0632, 0x0648, 0x0649,
+    0x0671, 0x0672, 0x0673, 0x0675, 0x0676, 0x0677,
+    0x0688, 0x0689, 0x068A, 0x068B, 0x068C, 0x068D,
+    0x068E, 0x068F, 0x0690, 0x0691, 0x0692, 0x0693,
+    0x0694, 0x0695, 0x0696, 0x0697, 0x0698, 0x0699,
+    0x06C0, 0x06C3, 0x06C4, 0x06C5, 0x06C6, 0x06C7,
+    0x06C8, 0x06C9, 0x06CA, 0x06CB, 0x06CD, 0x06CF,
+    0x06D2, 0x06D3,
+  };
+
+  return rune >= 0x0620 &&
+      rune <= 0x064A &&
+      rune != 0x0621 &&
+      !rightJoining.contains(rune);
+}
+
+String _applyLamAlifPresentation(String value) {
+  final runes = value.runes.toList();
+  final output = <int>[];
+
+  var i = 0;
+  while (i < runes.length) {
+    if (runes[i] != 0x0644) {
+      output.add(runes[i]);
+      i++;
+      continue;
+    }
+
+    final marksAfterLam = <int>[];
+    var j = i + 1;
+
+    while (j < runes.length && _isArabicCombiningMark(runes[j])) {
+      marksAfterLam.add(runes[j]);
+      j++;
+    }
+
+    if (j >= runes.length || runes[j] != 0x0627) {
+      output.add(runes[i]);
+      output.addAll(marksAfterLam);
+      i = j;
+      continue;
+    }
+
+    final marksAfterAlif = <int>[];
+    var k = j + 1;
+
+    while (k < runes.length && _isArabicCombiningMark(runes[k])) {
+      marksAfterAlif.add(runes[k]);
+      k++;
+    }
+
+    var previous = -1;
+    for (var n = output.length - 1; n >= 0; n--) {
+      if (!_isArabicCombiningMark(output[n])) {
+        previous = output[n];
+        break;
+      }
+    }
+
+    final isFinal = _joinsNextArabicLetter(previous);
+    output.add(isFinal ? 0xFEFC : 0xFEFB);
+    output.addAll(marksAfterLam);
+    output.addAll(marksAfterAlif);
+
+    i = k;
+  }
+
+  return String.fromCharCodes(output);
+}
+
+
 // Arabic font choices used by Qur'an and Dua readers.
 const Map<String, String> arabicFontOptions = {
   'Amiri': 'Amiri',
@@ -4301,7 +4382,7 @@ class _MentorHomeState extends State<MentorHome> {
       return Directionality(
         textDirection: ui.TextDirection.rtl,
         child: Text(
-          value,
+          _applyLamAlifPresentation(value),
           textAlign: TextAlign.center,
           style: TextStyle(
             fontFamily: 'AlQuranIndoPak',
@@ -4487,7 +4568,7 @@ class _MentorHomeState extends State<MentorHome> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          kalimahTexts[index],
+                          _applyLamAlifPresentation(kalimahTexts[index]),
                           textDirection: ui.TextDirection.rtl,
                           textAlign: TextAlign.center,
                           style: TextStyle(
@@ -5650,7 +5731,7 @@ class _MentorHomeState extends State<MentorHome> {
           Directionality(
             textDirection: ui.TextDirection.rtl,
             child: Text(
-              dua.arabic,
+              _applyLamAlifPresentation(dua.arabic),
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: _duaArabicSize, height: 2.35, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w400, fontFamily: 'AlQuranIndoPak'),
             ),
