@@ -932,6 +932,7 @@ class _MentorHomeState extends State<MentorHome> {
   int duaSection = -1;
   bool showKalimahs = false;
   bool showDuroodIbrahim = false;
+  bool showLamAlifTest = false;
   int? selectedKalimah;
   int? selectedDuaIndex;
   PageController? duaPageController;
@@ -2373,6 +2374,7 @@ class _MentorHomeState extends State<MentorHome> {
     }
     if (selectedIndex == 2) {
       if (showDuaSearch) { setState(() => showDuaSearch = false); return false; }
+      if (showLamAlifTest) { setState(() => showLamAlifTest = false); return false; }
       if (showDuroodIbrahim) {
         setState(() => showDuroodIbrahim = false);
         return false;
@@ -4351,7 +4353,71 @@ class _MentorHomeState extends State<MentorHome> {
     );
   }
 
+  Widget _lamAlifTestPage() {
+    const samples = [
+      ('Normal Isolated', 'لَآ'),
+      ('Presentation Isolated', 'ﻻٓ'),
+      ('Normal Final Context', 'بَلَآ'),
+      ('Presentation Final Context', 'بَﻼٓ'),
+    ];
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+          child: Row(
+            children: [
+              IconButton(
+                onPressed: () => setState(() => showLamAlifTest = false),
+                icon: Icon(
+                  Icons.arrow_back,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+              const Expanded(
+                child: Text(
+                  'Lam-Alif Font Test',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView.separated(
+            padding: const EdgeInsets.all(20),
+            itemCount: samples.length,
+            separatorBuilder: (_, __) => const Divider(height: 36),
+            itemBuilder: (context, index) {
+              final sample = samples[index];
+              return Column(
+                children: [
+                  Text(sample.$1),
+                  const SizedBox(height: 8),
+                  Directionality(
+                    textDirection: ui.TextDirection.rtl,
+                    child: Text(
+                      sample.$2,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: 'AlQuranIndoPak',
+                        fontSize: _kalimahDuroodArabicSize,
+                        height: 2.3,
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget duaPage() {
+    if (showLamAlifTest) return _lamAlifTestPage();
     if (showDuaSearch) return duaSearchPage();
     if (showDuroodIbrahim) return _duroodIbrahimPage();
     if (showKalimahs) {
@@ -4469,6 +4535,7 @@ class _MentorHomeState extends State<MentorHome> {
                   child: Text('Dua', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 27, fontWeight: FontWeight.bold)),
                 ),
                 IconButton(onPressed: () => setState(() { showDuaSearch = true; duaSearchController.clear(); }), icon: Icon(Icons.search, color: Theme.of(context).colorScheme.primary)),
+                IconButton(onPressed: () => setState(() => showLamAlifTest = true), icon: Icon(Icons.text_fields, color: Theme.of(context).colorScheme.primary)),
                   ],
             ),
             const SizedBox(height: 8),
