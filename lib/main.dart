@@ -4244,8 +4244,12 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   Widget _duroodTestPage() {
-    const normalLamAlif = 'لَآ';
-    const presentationLamAlif = 'ﻻٓ';
+    const samples = [
+      ('Normal Unicode', 'لَآ'),
+      ('Presentation Form', 'ﻻٓ'),
+      ('Normal inside word', 'وَلَآ'),
+      ('Presentation inside word', 'وَﻻٓ'),
+    ];
 
     return Column(
       children: [
@@ -4274,31 +4278,21 @@ class _MentorHomeState extends State<MentorHome> {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                const Text('Normal Unicode: لَآ'),
-                const SizedBox(height: 8),
-                Text(
-                  normalLamAlif,
-                  textDirection: ui.TextDirection.rtl,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'AlQuranIndoPak',
-                    fontSize: _kalimahDuroodArabicSize,
-                    height: 2.1,
+                for (final sample in samples) ...[
+                  Text(sample.$1),
+                  const SizedBox(height: 8),
+                  Text(
+                    sample.$2,
+                    textDirection: ui.TextDirection.rtl,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'AlQuranIndoPak',
+                      fontSize: _kalimahDuroodArabicSize,
+                      height: 2.1,
+                    ),
                   ),
-                ),
-                const Divider(height: 40),
-                const Text('Presentation Form: ﻻٓ'),
-                const SizedBox(height: 8),
-                Text(
-                  presentationLamAlif,
-                  textDirection: ui.TextDirection.rtl,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'AlQuranIndoPak',
-                    fontSize: _kalimahDuroodArabicSize,
-                    height: 2.1,
-                  ),
-                ),
+                  const Divider(height: 32),
+                ],
               ],
             ),
           ),
