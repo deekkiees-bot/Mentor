@@ -4447,6 +4447,10 @@ class _MentorHomeState extends State<MentorHome> {
     const samples = [
       ('Normal Isolated', 'لَآ'),
       ('Presentation Isolated - marks preserved', 'ﻻَٓ'),
+      ('Baa + Lam + Alif (Raw Unicode)', 'بَلَا'),
+      ('Jeem + Lam + Alif (Raw Unicode)', 'جَلَا'),
+      ('Meem + Lam + Alif (Raw Unicode)', 'مَلَا'),
+      ('Waw + Lam + Alif (Raw Unicode)', 'وَلَا'),
       ('Normal Final Context', 'بَلَآ'),
       ('Presentation Final Context - marks preserved', 'بَﻼَٓ'),
       ('Lam + Alif Hamza Below - Isolated', 'لْإِ'),
@@ -4491,7 +4495,7 @@ class _MentorHomeState extends State<MentorHome> {
                   Directionality(
                     textDirection: ui.TextDirection.rtl,
                     child: Text(
-                      _applyLamAlifPresentation(sample.$2),
+                      sample.$2,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: 'AlQuranIndoPak',
