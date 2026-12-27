@@ -931,7 +931,7 @@ class _MentorHomeState extends State<MentorHome> {
   int selectedKalimahDuroodSize = 0;
   int duaSection = -1;
   bool showKalimahs = false;
-  bool showDuroodTest = false;
+  bool showDuroodIbrahim = false;
   int? selectedKalimah;
   int? selectedDuaIndex;
   PageController? duaPageController;
@@ -2373,8 +2373,8 @@ class _MentorHomeState extends State<MentorHome> {
     }
     if (selectedIndex == 2) {
       if (showDuaSearch) { setState(() => showDuaSearch = false); return false; }
-      if (showDuroodTest) {
-        setState(() => showDuroodTest = false);
+      if (showDuroodIbrahim) {
+        setState(() => showDuroodIbrahim = false);
         return false;
       }
       if (showKalimahs) {
@@ -4289,13 +4289,27 @@ class _MentorHomeState extends State<MentorHome> {
     return _quranHomePage();
   }
 
-  Widget _duroodTestPage() {
-    const samples = [
-      ('Normal Unicode', 'لَآ'),
-      ('Presentation Form', 'ﻻٓ'),
-      ('Normal inside word', 'وَلَآ'),
-      ('Presentation inside word', 'وَﻻٓ'),
-    ];
+  Widget _duroodIbrahimPage() {
+    const durood1 =
+        'اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى إِبْرَاهِيْمَ وَعَلٰى اٰلِ إِبْرَاهِيْمَ إِنَّكَ حَمِيْدٌ مَّجِيْدٌ';
+    const durood2 =
+        'اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰى اٰلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰى إِبْرَاهِيْمَ وَعَلٰى اٰلِ إِبْرَاهِيْمَ إِنَّكَ حَمِيْدٌ مَّجِيْدٌ';
+
+    Widget arabicText(String value) {
+      return Directionality(
+        textDirection: ui.TextDirection.rtl,
+        child: Text(
+          value,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontFamily: 'AlQuranIndoPak',
+            fontSize: _kalimahDuroodArabicSize,
+            height: 2.3,
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
+        ),
+      );
+    }
 
     return Column(
       children: [
@@ -4304,7 +4318,7 @@ class _MentorHomeState extends State<MentorHome> {
           child: Row(
             children: [
               IconButton(
-                onPressed: () => setState(() => showDuroodTest = false),
+                onPressed: () => setState(() => showDuroodIbrahim = false),
                 icon: Icon(
                   Icons.arrow_back,
                   color: Theme.of(context).colorScheme.primary,
@@ -4312,7 +4326,7 @@ class _MentorHomeState extends State<MentorHome> {
               ),
               const Expanded(
                 child: Text(
-                  'Lam-Alif Font Test',
+                  'Durood Ibrahim',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
               ),
@@ -4324,21 +4338,11 @@ class _MentorHomeState extends State<MentorHome> {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                for (final sample in samples) ...[
-                  Text(sample.$1),
-                  const SizedBox(height: 8),
-                  Text(
-                    sample.$2,
-                    textDirection: ui.TextDirection.rtl,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: 'AlQuranIndoPak',
-                      fontSize: _kalimahDuroodArabicSize,
-                      height: 2.1,
-                    ),
-                  ),
-                  const Divider(height: 32),
-                ],
+                arabicText(durood1),
+                const SizedBox(height: 24),
+                Divider(color: Theme.of(context).colorScheme.outlineVariant),
+                const SizedBox(height: 24),
+                arabicText(durood2),
               ],
             ),
           ),
@@ -4349,7 +4353,7 @@ class _MentorHomeState extends State<MentorHome> {
 
   Widget duaPage() {
     if (showDuaSearch) return duaSearchPage();
-    if (showDuroodTest) return _duroodTestPage();
+    if (showDuroodIbrahim) return _duroodIbrahimPage();
     if (showKalimahs) {
       if (selectedKalimah == null) {
         return Column(
@@ -4503,9 +4507,9 @@ class _MentorHomeState extends State<MentorHome> {
             const SizedBox(height: 16),
             _duaCategoryCard(
               title: 'Durood Ibrahim',
-              subtitle: 'ဒရူးဒ်အိဗ်ရာဟီမ် - IndoPak Font စမ်းသပ်ရန်',
+              subtitle: 'ဒရူးဒ်အိဗ်ရာဟီမ်',
               icon: Icons.text_fields_outlined,
-              onTap: () => setState(() => showDuroodTest = true),
+              onTap: () => setState(() => showDuroodIbrahim = true),
             ),
           ],
         ),
@@ -5581,7 +5585,7 @@ class _MentorHomeState extends State<MentorHome> {
             child: Text(
               dua.arabic,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: _duaArabicSize, height: 2.35, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w400, fontFamily: _selectedArabicFontFamily),
+              style: TextStyle(fontSize: _duaArabicSize, height: 2.35, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w400, fontFamily: 'AlQuranIndoPak'),
             ),
           ),
           if (dua.category.isEmpty && !rabbanaDuas.contains(dua)) ...[
