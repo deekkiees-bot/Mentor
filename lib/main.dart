@@ -85,6 +85,13 @@ String _applyLamAlifPresentation(String value) {
   final runes = value.runes.toList();
   final output = <int>[];
 
+  const ligatures = {
+    0x0622: (0xFEF5, 0xFEF6), // Lam + Alif Maddah
+    0x0623: (0xFEF7, 0xFEF8), // Lam + Alif Hamza Above
+    0x0625: (0xFEF9, 0xFEFA), // Lam + Alif Hamza Below
+    0x0627: (0xFEFB, 0xFEFC), // Lam + Plain Alif
+  };
+
   var i = 0;
   while (i < runes.length) {
     if (runes[i] != 0x0644) {
@@ -101,13 +108,14 @@ String _applyLamAlifPresentation(String value) {
       j++;
     }
 
-    if (j >= runes.length || runes[j] != 0x0627) {
+    if (j >= runes.length || !ligatures.containsKey(runes[j])) {
       output.add(runes[i]);
       output.addAll(marksAfterLam);
       i = j;
       continue;
     }
 
+    final alif = runes[j];
     final marksAfterAlif = <int>[];
     var k = j + 1;
 
@@ -125,7 +133,9 @@ String _applyLamAlifPresentation(String value) {
     }
 
     final isFinal = _joinsNextArabicLetter(previous);
-    output.add(isFinal ? 0xFEFC : 0xFEFB);
+    final forms = ligatures[alif]!;
+
+    output.add(isFinal ? forms.$2 : forms.$1);
     output.addAll(marksAfterLam);
     output.addAll(marksAfterAlif);
 
@@ -134,7 +144,6 @@ String _applyLamAlifPresentation(String value) {
 
   return String.fromCharCodes(output);
 }
-
 
 // Arabic font choices used by Qur'an and Dua readers.
 const Map<String, String> arabicFontOptions = {
@@ -4440,6 +4449,10 @@ class _MentorHomeState extends State<MentorHome> {
       ('Presentation Isolated - marks preserved', 'ﻻَٓ'),
       ('Normal Final Context', 'بَلَآ'),
       ('Presentation Final Context - marks preserved', 'بَﻼَٓ'),
+      ('Lam + Alif Hamza Below - Isolated', 'لْإِ'),
+      ('Lam + Alif Hamza Below - Final', 'بَلْإِ'),
+      ('Word: Wal Ikram', 'وَالْإِكْرَامِ'),
+      ('Word: Wal Ikram - Expected Ligature', 'وَاﻹِْكْرَامِ'),
     ];
 
     return Column(
@@ -4478,7 +4491,7 @@ class _MentorHomeState extends State<MentorHome> {
                   Directionality(
                     textDirection: ui.TextDirection.rtl,
                     child: Text(
-                      sample.$2,
+                      _applyLamAlifPresentation(sample.$2),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: 'AlQuranIndoPak',
