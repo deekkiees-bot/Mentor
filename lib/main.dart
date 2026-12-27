@@ -114,7 +114,7 @@ const List<String> kalimahTitles = [
   'ကလိမာဟ် ရှဟာဒတ်',
   'ကလိမာဟ် သမ်ဂျီးဒ်',
   'ကလိမာဟ် သောင်ဟီးဒ်',
-  'ကလိမာဟ် အစ်စ်သိဂ်ဖာရ်',
+  'ကလိမာဟ် ရဒ်ဒိ ကုဖ်ရ်',
   'အီမာန် မုဂျ်မလ်',
   'အီမာန် မုဖတ်ဆွလ်',
 ];
@@ -123,11 +123,22 @@ const List<String> kalimahTexts = [
   'لَآ إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُوْلُ اللّٰهِ',
   'أَشْهَدُ أَنْ لَّآ إِلٰهَ إِلَّا اللّٰهُ  وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهُ',
   'سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَآ إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ',
-  'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيٖ وَيُمِيْتُ، وَهُوَ حَيٌّ لَّا يَمُوْتُ أَبَدًا أَبَدًا، ذُو الْجَلَالِ وَالْإِكْرَامِ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ',
-  'اللّٰهُمَّ إِنِّيْ أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَّأَنَا أَعْلَمُ بِهٖ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهٖ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيْبَةِ وَالْبِدْعَةِ وَالنَّمِيْمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِيْ كُلِّهَا وَأَسْلَمْتُ وَأَقُولُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُولُ اللّٰهِ',
+  'لَآ إِلٰهَ إِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيٖ وَيُمِيْتُ، وَهُوَ حَيٌّ لَّا يَمُوْتُ أَبَدًا أَبَدًا، ذُو الْجَلَالِ وَالْإِكْرَامِ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ',
+  'اللّٰهُمَّ إِنِّيْ أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَّأَنَا أَعْلَمُ بِهٖ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهٖ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيْبَةِ وَالْبِدْعَةِ وَالنَّمِيْمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِيْ كُلِّهَا وَأَسْلَمْتُ وَأَقُولُ لَآ إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُولُ اللّٰهِ',
   'اٰمَنْتُ بِاللّٰهِ كَمَا هُوَ بِأَسْمَآئِهٖ وَصِفَاتِهٖ وَقَبِلْتُ جَمِيْعَ أَحْكَامٖهٖ',
   'اٰمَنْتُ بِاللّٰهِ وَمَلَآئِكَتِهِ وَكُتُبِهٖ وَرُسُلِهٖ وَالْيَوْمِ الْاٰخِرِ وَالْقَدْرِ خَيْرِهٖ وَشَرِّهٖ مِنَ اللّٰهِ تَعَالٰى وَالْبَعْثِ بَعْدَ الْمَوْتِ',
 ];
+
+const List<String> kalimahMeanings = [
+  'အလ္လာဟ်အရှင်မြတ်မှတစ်ပါး အခြားခဝပ်ကိုးကွယ်ထိုက်သော အရှင်မရှိ။ မုဟမ္မဒ်သခင် (ﷺ) သည် အလ္လာဟ်အရှင်မြတ်၏ ရစူလ်တမန်တော် ဖြစ်တော်မူ၏။',
+  'အလ္လာဟ်အရှင်မြတ်မှတစ်ပါး အခြားခဝပ်ကိုးကွယ်ထိုက်သော အရှင်မရှိကြောင်းကို ကျွန်တော်မျိုး သက်သေခံအပ်ပါသည်။ မုဟမ္မဒ်သခင် (ﷺ) သည် အလ္လာဟ်အရှင်မြတ်၏ ဗန္ဒာဟ်အစေတော်နှင့် ရစူလ်တမန်တော် ဖြစ်တော်မူကြောင်းကိုလည်း ကျွန်တော်မျိုး သက်သေခံအပ်ပါသည်။',
+  'အလ္လာဟ်အရှင်မြတ်သည် စင်ကြယ်တော်မူ၏။ ချီးမွမ်းခြင်းအပေါင်းသည် အရှင့်အဖို့သာ ဖြစ်၏။ အလ္လာဟ်အရှင်မြတ်မှတစ်ပါး အခြားကိုးကွယ်ရာမရှိ။ အလ္လာဟ်အရှင်မြတ်သည် အကြီးမြတ်ဆုံးနှင့် အမြင့်မြတ်ဆုံး ဖြစ်တော်မူ၏။ မကောင်းမှုများမှ ရှောင်ကျဉ်ခြင်းနှင့် ကောင်းမှုများကို ကျင့်ဆောင်ခြင်းကို မည်သူမျှ မတတ်စွမ်းနိုင်။ ကြီးမြတ်မြင့်မြတ်တော်မူသော အရှင်မြတ်က စောင်မတော်မူမှသာလျှင် တတ်စွမ်းနိုင်ပေမည်။',
+  'အလ္လာဟ်အရှင်မြတ်မှတစ်ပါး အခြားကိုးကွယ်ရာမရှိပါ။ တစ်ပါးတည်း တည်ရှိတော်မူ၏။ အရှင်မြတ်နှင့် နှိုင်းပြိုင်တုပနိုင်သူမရှိ။ စိုးပိုင်ခြင်းဟူသမျှသည် အရှင့်အဖို့သာ ဖြစ်၏။ ချီးမွမ်းခြင်းအပေါင်းကိုလည်း အရှင်သာလျှင် ခံထိုက်တော်မူ၏။ အလ္လာဟ်အရှင်မြတ်သည် ရှင်စေ၊ သေစေတော်မူ၏။ မည်သည့်အခါမှ သေဆုံးမည်မဟုတ်။ ထူးကဲမြင့်မြတ်သော အရှင်ဖြစ်တော်မူ၏။ ကောင်းမြတ်မင်္ဂလာဟူသမျှသည် အရှင့်လက်ဝယ်တွင်သာ ရှိ၏။ အရှင်သည် ကိစ္စအဝဝကို တတ်စွမ်းနိုင်တော်မူ၏။',
+  'အို အလ္လာဟ်။ ကျွန်တော်မျိုးသည် သိနားလည်လျက် တစ်စုံတစ်ရာကို အရှင်မြတ်နှင့် တုပနှိုင်းယှဉ်ခြင်းမှ ခိုလှုံပါ၏။ မသိနားမလည်ဘဲ ပြစ်မှားခဲ့ခြင်းများမှ ခွင့်လွှတ်မှုရရှိရန် တောင်းခံပါ၏။ ကျွန်တော်မျိုး၏ အပြစ်များမှ သောင်ဝ်ဗာဟ် ပြုပါ၏။\nငြင်းပယ်ခြင်း၊ တုပကိုးကွယ်ခြင်း၊ မုသားပြောခြင်း၊ အတင်းပြောခြင်း၊ တရားသစ်တီထွင်ခြင်း၊ ကုန်းချောခြင်း၊ မဟုတ်မမှန်စွပ်စွဲခြင်း၊ အရှင်ကင်းမဲ့မှုများနှင့် ဂုနာဟ်ကျူးလွန်ခြင်းများကို စွန့်လွှတ်ပါ၏။\nကျွန်တော်မျိုးသည် အလ္လာဟ်အရှင်မြတ်မှတစ်ပါး အခြားကိုးကွယ်ရာမရှိကြောင်းနှင့် မုဟမ္မဒ်သခင် (ﷺ) သည် အလ္လာဟ်အရှင်မြတ်၏ ရစူလ်တမန်တော် ဖြစ်တော်မူကြောင်းကို ဖွင့်ဟမြွတ်ဆိုပါ၏။',
+  'အလ္လာဟ်အရှင်မြတ်သည် မိမိ၏ နာမတော်အပေါင်း၊ ဂုဏ်တော်အပေါင်း ပြည့်စုံတော်မူသည့်အတိုင်း ကျွန်တော်မျိုး ယုံကြည်ပါ၏။ ထို့ပြင် အရှင်မြတ်၏ အမိန့်တော်ကိုလည်း နာခံပါ၏။',
+  'ကျွန်တော်မျိုးသည် အလ္လာဟ်အရှင်မြတ်ကိုလည်းကောင်း၊ အရှင်မြတ်၏ မလာအိကာဟ်များကိုလည်းကောင်း၊ အရှင်မြတ်၏ ကျမ်းများကိုလည်းကောင်း၊ အရှင်မြတ်၏ ရစူလ်တမန်တော်များကိုလည်းကောင်း၊ ကိယာမသ်နေ့ကိုလည်းကောင်း၊ အကောင်းအဆိုးဟူသမျှကို အရှင်မြတ်က စီမံတော်မူသည်ကိုလည်းကောင်း၊ သေဆုံးကွယ်လွန်ပြီးနောက် ပြန်လည်ရှင်ပြန်ထရမည်ကိုလည်းကောင်း သက်ဝင်ယုံကြည်ပါ၏။',
+];
+
 
 const List<DuaEntry> _baseMasnoonDuas = [
   DuaEntry(
@@ -3973,73 +3984,9 @@ class _MentorHomeState extends State<MentorHome> {
           ),
         ]),
         const SizedBox(height: 18),
-        const Text('Arabic Font', style: TextStyle(color: emerald, fontSize: 17, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        Card(
-          color: mentorCream,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: DropdownButtonFormField<String>(
-              value: selectedArabicFont,
-              decoration: const InputDecoration(border: InputBorder.none, labelText: 'Font style'),
-              items: arabicFontOptions.keys.map((font) =>
-                DropdownMenuItem(value: font, child: Text(font))).toList(),
-              onChanged: (value) {
-                if (value == null) return;
-                setState(() => selectedArabicFont = value);
-                _saveArabicDisplayPreferences();
-              },
-            ),
-          ),
-        ),
-        const SizedBox(height: 22),
-        const Text('Arabic Font Size', style: TextStyle(color: emerald, fontSize: 17, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        Card(
-          color: mentorCream,
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(children: [
-              SegmentedButton<int>(
-                segments: const [
-                  ButtonSegment(value: 0, label: Text('အသေး')),
-                  ButtonSegment(value: 1, label: Text('အလတ်')),
-                  ButtonSegment(value: 2, label: Text('အကြီး')),
-                ],
-                selected: {selectedArabicFontSize},
-                onSelectionChanged: (values) {
-                  setState(() => selectedArabicFontSize = values.first);
-                  _saveArabicDisplayPreferences();
-                },
-              ),
-              const SizedBox(height: 18),
-              Directionality(
-                textDirection: ui.TextDirection.rtl,
-                child: Text(
-                  'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: _selectedArabicFontFamily,
-                    fontSize: _duaArabicSize,
-                    height: 2,
-                    color: emerald,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text('နမူနာစာသား', style: TextStyle(color: emerald)),
-            ]),
-          ),
-        ),
-        const SizedBox(height: 24),
-        const SizedBox(height: 22),
         const Text(
-          'Kalimah & Durood Font Size',
-          style: TextStyle(
-            color: emerald,
-            fontSize: 17,
-            fontWeight: FontWeight.bold,
-          ),
+          'ကလိမာဟ်နှင့် ဒရူးဒ် စာလုံးအရွယ်အစား',
+          style: TextStyle(color: emerald, fontSize: 17, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
         Card(
@@ -4048,9 +3995,9 @@ class _MentorHomeState extends State<MentorHome> {
             padding: const EdgeInsets.all(14),
             child: SegmentedButton<int>(
               segments: const [
-                ButtonSegment(value: 0, label: Text('30')),
-                ButtonSegment(value: 1, label: Text('36')),
-                ButtonSegment(value: 2, label: Text('40')),
+                ButtonSegment(value: 0, label: Text('အသေး')),
+                ButtonSegment(value: 1, label: Text('အလတ်')),
+                ButtonSegment(value: 2, label: Text('အကြီး')),
               ],
               selected: {selectedKalimahDuroodSize},
               onSelectionChanged: (values) {
@@ -4062,6 +4009,7 @@ class _MentorHomeState extends State<MentorHome> {
             ),
           ),
         ),
+        const SizedBox(height: 24),
         const Text('Qur’an PDF ရွေးချယ်ရန်', style: TextStyle(color: emerald, fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 6),
         const Text('Default Qur’an PDF ကို App ထဲတွင် ထည့်ထားသည်။ ဒုတိယနေရာတွင် မိမိ PDF ကို Import လုပ်နိုင်ပြီး ဖျက်ပါက Default သို့ ပြန်ပြောင်းမည်။', style: TextStyle(color: emerald, fontSize: 12)),
@@ -4425,16 +4373,31 @@ class _MentorHomeState extends State<MentorHome> {
                       horizontal: 12,
                       vertical: 24,
                     ),
-                    child: Text(
-                      kalimahTexts[index],
-                      textDirection: ui.TextDirection.rtl,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'AlQuranIndoPak',
-                        fontSize: _kalimahDuroodArabicSize,
-                        height: 2.1,
-                        color: emerald,
-                      ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          kalimahTexts[index],
+                          textDirection: ui.TextDirection.rtl,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'AlQuranIndoPak',
+                            fontSize: _kalimahDuroodArabicSize,
+                            height: 2.1,
+                            color: emerald,
+                          ),
+                        ),
+                        const SizedBox(height: 24),
+                        Text(
+                          kalimahMeanings[index],
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: _kalimahDuroodArabicSize,
+                            height: 1.7,
+                            color: emerald,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
