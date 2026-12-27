@@ -4392,7 +4392,7 @@ class _MentorHomeState extends State<MentorHome> {
                           kalimahMeanings[index],
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: _kalimahDuroodArabicSize,
+                            fontSize: const [18.0, 20.0, 22.0][selectedKalimahDuroodSize],
                             height: 1.7,
                             color: emerald,
                           ),
