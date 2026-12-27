@@ -485,201 +485,247 @@ const List<DuaEntry> hadithDuas = [
 ];
 const List<DuaEntry> rabbanaDuas = [
   DuaEntry(
+    title: 'ဒုအာလက်ခံတော်မူရန်',
     arabic: 'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ',
     transliteration: 'Rabbana taqabbal minna innaka Antas-Samee’ul-Aleem.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့ထံမှ လက်ခံတော်မူပါ။ အမှန်စင်စစ် အရှင်သည် အလုံးစုံကြားသိတော်မူပြီး အလုံးစုံသိမြင်တော်မူသောအရှင် ဖြစ်ပါသည်။',
   ),
   DuaEntry(
+    title: 'အစ္စလာမ်အပေါ် တည်မြဲစေရန်',
     arabic: 'رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِنْ ذُرِّيَّتِنَا أُمَّةً مُسْلِمَةً لَكَ وَأَرِنَا مَنَاسِكَنَا وَتُبْ عَلَيْنَا إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ',
     transliteration: 'Rabbana waj’alna muslimayni laka wa min dhurriyyatina ummatan muslimatan laka wa arina manasikana wa tub alayna innaka Antat-Tawwabur-Raheem.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့နှစ်ဦးကို အရှင့်အမိန့်နာခံသူများ ဖြစ်စေတော်မူပါ။ ကျွန်ုပ်တို့၏ မျိုးဆက်များထဲမှလည်း အရှင့်အမိန့်နာခံသော လူမျိုးတစ်စု ဖြစ်စေတော်မူပါ။ ကျွန်ုပ်တို့၏ ဝတ်ပြုနည်းများကို ပြသတော်မူပြီး ကျွန်ုပ်တို့၏ နောင်တကို လက်ခံတော်မူပါ။ အရှင်သည် နောင်တလက်ခံတော်မူသော၊ အလွန်ကရုဏာထားတော်မူသောအရှင် ဖြစ်ပါသည်။',
   ),
   DuaEntry(
+    title: 'ဤလောကနှင့် နောင်တမလွန်ဘဝ ကောင်းကျိုးရရန်',
     arabic: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
     transliteration: 'Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina adhaban-nar.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ဤလောက၌ ကောင်းကျိုးကိုလည်းကောင်း၊ နောင်တမလွန်ဘဝ၌ ကောင်းကျိုးကိုလည်းကောင်း ပေးသနားတော်မူပြီး ငရဲမီး၏ ပြစ်ဒဏ်မှ ကာကွယ်တော်မူပါ။',
   ),
   DuaEntry(
+    title: 'သည်းခံနိုင်စွမ်းနှင့် အောင်မြင်မှုရရန်',
     arabic: 'رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ',
     transliteration: 'Rabbana afrigh alayna sabran wa thabbit aqdamana wansurna alal-qawmil-kafireen.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့အပေါ် သည်းခံနိုင်စွမ်းကို အပြည့်အဝ ပေးသနားတော်မူပါ။ ကျွန်ုပ်တို့၏ ခြေလှမ်းများကို မြဲမြံစေတော်မူပြီး မယုံကြည်သူတို့နှင့် ရင်ဆိုင်ရာတွင် ကူညီတော်မူပါ။',
   ),
   DuaEntry(
+    title: 'မေ့လျော့ခြင်းနှင့် အမှားများအတွက် ခွင့်လွှတ်တော်မူရန်',
     arabic: 'رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا',
     transliteration: 'Rabbana la tu’akhidhna in nasina aw akhta’na.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့ မေ့လျော့မိခြင်း သို့မဟုတ် မှားယွင်းမိခြင်းရှိပါက အပြစ်ယူတော်မမူပါနှင့်။',
   ),
   DuaEntry(
+    title: 'လေးလံသောဝန်ထုပ်ဝန်ပိုး မတင်စေရန်',
     arabic: 'رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا',
     transliteration: 'Rabbana wa la tahmil alayna isran kama hamaltahu alal-ladhina min qablina.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့အရင်လူများအပေါ် တင်ခဲ့သကဲ့သို့ လေးလံသောဝန်ကို ကျွန်ုပ်တို့အပေါ် မတင်တော်မူပါနှင့်။',
   ),
   DuaEntry(
+    title: 'မခံနိုင်သောဝန်မှ ကင်းဝေးပြီး ကူညီတော်မူရန်',
     arabic: 'رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ',
     transliteration: 'Rabbana wa la tuhammilna ma la taqata lana bih, wa’fu anna waghfir lana warhamna, Anta mawlana fansurna alal-qawmil-kafireen.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့ မခံနိုင်သောဝန်ကို မတင်တော်မူပါနှင့်။ ကျွန်ုပ်တို့၏ အပြစ်များကို ပယ်ဖျက်၊ ခွင့်လွှတ်ပြီး ကရုဏာထားတော်မူပါ။ အရှင်သည် ကျွန်ုပ်တို့၏ အကာအကွယ်ပေးရှင် ဖြစ်တော်မူပါသည်။',
   ),
   DuaEntry(
+    title: 'နှလုံးသားကို လမ်းမှန်ပေါ်တွင် တည်မြဲစေရန်',
     arabic: 'رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ',
     transliteration: 'Rabbana la tuzigh qulubana ba’da idh hadaytana wa hab lana min ladunka rahmah innaka Antal-Wahhab.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ လမ်းမှန်ပြသတော်မူပြီးနောက် ကျွန်ုပ်တို့၏ နှလုံးသားများကို လမ်းလွဲမသွားစေတော်မူပါနှင့်။ အရှင့်ထံတော်မှ ကရုဏာတော်ကို ပေးသနားတော်မူပါ။ အရှင်သည် အလွန်ပေးကမ်းတော်မူသောအရှင် ဖြစ်ပါသည်။',
   ),
   DuaEntry(
+    title: 'ရှင်ပြန်ထမြောက်ရာနေ့တွင် စုရုံးခြင်းအကြောင်း',
     arabic: 'رَبَّنَا إِنَّكَ جَامِعُ النَّاسِ لِيَوْمٍ لَا رَيْبَ فِيهِ إِنَّ اللَّهَ لَا يُخْلِفُ الْمِيعَادَ',
     transliteration: 'Rabbana innaka jami’un-nasi li-yawmin la rayba fih, innallaha la yukhliful-mi’ad.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ သံသယမရှိသော နေ့တစ်နေ့တွင် လူသားအားလုံးကို အရှင် စုရုံးစေတော်မူမည် ဖြစ်ပါသည်။ အလ္လာဟ်အရှင်မြတ်သည် ကတိတော်ကို ဖောက်ဖျက်တော်မမူပါ။',
   ),
   DuaEntry(
+    title: 'အပြစ်များကို ခွင့်လွှတ်ပြီး ငရဲမှ ကာကွယ်တော်မူရန်',
     arabic: 'رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ',
     transliteration: 'Rabbana innana amanna faghfir lana dhunubana wa qina adhaban-nar.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့သည် ယုံကြည်ပါပြီ။ ထို့ကြောင့် ကျွန်ုပ်တို့၏ အပြစ်များကို ခွင့်လွှတ်တော်မူပြီး ငရဲမီး၏ ပြစ်ဒဏ်မှ ကာကွယ်တော်မူပါ။',
   ),
   DuaEntry(
+    title: 'ယုံကြည်သူများအဖြစ် သက်သေခံနိုင်ရန်',
     arabic: 'رَبَّنَا آمَنَّا بِمَا أَنْزَلْتَ وَاتَّبَعْنَا الرَّسُولَ فَاكْتُبْنَا مَعَ الشَّاهِدِينَ',
     transliteration: 'Rabbana amanna bima anzalta wattaba’nar-rasula faktubna ma’ash-shahideen.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ အရှင်ချမှတ်ပေးသနားတော်မူသော ကျမ်းတော်ကို ယုံကြည်ပြီး တမန်တော်ကိုလည်း လိုက်နာခဲ့ပါပြီ။ ထို့ကြောင့် သက်သေခံသူများအတွင်း ကျွန်ုပ်တို့ကို မှတ်တမ်းတင်တော်မူပါ။',
   ),
   DuaEntry(
+    title: 'အပြစ်များနှင့် လွန်ကျူးမှုများကို ခွင့်လွှတ်တော်မူရန်',
     arabic: 'رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ',
     transliteration: 'Rabbanaghfir lana dhunubana wa israfana fi amrina wa thabbit aqdamana wansurna alal-qawmil-kafireen.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့၏ အပြစ်များနှင့် လုပ်ရပ်များတွင် ကျူးလွန်မိသော လွန်ကဲမှုများကို ခွင့်လွှတ်တော်မူပါ။ ကျွန်ုပ်တို့၏ ခြေလှမ်းများကို မြဲမြံစေပြီး ကူညီတော်မူပါ။',
   ),
   DuaEntry(
+    title: 'ငရဲပြစ်ဒဏ်မှ ကာကွယ်တော်မူရန်',
     arabic: 'رَبَّنَا مَا خَلَقْتَ هَذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ',
     transliteration: 'Rabbana ma khalaqta hadha batilan subhanaka faqina adhaban-nar.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ဤအရာများကို အချည်းနှီး ဖန်ဆင်းတော်မူခဲ့ခြင်း မဟုတ်ပါ။ အရှင်သည် အပြစ်ကင်းစင်တော်မူပါသည်။ ထို့ကြောင့် ငရဲမီး၏ ပြစ်ဒဏ်မှ ကာကွယ်တော်မူပါ။',
   ),
   DuaEntry(
+    title: 'ငရဲပြစ်ဒဏ်နှင့် အရှက်ရခြင်းမှ ကင်းဝေးရန်',
     arabic: 'رَبَّنَا إِنَّكَ مَنْ تُدْخِلِ النَّارَ فَقَدْ أَخْزَيْتَهُ وَمَا لِلظَّالِمِينَ مِنْ أَنْصَارٍ',
     transliteration: 'Rabbana innaka man tudkhilin-nara faqad akhzaytahu wa ma liz-zalimina min ansar.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ အရှင်က ငရဲမီးထဲသို့ ဝင်စေတော်မူသူသည် အမှန်ပင် အရှက်ရသူ ဖြစ်သွားပါပြီ။ မတရားပြုသူများအတွက် ကူညီမည့်သူ မရှိပါ။',
   ),
   DuaEntry(
+    title: 'ယုံကြည်ခြင်းသို့ ဖိတ်ခေါ်သံကို တုံ့ပြန်ရန်',
     arabic: 'رَبَّنَا إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِي لِلْإِيمَانِ أَنْ آمِنُوا بِرَبِّكُمْ فَآمَنَّا',
     transliteration: 'Rabbana innana sami’na munadiyan yunadi lil-imani an aminu bi-rabbikum fa-amanna.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ “သင်တို့၏အရှင်ကို ယုံကြည်ကြလော့” ဟု ယုံကြည်ခြင်းသို့ ဖိတ်ခေါ်သူ၏ အသံကို ကြားခဲ့ရပြီး ကျွန်ုပ်တို့လည်း ယုံကြည်ခဲ့ပါပြီ။',
   ),
   DuaEntry(
+    title: 'အပြစ်များကို ပယ်ဖျက်ပြီး ဖြောင့်မတ်သူများနှင့်အတူ ရှိရန်',
     arabic: 'رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ',
     transliteration: 'Rabbana faghfir lana dhunubana wa kaffir anna sayyi’atina wa tawaffana ma’al-abrar.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့၏ အပြစ်များကို ခွင့်လွှတ်ပြီး မကောင်းမှုများကို ပယ်ဖျက်တော်မူပါ။ ဖြောင့်မတ်သူများနှင့်အတူ ကွယ်လွန်စေတော်မူပါ။',
   ),
   DuaEntry(
+    title: 'ရှင်ပြန်ထမြောက်ရာနေ့တွင် အရှက်မရစေရန်',
     arabic: 'رَبَّنَا وَآتِنَا مَا وَعَدْتَنَا عَلَى رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ الْقِيَامَةِ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ',
     transliteration: 'Rabbana wa atina ma wa’adtana ala rusulika wa la tukhzina yawmal-qiyamah innaka la tukhliful-mi’ad.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ အရှင်၏ တမန်တော်များမှတစ်ဆင့် ကတိပြုထားတော်မူသော အရာများကို ပေးသနားတော်မူပါ။ ရှင်ပြန်ထမြောက်ရာနေ့တွင် ကျွန်ုပ်တို့ကို အရှက်မရစေတော်မူပါနှင့်။ အရှင်သည် ကတိတော်ကို မဖောက်ဖျက်ပါ။',
   ),
   DuaEntry(
+    title: 'ယုံကြည်သူများအဖြစ် သက်သေခံနိုင်ရန်',
     arabic: 'رَبَّنَا آمَنَّا فَاكْتُبْنَا مَعَ الشَّاهِدِينَ',
     transliteration: 'Rabbana amanna faktubna ma’ash-shahideen.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့ ယုံကြည်ပါပြီ။ ထို့ကြောင့် သက်သေခံသူများအတွင်း ကျွန်ုပ်တို့ကို မှတ်တမ်းတင်တော်မူပါ။',
   ),
   DuaEntry(
+    title: 'ကောင်းကင်မှ ရိက္ခာတော် ပေးသနားရန်',
     arabic: 'اللَّهُمَّ رَبَّنَا أَنْزِلْ عَلَيْنَا مَائِدَةً مِنَ السَّمَاءِ تَكُونُ لَنَا عِيدًا لِأَوَّلِنَا وَآخِرِنَا وَآيَةً مِنْكَ وَارْزُقْنَا وَأَنْتَ خَيْرُ الرَّازِقِينَ',
     transliteration: 'Allahumma Rabbana anzil alayna ma’idatam minas-sama’i takunu lana eidal-li-awwalina wa akhirina wa ayatam-minka warzuqna wa Anta khayrur-raziqeen.',
     meaning: 'အို အလ္လာဟ်၊ ကျွန်ုပ်တို့၏အရှင်၊ ကောင်းကင်မှ စားပွဲတော်တစ်ခုကို ချပေးသနားတော်မူပါ။ ၎င်းသည် ကျွန်ုပ်တို့၏ ရှေ့လူနောက်လူတို့အတွက် ပွဲနေ့နှင့် အရှင့်ထံတော်မှ နိမိတ်လက္ခဏာ ဖြစ်ပါစေ။ ကျွန်ုပ်တို့အား ရိက္ခာပေးသနားတော်မူပါ။ အရှင်သည် အကောင်းဆုံး ရိက္ခာပေးသနားတော်မူသောအရှင် ဖြစ်ပါသည်။',
   ),
   DuaEntry(
+    title: 'မိမိကိုယ်ကို ပြုမိသောအပြစ်များ ခွင့်လွှတ်တော်မူရန်',
     arabic: 'رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ',
     transliteration: 'Rabbana zalamna anfusina wa il-lam taghfir lana wa tarhamna lanakunanna minal-khasireen.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့သည် မိမိကိုယ်ကို မတရားပြုမိခဲ့ပါသည်။ အရှင်က ခွင့်မလွှတ်၊ ကရုဏာမထားတော်မူပါက ကျွန်ုပ်တို့သည် အရှုံးသမားများ ဖြစ်သွားပါမည်။',
   ),
   DuaEntry(
+    title: 'မတရားပြုသူများနှင့်အတူ မဖြစ်စေရန်',
     arabic: 'رَبَّنَا لَا تَجْعَلْنَا مَعَ الْقَوْمِ الظَّالِمِينَ',
     transliteration: 'Rabbana la taj’alna ma’al-qawmiz-zalimeen.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ မတရားပြုသူများနှင့်အတူ ကျွန်ုပ်တို့ကို မဖြစ်စေတော်မူပါနှင့်။',
   ),
   DuaEntry(
+    title: 'အမှန်တရားနှင့်အညီ ဆုံးဖြတ်တော်မူရန်',
     arabic: 'رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ وَأَنْتَ خَيْرُ الْفَاتِحِينَ',
     transliteration: 'Rabban-ftah baynana wa bayna qawmina bil-haqqi wa Anta khayrul-fatiheen.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့နှင့် ကျွန်ုပ်တို့၏လူမျိုးအကြား အမှန်တရားနှင့်အညီ ဆုံးဖြတ်တော်မူပါ။ အရှင်သည် အကောင်းဆုံး ဆုံးဖြတ်တော်မူသောအရှင် ဖြစ်ပါသည်။',
   ),
   DuaEntry(
+    title: 'သည်းခံနိုင်စွမ်းနှင့် အစ္စလာမ်အပေါ် တည်မြဲစေရန်',
     arabic: 'رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَتَوَفَّنَا مُسْلِمِينَ',
     transliteration: 'Rabbana afrigh alayna sabran wa tawaffana muslimeen.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့အပေါ် သည်းခံနိုင်စွမ်းကို ပေးသနားတော်မူပြီး အရှင့်အမိန့်နာခံသူများအဖြစ် ကွယ်လွန်စေတော်မူပါ။',
   ),
   DuaEntry(
+    title: 'မတရားပြုသူများထံမှ ကယ်တင်တော်မူရန်',
     arabic: 'رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِلْقَوْمِ الظَّالِمِينَ وَنَجِّنَا بِرَحْمَتِكَ مِنَ الْقَوْمِ الْكَافِرِينَ',
     transliteration: 'Rabbana la taj’alna fitnatal lil-qawmiz-zalimeen wa najjina bi-rahmatika minal-qawmil-kafireen.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ မတရားပြုသူတို့အတွက် ကျွန်ုပ်တို့ကို စမ်းသပ်မှုတစ်ခု မဖြစ်စေတော်မူပါနှင့်။ အရှင်၏ ကရုဏာတော်ဖြင့် မယုံကြည်သူတို့ထံမှ ကျွန်ုပ်တို့ကို ကယ်တင်တော်မူပါ။',
   ),
   DuaEntry(
+    title: 'ဖုံးကွယ်ထားသမျှနှင့် ထင်ရှားသမျှကို သိတော်မူခြင်း',
     arabic: 'رَبَّنَا إِنَّكَ تَعْلَمُ مَا نُخْفِي وَمَا نُعْلِنُ وَمَا يَخْفَى عَلَى اللَّهِ مِنْ شَيْءٍ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ',
     transliteration: 'Rabbana innaka ta’lamu ma nukhfi wa ma nu’lin wa ma yakhfa alallahi min shay’in fil-ardi wa la fis-sama’.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့ ဖုံးကွယ်ထားသည်နှင့် ဖော်ပြထားသည်တို့ကို အရှင်သိတော်မူပါသည်။ မြေကြီး၌ဖြစ်စေ၊ ကောင်းကင်၌ဖြစ်စေ မည်သည့်အရာမျှ အလ္လာဟ်အရှင်မြတ်ထံမှ မဖုံးကွယ်နိုင်ပါ။',
   ),
   DuaEntry(
+    title: 'ဆွလာသ်ကို စောင့်ထိန်းနိုင်ရန်',
     arabic: 'رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ',
     transliteration: 'Rabbi-j’alni muqimas-salati wa min dhurriyyati Rabbana wa taqabbal du’a’.',
     meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ကျွန်ုပ်ကို ဆွလာသ်ကို စောင့်ထိန်းသူ ဖြစ်စေတော်မူပါ။ ကျွန်ုပ်၏ မျိုးဆက်များထဲမှလည်း ထိုသို့ဖြစ်စေတော်မူပါ။ အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်၏ ဆုတောင်းချက်ကို လက်ခံတော်မူပါ။',
   ),
   DuaEntry(
+    title: 'မိမိနှင့် မိဘများကို ခွင့်လွှတ်တော်မူရန်',
     arabic: 'رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ',
     transliteration: 'Rabbanaghfir li wa liwalidayya wa lil-mu’mineena yawma yaqumul-hisab.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ စာရင်းစစ်ဆေးမည့်နေ့တွင် ကျွန်ုပ်ကိုလည်းကောင်း၊ ကျွန်ုပ်၏ မိဘနှစ်ပါးကိုလည်းကောင်း၊ ယုံကြည်သူအားလုံးကိုလည်းကောင်း ခွင့်လွှတ်တော်မူပါ။',
   ),
   DuaEntry(
+    title: 'ကရုဏာတော်နှင့် လမ်းညွှန်မှုရရန်',
     arabic: 'رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا',
     transliteration: 'Rabbana atina mil-ladunka rahmatan wa hayyi’ lana min amrina rashada.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ အရှင့်ထံတော်မှ ကရုဏာတော်ကို ပေးသနားတော်မူပြီး ကျွန်ုပ်တို့၏ ကိစ္စရပ်များတွင် မှန်ကန်သောလမ်းညွှန်မှုကို စီစဉ်ပေးတော်မူပါ။',
   ),
   DuaEntry(
+    title: 'ဖိနှိပ်မှုနှင့် မတရားမှုကို စိုးရိမ်သည့်အခါ ဒုအာ',
     arabic: 'رَبَّنَا إِنَّنَا نَخَافُ أَنْ يَفْرُطَ عَلَيْنَا أَوْ أَنْ يَطْغَى',
     transliteration: 'Rabbana innana nakhafu an yafruta alayna aw an yatgha.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ သူသည် ကျွန်ုပ်တို့အပေါ် အလျင်အမြန် ပြစ်ဒဏ်ပေးမည် သို့မဟုတ် အလွန်အကျွံ မတရားပြုမည်ကို ကျွန်ုပ်တို့ စိုးရိမ်ပါသည်။',
   ),
   DuaEntry(
+    title: 'ခွင့်လွှတ်ခြင်းနှင့် ကရုဏာတော်ရရန်',
     arabic: 'رَبَّنَا آمَنَّا فَاغْفِرْ لَنَا وَارْحَمْنَا وَأَنْتَ خَيْرُ الرَّاحِمِينَ',
     transliteration: 'Rabbana amanna faghfir lana warhamna wa Anta khayrur-rahimeen.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့ ယုံကြည်ပါပြီ။ ကျွန်ုပ်တို့ကို ခွင့်လွှတ်ပြီး ကရုဏာထားတော်မူပါ။ အရှင်သည် ကရုဏာထားတော်မူသူများအနက် အကောင်းဆုံးအရှင် ဖြစ်ပါသည်။',
   ),
   DuaEntry(
+    title: 'ဂျဟန္နမ်ပြစ်ဒဏ်မှ ကင်းဝေးရန်',
     arabic: 'رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ إِنَّ عَذَابَهَا كَانَ غَرَامًا إِنَّهَا سَاءَتْ مُسْتَقَرًّا وَمُقَامًا',
     transliteration: 'Rabbanas-rif anna adhaba Jahannama inna adh abakana gharama; innaha sa’at mustaqarran wa muqama.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ဂျဟန္နမ်၏ ပြစ်ဒဏ်ကို ကျွန်ုပ်တို့ထံမှ ဖယ်ရှားတော်မူပါ။ ၎င်း၏ပြစ်ဒဏ်သည် အမြဲတည်မြဲသော ဝန်ထုပ်ဝန်ပိုး ဖြစ်ပါသည်။ အမှန်ပင် ၎င်းသည် နေထိုင်ရာအဖြစ်လည်းကောင်း၊ တည်းခိုရာအဖြစ်လည်းကောင်း အဆိုးဆုံး ဖြစ်ပါသည်။',
   ),
   DuaEntry(
+    title: 'မိသားစုနှင့် သားသမီးများကို မျက်စိအေးချမ်းစရာ ဖြစ်စေရန်',
     arabic: 'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا',
     transliteration: 'Rabbana hab lana min azwajina wa dhurriyyatina qurrata a’yunin waj’alna lil-muttaqeena imama.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့၏ အိမ်ထောင်ဖက်များနှင့် သားသမီးများကို မျက်စိအေးချမ်းဝမ်းမြောက်စရာ ဖြစ်စေတော်မူပါ။ ကျွန်ုပ်တို့ကိုလည်း သတိတရားရှိသူများအတွက် စံနမူနာကောင်း ဖြစ်စေတော်မူပါ။',
   ),
   DuaEntry(
+    title: 'အရှင်မြတ်၏ ခွင့်လွှတ်တော်မူခြင်းနှင့် ကျေးဇူးတုံ့ပြန်မှု',
     arabic: 'رَبَّنَا لَغَفُورٌ شَكُورٌ',
     transliteration: 'Rabbana la-Ghafurun Shakur.',
     meaning: 'ကျွန်ုပ်တို့၏အရှင်သည် အလွန်ခွင့်လွှတ်တော်မူပြီး ကျေးဇူးတုံ့ပြန်မှုကို လက်ခံတော်မူသောအရှင် ဖြစ်ပါသည်။ (ဤအချက်သည် ဆုတောင်းတောင်းဆိုချက်မဟုတ်ဘဲ အရှင်မြတ်၏ ဂုဏ်တော်ကို ဖော်ပြခြင်းဖြစ်ပါသည်။)',
   ),
   DuaEntry(
+    title: 'နောင်တရသူများအတွက် ခွင့်လွှတ်ခြင်းရရန်',
     arabic: 'رَبَّنَا وَسِعْتَ كُلَّ شَيْءٍ رَحْمَةً وَعِلْمًا فَاغْفِرْ لِلَّذِينَ تَابُوا وَاتَّبَعُوا سَبِيلَكَ وَقِهِمْ عَذَابَ الْجَحِيمِ',
     transliteration: 'Rabbana wasi’ta kulla shay’in rahmatan wa ilman faghfir lilladhina tabu wattaba’u sabilaka waqihim adh abal-Jaheem, wa man taqis-sayyi’ati yawma’idhin faqad rahimtahu wa dhalika huwal-fawzul-azeem.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ အရှင်၏ ကရုဏာတော်နှင့် အသိပညာတော်သည် အရာခပ်သိမ်းကို လွှမ်းခြုံထားပါသည်။ ထို့ကြောင့် နောင်တရပြီး အရှင်၏လမ်းကို လိုက်နာသူများကို ခွင့်လွှတ်တော်မူပြီး ငရဲပြစ်ဒဏ်မှ ကာကွယ်တော်မူပါ။',
   ),
   DuaEntry(
+    title: 'အဒ်န်ဥယျာဉ်တော်သို့ ဝင်ရောက်ခွင့်ရရန်',
     arabic: 'رَبَّنَا وَأَدْخِلْهُمْ جَنَّاتِ عَدْنٍ الَّتِي وَعَدْتَهُمْ وَمَنْ صَلَحَ مِنْ آبَائِهِمْ وَأَزْوَاجِهِمْ وَذُرِّيَّاتِهِمْ إِنَّكَ أَنْتَ الْعَزِيزُ الْحَكِيمُ وَقِهِمُ السَّيِّئَاتِ وَمَنْ تَقِ السَّيِّئَاتِ يَوْمَئِذٍ فَقَدْ رَحِمْتَهُ وَذَٰلِكَ هُوَ الْفَوْزُ الْعَظِيمُ',
     transliteration: 'Rabbana wa adkhilhum Jannati Adninillati wa’adtahum wa man salaha min aba’ihim wa azwajihim wa dhurriyyatihim innaka Antal-Azizul-Hakeem, waqihimus-sayyi’at.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ သူတို့နှင့်အတူ ဖြောင့်မတ်သူများဖြစ်သော သူတို့၏ မိဘများ၊ အိမ်ထောင်ဖက်များ၊ သားသမီးများကိုလည်း အရှင်က ကတိပြုထားသော အဒ်န်ဥယျာဉ်များသို့ ပို့ဆောင်တော်မူပါ။ အရှင်သည် အလွန်တန်ခိုးကြီးပြီး ဉာဏ်ပညာနှင့် ပြည့်စုံတော်မူသောအရှင် ဖြစ်ပါသည်။ မကောင်းမှု၏ အကျိုးဆက်များမှလည်း ကာကွယ်တော်မူပါ။',
   ),
   DuaEntry(
+    title: 'ပြစ်ဒဏ်ကို ဖယ်ရှားတော်မူရန်',
+    arabic: 'رَبَّنَا اكْشِفْ عَنَّا الْعَذَابَ إِنَّا مُؤْمِنُونَ',
+    transliteration: 'Rabbana-kshif anna al-adhaba inna mu’minun.',
+    meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့ထံမှ ပြစ်ဒဏ်ကို ဖယ်ရှားတော်မူပါ။ အမှန်စင်စစ် ကျွန်ုပ်တို့သည် ယုံကြည်သူများ ဖြစ်ပါသည်။',
+  ),
+  DuaEntry(
+    title: 'ယုံကြည်သူများအချင်းချင်း ခွင့်လွှတ်ပြီး မုန်းတီးမှုကင်းရန်',
     arabic: 'رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَحِيمٌ',
     transliteration: 'Rabbana-ghfir lana wa li-ikhwaninalladhina sabaquna bil-imani wa la taj’al fi qulubina ghillal-lilladhina amanu; Rabbana innaka Ra’ufur-Raheem.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့နှင့် ကျွန်ုပ်တို့မတိုင်မီ ယုံကြည်ခဲ့ကြသော ညီအစ်ကိုမောင်နှမများကို ခွင့်လွှတ်တော်မူပါ။ ယုံကြည်သူများအပေါ် ကျွန်ုပ်တို့၏ နှလုံးသားထဲတွင် မုန်းတီးမှု မထားမိစေတော်မူပါနှင့်။ အို ကျွန်ုပ်တို့၏အရှင်၊ အရှင်သည် အလွန်ကြင်နာတော်မူပြီး ကရုဏာထားတော်မူသောအရှင် ဖြစ်ပါသည်။',
   ),
   DuaEntry(
+    title: 'အရှင်မြတ်၏ ကြင်နာခြင်းနှင့် ကရုဏာတော်',
     arabic: 'رَبَّنَا إِنَّكَ رَءُوفٌ رَحِيمٌ',
     transliteration: 'Rabbana innaka Ra’ufur-Raheem.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ အမှန်စင်စစ် အရှင်သည် အလွန်ကြင်နာတော်မူပြီး ကရုဏာထားတော်မူသောအရှင် ဖြစ်ပါသည်။',
   ),
   DuaEntry(
+    title: 'အရှင်မြတ်အပေါ် ယုံကြည်အားကိုးရန်',
     arabic: 'رَبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ الْمَصِيرُ',
     transliteration: 'Rabbana alayka tawakkalna wa ilayka anabna wa ilaykal-maseer.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ အရှင်တစ်ပါးတည်းအပေါ် ကျွန်ုပ်တို့ ယုံကြည်အားကိုးပါသည်။ အရှင့်ထံသို့သာ ပြန်လှည့်လာကြပြီး နောက်ဆုံးပြန်ရမည့်နေရာသည်လည်း အရှင်ထံတော်ပင် ဖြစ်ပါသည်။',
   ),
   DuaEntry(
+    title: 'မယုံကြည်သူများ၏ စမ်းသပ်မှုမှ ကင်းဝေးရန်',
     arabic: 'رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِلَّذِينَ كَفَرُوا وَاغْفِرْ لَنَا رَبَّنَا إِنَّكَ أَنْتَ الْعَزِيزُ الْحَكِيمُ',
     transliteration: 'Rabbana la taj’alna fitnatal-lilladhina kafaru waghfir lana; Rabbana innaka Antal-Azizul-Hakeem.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ မယုံကြည်သူများအတွက် ကျွန်ုပ်တို့ကို စမ်းသပ်မှုတစ်ခု မဖြစ်စေတော်မူပါနှင့်။ ကျွန်ုပ်တို့ကို ခွင့်လွှတ်တော်မူပါ။ အို ကျွန်ုပ်တို့၏အရှင်၊ အရှင်သည် အလွန်တန်ခိုးကြီးပြီး ဉာဏ်ပညာနှင့် ပြည့်စုံတော်မူသောအရှင် ဖြစ်ပါသည်။',
   ),
   DuaEntry(
+    title: 'အလင်းရောင်ကို ပြည့်စုံစေပြီး ခွင့်လွှတ်တော်မူရန်',
     arabic: 'رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
     transliteration: 'Rabbana atmim lana nurana waghfir lana innaka ala kulli shay’in qadeer.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့၏ အလင်းရောင်ကို ပြည့်စုံစေတော်မူပြီး ကျွန်ုပ်တို့ကို ခွင့်လွှတ်တော်မူပါ။ အမှန်စင်စစ် အရှင်သည် အရာခပ်သိမ်းကို စွမ်းဆောင်နိုင်တော်မူသောအရှင် ဖြစ်ပါသည်။',
@@ -5298,25 +5344,78 @@ class _MentorHomeState extends State<MentorHome> {
   ];
 
   Widget _rabbanaPage() {
-    if (selectedDuaIndex != null) return _rabbanaImageDetail();
+    if (selectedDuaIndex != null) return _duaDetailPage(rabbanaDuas);
+
     return Column(children: [
-      Padding(padding: const EdgeInsets.fromLTRB(12, 12, 20, 12), child: Row(children: [
-        IconButton(onPressed: () => setState(() => duaSection = -1), icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.primary)),
-        Expanded(child: Text('Rabbana Dua (၇၀)', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 21, fontWeight: FontWeight.bold))),
-      ])),
-      Expanded(child: ListView.separated(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), itemCount: 70,
-        separatorBuilder: (_, __) => const SizedBox(height: 10),
-        itemBuilder: (context, index) => Card(
-          elevation: 1, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
-          child: ListTile(contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
-            leading: CircleAvatar(backgroundColor: Theme.of(context).colorScheme.primaryContainer, child: Text('${index + 1}', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold))),
-            title: Text(_rabbanaTitles[index], style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-            trailing: Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.primary),
-            onTap: () => setState(() { selectedDuaIndex = index; duaPageController?.dispose(); duaPageController = PageController(initialPage: index); }),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+        child: Row(children: [
+          IconButton(
+            onPressed: () => setState(() => duaSection = -1),
+            icon: Icon(Icons.arrow_back,
+                color: Theme.of(context).colorScheme.primary),
+          ),
+          Expanded(
+            child: Text(
+              'Rabbana Dua (${rabbanaDuas.length})',
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.primary,
+                fontSize: 21,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ]),
+      ),
+      Expanded(
+        child: ListView.separated(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+          itemCount: rabbanaDuas.length,
+          separatorBuilder: (_, __) => const SizedBox(height: 10),
+          itemBuilder: (context, index) => Card(
+            elevation: 1,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: BorderSide(
+                color: Theme.of(context).colorScheme.outlineVariant,
+              ),
+            ),
+            child: ListTile(
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
+              leading: CircleAvatar(
+                backgroundColor:
+                    Theme.of(context).colorScheme.primaryContainer,
+                child: Text(
+                  '${index + 1}',
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.primary,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              title: Text(
+                rabbanaDuas[index].title.isNotEmpty
+                    ? rabbanaDuas[index].title
+                    : 'ဒုအာ ${index + 1}',
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              trailing: Icon(
+                Icons.chevron_right,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              onTap: () => setState(() {
+                selectedDuaIndex = index;
+                duaPageController?.dispose();
+                duaPageController = PageController(initialPage: index);
+              }),
+            ),
           ),
         ),
-      )),
+      ),
     ]);
   }
 
