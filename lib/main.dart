@@ -1073,6 +1073,11 @@ class _MentorHomeState extends State<MentorHome> {
   bool showDuroodIbrahim = false;
   bool showLamAlifTest = false;
   bool showLamAlifEditor = false;
+  bool showArabicTextEditor = false;
+  String _arabicEditorCategory = 'kalimah';
+  int _arabicEditorIndex = 0;
+  final TextEditingController _arabicEditorController = TextEditingController();
+  final Map<String, String> _arabicTextOverrides = {};
 
   final TextEditingController _lamRawController =
       TextEditingController(text: 'جَلَا');
@@ -1482,6 +1487,7 @@ class _MentorHomeState extends State<MentorHome> {
     _loadArabicDisplayPreferences();
     _loadKalimahDuroodSize();
     _loadLamAlifEditorPreferences();
+    _loadArabicTextOverrides();
     _loadQuranPdfPreferences();
     _loadMp3Preferences();
     _loadZakatPayments();
@@ -2161,6 +2167,7 @@ class _MentorHomeState extends State<MentorHome> {
     _lamRawController.dispose();
     _lamPresentationController.dispose();
     _lamCodePointsController.dispose();
+    _arabicEditorController.dispose();
     duaPageController?.dispose();
     kalimahPageController?.dispose();
     quranPdfController?.dispose();
@@ -4593,6 +4600,304 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
 
+
+  String _arabicOverrideKey(String category, int index) =>
+      'mentor_arabic_override_${category}_$index';
+
+  Future<void> _loadArabicTextOverrides() async {
+    final prefs = await SharedPreferences.getInstance();
+    final loaded = <String, String>{};
+    for (final key in prefs.getKeys()) {
+      if (key.startsWith('mentor_arabic_override_')) {
+        final value = prefs.getString(key);
+        if (value != null) loaded[key] = value;
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _arabicTextOverrides
+        ..clear()
+        ..addAll(loaded);
+    });
+  }
+
+  List<String> get _arabicEditorItems {
+    if (_arabicEditorCategory == 'kalimah') return kalimahTitles;
+    if (_arabicEditorCategory == 'rabbana') {
+      return rabbanaDuas
+          .asMap()
+          .entries
+          .map((e) => e.value.title.isEmpty ? 'Rabbana Dua ${e.key + 1}' : e.value.title)
+          .toList();
+    }
+    return masnoonDuas
+        .asMap()
+        .entries
+        .map((e) => e.value.title.isEmpty ? 'Masnoon Dua ${e.key + 1}' : e.value.title)
+        .toList();
+  }
+
+  String get _arabicEditorOriginal {
+    if (_arabicEditorCategory == 'kalimah') {
+      return kalimahTexts[_arabicEditorIndex];
+    }
+    if (_arabicEditorCategory == 'rabbana') {
+      return rabbanaDuas[_arabicEditorIndex].arabic;
+    }
+    return masnoonDuas[_arabicEditorIndex].arabic;
+  }
+
+  String get _arabicEditorKey =>
+      _arabicOverrideKey(_arabicEditorCategory, _arabicEditorIndex);
+
+  String _arabicTextFor(String category, int index, String original) =>
+      _arabicTextOverrides[_arabicOverrideKey(category, index)] ?? original;
+
+  String _arabicTextForDua(DuaEntry dua) {
+    final rabbanaIndex = rabbanaDuas.indexOf(dua);
+    if (rabbanaIndex >= 0) {
+      return _arabicTextFor('rabbana', rabbanaIndex, dua.arabic);
+    }
+    final masnoonIndex = masnoonDuas.indexOf(dua);
+    if (masnoonIndex >= 0) {
+      return _arabicTextFor('masnoon', masnoonIndex, dua.arabic);
+    }
+    return dua.arabic;
+  }
+
+  void _selectArabicEditorItem(String category, int index) {
+    setState(() {
+      _arabicEditorCategory = category;
+      _arabicEditorIndex = index;
+      _arabicEditorController.text = _arabicTextFor(
+        category,
+        index,
+        category == 'kalimah'
+            ? kalimahTexts[index]
+            : category == 'rabbana'
+                ? rabbanaDuas[index].arabic
+                : masnoonDuas[index].arabic,
+      );
+    });
+  }
+
+  void _insertArabicMark(String mark) {
+    final value = _arabicEditorController.value;
+    final selection = value.selection;
+    final start = selection.isValid ? selection.start : value.text.length;
+    final end = selection.isValid ? selection.end : value.text.length;
+    final updated = value.text.replaceRange(start, end, mark);
+    _arabicEditorController.value = TextEditingValue(
+      text: updated,
+      selection: TextSelection.collapsed(offset: start + mark.length),
+    );
+    setState(() {});
+  }
+
+  Future<void> _saveArabicTextOverride() async {
+    final prefs = await SharedPreferences.getInstance();
+    final value = _arabicEditorController.text;
+    await prefs.setString(_arabicEditorKey, value);
+    if (!mounted) return;
+    setState(() => _arabicTextOverrides[_arabicEditorKey] = value);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Arabic စာသား သိမ်းပြီးပါပြီ')),
+    );
+  }
+
+  Future<void> _resetArabicTextOverride() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_arabicEditorKey);
+    if (!mounted) return;
+    setState(() {
+      _arabicTextOverrides.remove(_arabicEditorKey);
+      _arabicEditorController.text = _arabicEditorOriginal;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('မူရင်းစာသား ပြန်ထားပြီးပါပြီ')),
+    );
+  }
+
+  Widget _arabicTextEditorPage() {
+    final items = _arabicEditorItems;
+    final currentText = _arabicEditorController.text;
+    final marks = <MapEntry<String, String>>[
+      const MapEntry('ဇဗရ်', '\u064E'),
+      const MapEntry('ဇေရ်', '\u0650'),
+      const MapEntry('ပေရှ်', '\u064F'),
+      const MapEntry('စူကွန်', '\u0652'),
+      const MapEntry('ရှဒ်ဒါ', '\u0651'),
+      const MapEntry('မဒ်ဒါ', '\u0653'),
+      const MapEntry('အလစ်', '\u0670'),
+    ];
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 8, 12, 8),
+          child: Row(
+            children: [
+              IconButton(
+                onPressed: () => setState(() => showArabicTextEditor = false),
+                icon: const Icon(Icons.arrow_back),
+              ),
+              const Expanded(
+                child: Text(
+                  'Arabic Text Editor',
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+                ),
+              ),
+              IconButton(
+                tooltip: 'Save',
+                onPressed: _saveArabicTextOverride,
+                icon: const Icon(Icons.save_outlined),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              const Text('အမျိုးအစား ရွေးပါ',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<String>(
+                value: _arabicEditorCategory,
+                isExpanded: true,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                ),
+                items: const [
+                  DropdownMenuItem(value: 'kalimah', child: Text('Kalimah')),
+                  DropdownMenuItem(value: 'rabbana', child: Text('Rabbana Dua')),
+                  DropdownMenuItem(value: 'masnoon', child: Text('Masnoon Dua')),
+                ],
+                onChanged: (value) {
+                  if (value != null) _selectArabicEditorItem(value, 0);
+                },
+              ),
+              const SizedBox(height: 16),
+              const Text('ပြင်လိုသော စာသား ရွေးပါ',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<int>(
+                value: _arabicEditorIndex,
+                isExpanded: true,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                ),
+                items: List.generate(
+                  items.length,
+                  (index) => DropdownMenuItem(
+                    value: index,
+                    child: Text(
+                      '${index + 1}. ${items[index]}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ),
+                onChanged: (value) {
+                  if (value != null) {
+                    _selectArabicEditorItem(_arabicEditorCategory, value);
+                  }
+                },
+              ),
+              const SizedBox(height: 16),
+              const Text('Arabic စာသား ပြင်ရန်',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _arabicEditorController,
+                textDirection: ui.TextDirection.rtl,
+                textAlign: TextAlign.right,
+                minLines: 3,
+                maxLines: 8,
+                style: const TextStyle(
+                  fontFamily: 'AlQuranIndoPak',
+                  fontSize: 25,
+                  height: 2,
+                ),
+                decoration: const InputDecoration(
+                  hintText: 'Arabic စာသားကို ဒီနေရာမှာ ပြင်ပါ',
+                  border: OutlineInputBorder(),
+                ),
+                onChanged: (_) => setState(() {}),
+              ),
+              const SizedBox(height: 12),
+              const Text('Harakat ထည့်ရန် (Cursor ထားသည့်နေရာတွင် ထည့်မည်)',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: marks.map((entry) {
+                  return OutlinedButton(
+                    onPressed: () => _insertArabicMark(entry.value),
+                    child: Text('${entry.key}  ${entry.value}'),
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 18),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Text('Preview',
+                          style: TextStyle(fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 12),
+                      Directionality(
+                        textDirection: ui.TextDirection.rtl,
+                        child: SelectableText(
+                          _applyLamAlifPresentation(currentText),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontFamily: 'AlQuranIndoPak',
+                            fontSize: 29,
+                            height: 2.2,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: _saveArabicTextOverride,
+                      icon: const Icon(Icons.save),
+                      label: const Text('Save'),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: _resetArabicTextOverride,
+                      icon: const Icon(Icons.restart_alt),
+                      label: const Text('မူရင်းပြန်ထား'),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'ပြင်ဆင်ထားသော စာသားကိုသာ သိမ်းပါမည်။ မူရင်းစာသားကို မပြောင်းပါ။ '
+                'Masnoon PDF ဖိုင်များ၏ စာမျက်နှာများကိုတော့ ဤ Editor ဖြင့် မပြင်နိုင်ပါ။',
+                style: TextStyle(fontSize: 12),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   Future<void> _loadLamAlifEditorPreferences() async {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
@@ -4818,6 +5123,7 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   Widget duaPage() {
+    if (showArabicTextEditor) return _arabicTextEditorPage();
     if (showLamAlifEditor) return _lamAlifEditorPage();
     if (showLamAlifTest) return _lamAlifTestPage();
     if (showDuaSearch) return duaSearchPage();
@@ -4889,7 +5195,7 @@ class _MentorHomeState extends State<MentorHome> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          _applyLamAlifPresentation(kalimahTexts[index]),
+                          _applyLamAlifPresentation(_arabicTextFor('kalimah', index, kalimahTexts[index])),
                           textDirection: ui.TextDirection.rtl,
                           textAlign: TextAlign.center,
                           style: TextStyle(
@@ -4938,6 +5244,10 @@ class _MentorHomeState extends State<MentorHome> {
                 ),
                 IconButton(onPressed: () => setState(() { showDuaSearch = true; duaSearchController.clear(); }), icon: Icon(Icons.search, color: Theme.of(context).colorScheme.primary)),
                 IconButton(onPressed: () => setState(() => showLamAlifTest = true), icon: Icon(Icons.text_fields, color: Theme.of(context).colorScheme.primary)),
+IconButton(onPressed: () {
+  _selectArabicEditorItem('kalimah', 0);
+  setState(() => showArabicTextEditor = true);
+}, tooltip: 'Arabic Text Editor', icon: Icon(Icons.edit_note, color: Theme.of(context).colorScheme.primary)),
                   ],
             ),
             const SizedBox(height: 8),
@@ -6052,7 +6362,7 @@ class _MentorHomeState extends State<MentorHome> {
           Directionality(
             textDirection: ui.TextDirection.rtl,
             child: Text(
-              _applyLamAlifPresentation(dua.arabic),
+              _applyLamAlifPresentation(_arabicTextForDua(dua)),
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: _duaArabicSize, height: 2.35, color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w400, fontFamily: 'AlQuranIndoPak'),
             ),
