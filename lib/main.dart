@@ -4513,7 +4513,8 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   Widget _lamAlifTestPage() {
-    const samples = [
+    final samples = <(String, String)>[
+    ...const [
       ('Normal Isolated', 'لَآ'),
       ('Presentation Isolated - marks preserved', 'ﻻَٓ'),
       ('Baa + Lam + Alif (Raw Unicode)', 'بَلَا'),
@@ -4536,7 +4537,10 @@ class _MentorHomeState extends State<MentorHome> {
       ('Word: Wal Ikram (Requested)', 'وَلْاِكْرَامِ'),
       ('Word: Wal Ikram (Original)', 'وَالْإِكْرَامِ'),
       ('Word: Wal Ikram (Ligature)', 'وَاﻹِْكْرَامِ'),
-    ];
+
+    ],
+    ('Kalimah Tawhid (Full Text)', kalimahTexts[3]),
+  ];
 
     return Column(
       children: [
@@ -5194,7 +5198,7 @@ class _MentorHomeState extends State<MentorHome> {
           itemCount: kalimahTitles.length,
           onPageChanged: (index) => setState(() => selectedKalimah = index),
           itemBuilder: (context, index) {
-            
+
             final pageWidth = MediaQuery.of(context).size.width - 8;
             return SingleChildScrollView(
               padding: EdgeInsets.fromLTRB(4, 0, 4, index == 4 ? 20 : 10),
@@ -5210,15 +5214,17 @@ class _MentorHomeState extends State<MentorHome> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          _applyLamAlifPresentation(_arabicTextFor('kalimah', index, kalimahTexts[index])),
+                        Directionality(
                           textDirection: ui.TextDirection.rtl,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontFamily: 'AlQuranIndoPak',
-                            fontSize: _kalimahDuroodArabicSize,
-                            height: 2.1,
-                            color: emerald,
+                          child: Text(
+                            _applyLamAlifPresentation(_arabicTextFor('kalimah', index, kalimahTexts[index])),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontFamily: 'AlQuranIndoPak',
+                              fontSize: _kalimahDuroodArabicSize,
+                              height: 2.3,
+                              color: emerald,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 24),
@@ -6253,7 +6259,7 @@ IconButton(onPressed: () {
         itemBuilder: (context, index) => SingleChildScrollView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 16), child: _duaEntryCard(entries[index], index + 1)),
       )),
       Padding(padding: const EdgeInsets.fromLTRB(18, 4, 18, 14), child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-        OutlinedButton.icon(onPressed: selectedDuaIndex! > 0 ? () => controller.previousPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_left), label: const Text('ရှေ့')), 
+        OutlinedButton.icon(onPressed: selectedDuaIndex! > 0 ? () => controller.previousPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_left), label: const Text('ရှေ့')),
         OutlinedButton.icon(onPressed: selectedDuaIndex! < entries.length - 1 ? () => controller.nextPage(duration: const Duration(milliseconds: 220), curve: Curves.easeOut) : null, icon: const Icon(Icons.chevron_right), label: const Text('နောက်')),
       ])),
     ]);
