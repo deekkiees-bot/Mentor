@@ -1007,8 +1007,8 @@ class MentorApp extends StatelessWidget {
         elevation: 0,
       ),
       iconTheme: const IconThemeData(color: emerald),
-      textTheme: ThemeData.light().textTheme.apply(bodyColor: emerald, displayColor: emerald),
-      primaryTextTheme: ThemeData.light().primaryTextTheme.apply(bodyColor: emerald, displayColor: emerald),
+      textTheme: ThemeData.light().textTheme.apply(fontFamily: 'AlQuranIndoPak', bodyColor: emerald, displayColor: emerald),
+      primaryTextTheme: ThemeData.light().primaryTextTheme.apply(fontFamily: 'AlQuranIndoPak', bodyColor: emerald, displayColor: emerald),
       dividerColor: const Color(0xFFD6DCCB),
       navigationBarTheme: const NavigationBarThemeData(
         backgroundColor: mentorCream,
