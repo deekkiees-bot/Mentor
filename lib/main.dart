@@ -1072,6 +1072,15 @@ class _MentorHomeState extends State<MentorHome> {
   bool showKalimahs = false;
   bool showDuroodIbrahim = false;
   bool showLamAlifTest = false;
+  bool showLamAlifEditor = false;
+
+  final TextEditingController _lamRawController =
+      TextEditingController(text: 'جَلَا');
+  final TextEditingController _lamPresentationController =
+      TextEditingController(text: '\uFEA1\uFEFC');
+  final TextEditingController _lamCodePointsController =
+      TextEditingController(text: '062C 0644 0627');
+
   int? selectedKalimah;
   int? selectedDuaIndex;
   PageController? duaPageController;
@@ -1472,6 +1481,7 @@ class _MentorHomeState extends State<MentorHome> {
     _loadHijriPreferences();
     _loadArabicDisplayPreferences();
     _loadKalimahDuroodSize();
+    _loadLamAlifEditorPreferences();
     _loadQuranPdfPreferences();
     _loadMp3Preferences();
     _loadZakatPayments();
@@ -2148,6 +2158,9 @@ class _MentorHomeState extends State<MentorHome> {
     }
     zakatNisabController.dispose();
     duaSearchController.dispose();
+    _lamRawController.dispose();
+    _lamPresentationController.dispose();
+    _lamCodePointsController.dispose();
     duaPageController?.dispose();
     kalimahPageController?.dispose();
     quranPdfController?.dispose();
@@ -4537,6 +4550,12 @@ class _MentorHomeState extends State<MentorHome> {
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
               ),
+              IconButton(
+                tooltip: 'Edit samples',
+                onPressed: () =>
+                    setState(() => showLamAlifEditor = true),
+                icon: const Icon(Icons.edit_outlined),
+              ),
             ],
           ),
         ),
@@ -4573,7 +4592,233 @@ class _MentorHomeState extends State<MentorHome> {
     );
   }
 
+
+  Future<void> _loadLamAlifEditorPreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    _lamRawController.text =
+        prefs.getString('mentor_lamalif_raw') ?? 'جَلَا';
+    _lamPresentationController.text =
+        prefs.getString('mentor_lamalif_presentation') ??
+        '\uFEA1\uFEFC';
+    _lamCodePointsController.text =
+        prefs.getString('mentor_lamalif_codepoints') ?? '062C 0644 0627';
+    setState(() {});
+  }
+
+  String _lamCodePointPreview() {
+    final tokens = _lamCodePointsController.text
+        .replaceAll(',', ' ')
+        .replaceAll(RegExp(r'U\+', caseSensitive: false), '')
+        .split(RegExp(r'\s+'));
+    final output = StringBuffer();
+    for (final token in tokens) {
+      if (token.isEmpty) continue;
+      final cp = int.tryParse(token, radix: 16);
+      if (cp == null || cp < 0 || cp > 0x10FFFF ||
+          (cp >= 0xD800 && cp <= 0xDFFF)) {
+        continue;
+      }
+      output.write(String.fromCharCode(cp));
+    }
+    return output.toString();
+  }
+
+  Future<void> _saveLamAlifEditor() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('mentor_lamalif_raw', _lamRawController.text);
+    await prefs.setString(
+      'mentor_lamalif_presentation',
+      _lamPresentationController.text,
+    );
+    await prefs.setString(
+      'mentor_lamalif_codepoints',
+      _lamCodePointsController.text,
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Lam-Alif samples saved')),
+    );
+  }
+
+  Future<void> _copyLamAlifEditorText(String value) async {
+    await Clipboard.setData(ClipboardData(text: value));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Copied')),
+    );
+  }
+
+  Widget _lamAlifEditorPage() {
+    final codePointText = _lamCodePointPreview();
+
+    Widget preview(String heading, String value, {bool applyShape = false}) {
+      final shown = applyShape ? _applyLamAlifPresentation(value) : value;
+      return Card(
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(heading,
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 12),
+              Directionality(
+                textDirection: ui.TextDirection.rtl,
+                child: SelectableText(
+                  shown,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'AlQuranIndoPak',
+                    fontSize: 34,
+                    height: 2.2,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
+                ),
+              ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  onPressed: () => _copyLamAlifEditorText(value),
+                  icon: const Icon(Icons.copy, size: 17),
+                  label: const Text('Copy'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    const inputBorder = OutlineInputBorder();
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+          child: Row(
+            children: [
+              IconButton(
+                onPressed: () => setState(() => showLamAlifEditor = false),
+                icon: const Icon(Icons.arrow_back),
+              ),
+              const Expanded(
+                child: Text(
+                  'Lam-Alif Font Editor',
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+                ),
+              ),
+              IconButton(
+                tooltip: 'Save',
+                onPressed: _saveLamAlifEditor,
+                icon: const Icon(Icons.save_outlined),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              const Text('1. Raw Arabic Unicode',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _lamRawController,
+                textDirection: ui.TextDirection.rtl,
+                maxLines: 2,
+                style: const TextStyle(
+                  fontFamily: 'AlQuranIndoPak',
+                  fontSize: 24,
+                ),
+                decoration: const InputDecoration(
+                  labelText: 'Raw Unicode text',
+                  hintText: 'جَلَا',
+                  border: inputBorder,
+                ),
+                onChanged: (_) => setState(() {}),
+              ),
+              preview('Raw Unicode Preview',
+                  _lamRawController.text, applyShape: true),
+              const SizedBox(height: 20),
+              const Text('2. Presentation Forms',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _lamPresentationController,
+                textDirection: ui.TextDirection.rtl,
+                maxLines: 2,
+                style: const TextStyle(
+                  fontFamily: 'AlQuranIndoPak',
+                  fontSize: 24,
+                ),
+                decoration: const InputDecoration(
+                  labelText: 'Presentation Forms',
+                  hintText: 'ﻻ',
+                  border: inputBorder,
+                ),
+                onChanged: (_) => setState(() {}),
+              ),
+              preview('Presentation Forms Preview',
+                  _lamPresentationController.text),
+              const SizedBox(height: 20),
+              const Text('3. Hex Unicode Code Points',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _lamCodePointsController,
+                textDirection: ui.TextDirection.ltr,
+                maxLines: 2,
+                decoration: const InputDecoration(
+                  labelText: 'Hex values (space or comma separated)',
+                  hintText: '062C 0644 0627',
+                  border: inputBorder,
+                ),
+                onChanged: (_) => setState(() {}),
+              ),
+              preview('Code Point Preview', codePointText,
+                  applyShape: true),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: _saveLamAlifEditor,
+                      icon: const Icon(Icons.save),
+                      label: const Text('Save'),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () {
+                        setState(() {
+                          _lamRawController.text = 'جَلَا';
+                          _lamPresentationController.text =
+                              '\uFEA1\uFEFC';
+                          _lamCodePointsController.text = '062C 0644 0627';
+                        });
+                      },
+                      icon: const Icon(Icons.restart_alt),
+                      label: const Text('Reset'),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Hex တန်ဖိုးများကို space သို့မဟုတ် comma ခြား၍ ရိုက်ထည့်နိုင်ပါတယ်။ U+062C ပုံစံလည်း အသုံးပြုနိုင်ပါတယ်။',
+                style: TextStyle(fontSize: 12),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget duaPage() {
+    if (showLamAlifEditor) return _lamAlifEditorPage();
     if (showLamAlifTest) return _lamAlifTestPage();
     if (showDuaSearch) return duaSearchPage();
     if (showDuroodIbrahim) return _duroodIbrahimPage();
