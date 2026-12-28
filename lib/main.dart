@@ -4577,6 +4577,22 @@ class _MentorHomeState extends State<MentorHome> {
                 children: [
                   Text(sample.$1),
                   const SizedBox(height: 8),
+                  const Text('Raw Unicode (Font GSUB)'),
+                  Directionality(
+                    textDirection: ui.TextDirection.rtl,
+                    child: Text(
+                      sample.$2,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: 'AlQuranIndoPak',
+                        fontSize: _kalimahDuroodArabicSize,
+                        height: 2.3,
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text('Manual Presentation Forms'),
                   Directionality(
                     textDirection: ui.TextDirection.rtl,
                     child: Text(
