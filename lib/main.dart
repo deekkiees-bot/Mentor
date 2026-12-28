@@ -92,6 +92,33 @@ String _applyLamAlifPresentation(String value) {
     0x0627: (0xFEFB, 0xFEFC), // Lam + Plain Alif
   };
 
+  // Explicit Initial and Medial forms available in AlQuran-IndoPak.ttf.
+  const joiningForms = {
+    0x0626: (0xFE8B, 0xFE8C),
+    0x0628: (0xFE91, 0xFE92),
+    0x062A: (0xFE97, 0xFE98),
+    0x062B: (0xFE9B, 0xFE9C),
+    0x062C: (0xFE9F, 0xFEA0),
+    0x062D: (0xFEA3, 0xFEA4),
+    0x062E: (0xFEA7, 0xFEA8),
+    0x0633: (0xFEB3, 0xFEB4),
+    0x0634: (0xFEB7, 0xFEB8),
+    0x0635: (0xFEBB, 0xFEBC),
+    0x0636: (0xFEBF, 0xFEC0),
+    0x0637: (0xFEC3, 0xFEC4),
+    0x0638: (0xFEC7, 0xFEC8),
+    0x0639: (0xFECB, 0xFECC),
+    0x063A: (0xFECF, 0xFED0),
+    0x0641: (0xFED3, 0xFED4),
+    0x0642: (0xFED7, 0xFED8),
+    0x0643: (0xFEDB, 0xFEDC),
+    0x0644: (0xFEDF, 0xFEE0),
+    0x0645: (0xFEE3, 0xFEE4),
+    0x0646: (0xFEE7, 0xFEE8),
+    0x0647: (0xFEEB, 0xFEEC),
+    0x064A: (0xFEF3, 0xFEF4),
+  };
+
   var i = 0;
   while (i < runes.length) {
     if (runes[i] != 0x0644) {
@@ -124,17 +151,39 @@ String _applyLamAlifPresentation(String value) {
       k++;
     }
 
-    var previous = -1;
+    var previousIndex = -1;
     for (var n = output.length - 1; n >= 0; n--) {
       if (!_isArabicCombiningMark(output[n])) {
-        previous = output[n];
+        previousIndex = n;
         break;
       }
     }
 
+    final previous =
+        previousIndex >= 0 ? output[previousIndex] : -1;
     final isFinal = _joinsNextArabicLetter(previous);
-    final forms = ligatures[alif]!;
 
+    // Convert the preceding letter to Initial or Medial form.
+    // Its combining marks remain in their original positions.
+    if (isFinal && joiningForms.containsKey(previous)) {
+      var beforePrevious = -1;
+
+      for (var n = previousIndex - 1; n >= 0; n--) {
+        if (!_isArabicCombiningMark(output[n])) {
+          beforePrevious = output[n];
+          break;
+        }
+      }
+
+      final connectsFromPrevious =
+          _joinsNextArabicLetter(beforePrevious);
+      final forms = joiningForms[previous]!;
+
+      output[previousIndex] =
+          connectsFromPrevious ? forms.$2 : forms.$1;
+    }
+
+    final forms = ligatures[alif]!;
     output.add(isFinal ? forms.$2 : forms.$1);
     output.addAll(marksAfterLam);
     output.addAll(marksAfterAlif);
@@ -4498,7 +4547,7 @@ class _MentorHomeState extends State<MentorHome> {
                   Directionality(
                     textDirection: ui.TextDirection.rtl,
                     child: Text(
-                      sample.$2,
+                      _applyLamAlifPresentation(sample.$2),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: 'AlQuranIndoPak',
