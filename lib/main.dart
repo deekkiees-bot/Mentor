@@ -81,6 +81,69 @@ bool _joinsNextArabicLetter(int rune) {
       !rightJoining.contains(rune);
 }
 
+String _applyRawLamAlifOnly(String value) {
+  final runes = value.runes.toList();
+  final output = <int>[];
+
+  const ligatures = {
+    0x0622: (0xFEF5, 0xFEF6),
+    0x0623: (0xFEF7, 0xFEF8),
+    0x0625: (0xFEF9, 0xFEFA),
+    0x0627: (0xFEFB, 0xFEFC),
+  };
+
+  var i = 0;
+  while (i < runes.length) {
+    if (runes[i] != 0x0644) {
+      output.add(runes[i]);
+      i++;
+      continue;
+    }
+
+    final marksAfterLam = <int>[];
+    var j = i + 1;
+
+    while (j < runes.length && _isArabicCombiningMark(runes[j])) {
+      marksAfterLam.add(runes[j]);
+      j++;
+    }
+
+    if (j >= runes.length || !ligatures.containsKey(runes[j])) {
+      output.add(runes[i]);
+      output.addAll(marksAfterLam);
+      i = j;
+      continue;
+    }
+
+    final alif = runes[j];
+    final marksAfterAlif = <int>[];
+    var k = j + 1;
+
+    while (k < runes.length && _isArabicCombiningMark(runes[k])) {
+      marksAfterAlif.add(runes[k]);
+      k++;
+    }
+
+    var previous = -1;
+    for (var n = output.length - 1; n >= 0; n--) {
+      if (!_isArabicCombiningMark(output[n])) {
+        previous = output[n];
+        break;
+      }
+    }
+
+    final isFinal = _joinsNextArabicLetter(previous);
+    final forms = ligatures[alif]!;
+
+    output.add(isFinal ? forms.$2 : forms.$1);
+    output.addAll(marksAfterLam);
+    output.addAll(marksAfterAlif);
+    i = k;
+  }
+
+  return String.fromCharCodes(output);
+}
+
 String _applyLamAlifPresentation(String value) {
   final runes = value.runes.toList();
   final output = <int>[];
@@ -4604,11 +4667,11 @@ class _MentorHomeState extends State<MentorHome> {
                 children: [
                   Text(sample.$1),
                   const SizedBox(height: 8),
-                  const Text('Raw Unicode (Font GSUB)'),
+                  const Text('Raw Unicode (Lam-Alif corrected)'),
                   Directionality(
                     textDirection: ui.TextDirection.rtl,
                     child: Text(
-                      sample.$2,
+                      _applyRawLamAlifOnly(sample.$2),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: 'AlQuranIndoPak',
