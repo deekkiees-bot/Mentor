@@ -4526,6 +4526,7 @@ class _MentorHomeState extends State<MentorHome> {
       ('Jeem + Lam-Alif (Connected Jeem)', '\uFEA0\uFEFC'),
       ('Hab (Raw)', 'حب'),
       ('Jabal (Raw)', 'جبل'),
+      ('Al-Jalalah (Raw Unicode)', 'الْجَلَالِ'),
       ('Jeem + Alif + Hamza (Raw)', 'جإ'),
       ('Meem + Lam + Alif (Raw Unicode)', 'مَلَا'),
     ('Meem + Lam-Alif (Explicit Forms)', '\uFEE3\u064E\uFEFC\u064E'),
