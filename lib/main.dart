@@ -4579,7 +4579,7 @@ class _MentorHomeState extends State<MentorHome> {
     final samples = <(String, String)>[
       ('Test 1 - Lam Original (U+0644)', 'ذُا\u0644\u0652جَلَالِ'),
       ('Test 2 - Jeem Original (U+062C)', 'ذُالْ\u062Cَلَالِ'),
-      ('Test 3 - Lam Initial (U+FEDF)', 'ذُا\uFEDF\u0652جَلَالِ'),
+      ('Test 3 - Lam Initial + Jeem Medial (U+FEDF + U+FEA0)', 'ذُا\uFEDF\u0652\uFEA0َلَالِ'),
       ('Test 4 - Lam Medial (U+FEE0)', 'ذُا\uFEE0\u0652جَلَالِ'),
       ('Test 5 - Jeem Initial (U+FE9F)', 'ذُالْ\uFE9Fَلَالِ'),
       ('Test 6 - Jeem Medial (U+FEA0)', 'ذُالْ\uFEA0َلَالِ'),
