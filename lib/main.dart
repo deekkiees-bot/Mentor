@@ -1139,6 +1139,7 @@ class _MentorHomeState extends State<MentorHome> {
   bool showArabicTextEditor = false;
   String _arabicEditorCategory = 'kalimah';
   int _arabicEditorIndex = 0;
+  String _arabicEditorMode = 'Arabic';
   final TextEditingController _arabicEditorController = TextEditingController();
   final Map<String, String> _arabicTextOverrides = {};
 
@@ -4579,7 +4580,7 @@ class _MentorHomeState extends State<MentorHome> {
     final samples = <(String, String)>[
       ('Test 1 - Lam Original (U+0644)', 'ذُا\u0644\u0652جَلَالِ'),
       ('Test 2 - Jeem Original (U+062C)', 'ذُالْ\u062Cَلَالِ'),
-      ('Test 3 - Lam Initial + Jeem Medial (U+FEDF + U+FEA0)', 'ذُا\uFEDF\u0652\uFEA0َلَالِ'),
+      ('Test 3 - Lam Initial (U+FEDF)', 'ذُا\uFEDF\u0652جَلَالِ'),
       ('Test 4 - Lam Medial (U+FEE0)', 'ذُا\uFEE0\u0652جَلَالِ'),
       ('Test 5 - Jeem Initial (U+FE9F)', 'ذُالْ\uFE9Fَلَالِ'),
       ('Test 6 - Jeem Medial (U+FEA0)', 'ذُالْ\uFEA0َلَالِ'),
@@ -4868,17 +4869,44 @@ class _MentorHomeState extends State<MentorHome> {
                 },
               ),
               const SizedBox(height: 16),
-              const Text('Arabic စာသား ပြင်ရန်',
+              const Text('စာရေးမုဒ် ရွေးပါ',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<String>(
+                value: _arabicEditorMode,
+                isExpanded: true,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                ),
+                items: const [
+                  DropdownMenuItem(value: 'Arabic', child: Text('Arabic')),
+                  DropdownMenuItem(value: 'Myanmar', child: Text('မြန်မာ')),
+                  DropdownMenuItem(value: 'Mixed', child: Text('Arabic + မြန်မာ + English')),
+                ],
+                onChanged: (value) {
+                  if (value != null) {
+                    setState(() => _arabicEditorMode = value);
+                  }
+                },
+              ),
+              const SizedBox(height: 16),
+              const Text('စာသား ပြင်ရန်',
                   style: TextStyle(fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
               TextField(
                 controller: _arabicEditorController,
-                textDirection: ui.TextDirection.rtl,
-                textAlign: TextAlign.right,
+                textDirection: _arabicEditorMode == 'Arabic'
+                    ? ui.TextDirection.rtl
+                    : ui.TextDirection.ltr,
+                textAlign: _arabicEditorMode == 'Arabic'
+                    ? TextAlign.right
+                    : TextAlign.left,
                 minLines: 3,
                 maxLines: 8,
-                style: const TextStyle(
-                  fontFamily: 'AlQuranIndoPak',
+                style: TextStyle(
+                  fontFamily: _arabicEditorMode == 'Arabic'
+                      ? 'AlQuranIndoPak'
+                      : null,
                   fontSize: 25,
                   height: 2,
                 ),
@@ -4913,12 +4941,16 @@ class _MentorHomeState extends State<MentorHome> {
                           style: TextStyle(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 12),
                       Directionality(
-                        textDirection: ui.TextDirection.rtl,
+                        textDirection: _arabicEditorMode == 'Arabic'
+                            ? ui.TextDirection.rtl
+                            : ui.TextDirection.ltr,
                         child: SelectableText(
                           _applyLamAlifPresentation(currentText),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontFamily: 'AlQuranIndoPak',
+                          style: TextStyle(
+                            fontFamily: _arabicEditorMode == 'Arabic'
+                                ? 'AlQuranIndoPak'
+                                : null,
                             fontSize: 29,
                             height: 2.2,
                           ),
