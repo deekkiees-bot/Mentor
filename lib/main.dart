@@ -5389,14 +5389,12 @@ class _MentorHomeState extends State<MentorHome> {
 
   Future<void> _addIslamicBook() async {
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final picked = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: ['pdf'],
       );
 
-      if (result == null || result.files.isEmpty) return;
-
-      final picked = result.files.single;
+      if (picked == null) return;
       final sourcePath = picked.path;
       if (sourcePath == null || sourcePath.isEmpty) return;
 
