@@ -3491,6 +3491,7 @@ class _MentorHomeState extends State<MentorHome> {
   String hijriCountry = 'Myanmar';
   int hijriAdjustmentDays = 0;
   bool showDuaSearch = false;
+  bool showDuaSettings = false;
   final TextEditingController duaSearchController = TextEditingController();
   int hijriMonthOffset = 0;
   DateTime? selectedHijriCalendarDate;
@@ -3617,6 +3618,70 @@ class _MentorHomeState extends State<MentorHome> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _duaSettingsButton() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: IconButton(
+          tooltip: 'Dua Settings',
+          onPressed: () => setState(() => showDuaSettings = true),
+          icon: Icon(
+            Icons.settings_outlined,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget duaSettingsPage() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+          child: Row(
+            children: [
+              IconButton(
+                onPressed: () => setState(() => showDuaSettings = false),
+                icon: Icon(
+                  Icons.arrow_back,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+              Expanded(
+                child: Text(
+                  'Dua Settings',
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.primary,
+                    fontSize: 21,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+            children: [
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  child: _duaFontSizeControl(),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -4631,6 +4696,7 @@ class _MentorHomeState extends State<MentorHome> {
       }
     }
     if (selectedIndex == 2) {
+      if (showDuaSettings) { setState(() => showDuaSettings = false); return false; }
       if (showDuaSearch) { setState(() => showDuaSearch = false); return false; }
       if (showLamAlifTest) {
         setState(() {
@@ -4714,6 +4780,7 @@ class _MentorHomeState extends State<MentorHome> {
             showZakatFromMore = false;
             showNamazFromMore = false;
             showSettingsFromMore = false;
+          showDuaSettings = false;
           showQuranPdfSelectionFromSettings = false;
             showNotificationSettingsFromMore = false;
           });
@@ -8025,6 +8092,7 @@ entry.key),
   }
 
   Widget duaPage() {
+    if (showDuaSettings) return duaSettingsPage();
     if (showArabicTextEditor) return _arabicTextEditorPage();
     if (showLamAlifEditor) return _lamAlifEditorPage();
     if (showLamAlifTest) return _lamAlifTestPage();
@@ -8157,7 +8225,7 @@ IconButton(onPressed: () {
                   ],
             ),
             const SizedBox(height: 8),
-            _duaFontSizeControl(),
+            _duaSettingsButton(),
             const Text(
               'နေ့စဉ်ဖတ်ရွတ်နိုင်သော ဒုအာများ',
               style: TextStyle(color: const Color(0xFF55745F), fontSize: 14),
@@ -8231,7 +8299,7 @@ IconButton(onPressed: () {
               ],
           ),
         ),
-        _duaFontSizeControl(),
+        _duaSettingsButton(),
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -8315,7 +8383,7 @@ IconButton(onPressed: () {
               ],
             ),
           ),
-          _duaFontSizeControl(),
+          _duaSettingsButton(),
           Expanded(
             child: ListView.separated(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -8421,7 +8489,7 @@ IconButton(onPressed: () {
             ],
           ),
         ),
-        _duaFontSizeControl(),
+        _duaSettingsButton(),
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -8562,7 +8630,7 @@ IconButton(onPressed: () {
             ],
           ),
         ),
-        _duaFontSizeControl(),
+        _duaSettingsButton(),
         Expanded(
           child: PageView.builder(
             controller: controller,
@@ -9273,7 +9341,7 @@ IconButton(onPressed: () {
           ),
         ]),
       ),
-      _duaFontSizeControl(),
+      _duaSettingsButton(),
       Expanded(
         child: ListView.separated(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -9354,7 +9422,7 @@ IconButton(onPressed: () {
           Expanded(child: Text('${selectedDuaIndex! + 1} / ${entries.length}', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold, fontSize: 18))),
         ]),
       ),
-      _duaFontSizeControl(),
+      _duaSettingsButton(),
       Expanded(child: PageView.builder(
         controller: controller,
         itemCount: entries.length,
@@ -9390,7 +9458,7 @@ IconButton(onPressed: () {
           Expanded(child: Text('Search Dua', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 21, fontWeight: FontWeight.bold))),
         ]),
       ),
-      _duaFontSizeControl(),
+      _duaSettingsButton(),
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         child: TextField(
