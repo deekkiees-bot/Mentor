@@ -9051,6 +9051,15 @@ IconButton(onPressed: () {
       children: [
         Row(children: [
           const Expanded(child: Text('ကုရ်အာန်ကျမ်းမြတ်', style: TextStyle(color: emerald, fontSize: 22, fontWeight: FontWeight.bold))),
+        IconButton(
+          tooltip: 'Quran PDF ရွေးချယ်ရန်',
+          onPressed: () => setState(() {
+            selectedIndex = 5;
+            showQuranPdfSelectionFromSettings = true;
+            showSettingsFromMore = false;
+          }),
+          icon: const Icon(Icons.menu_book_rounded, color: emerald, size: 26),
+        ),
         ]),
         const SizedBox(height: 10),
         Container(
