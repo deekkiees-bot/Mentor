@@ -50,7 +50,6 @@ flutter:
     - assets/docs/rabbana_556_to_625_cream.pdf
     - assets/data/quran_tmp/
     - assets/quran/quran_1.pdf
-    - assets/docs/masnoon/
     - assets/fonts/licenses/
   fonts:
     - family: Amiri

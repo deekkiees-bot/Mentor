@@ -932,6 +932,237 @@ const List<DuaEntry> rabbanaDuas = [
     transliteration: 'Rabbana atmim lana nurana waghfir lana innaka ala kulli shay’in qadeer.',
     meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ ကျွန်ုပ်တို့၏ အလင်းရောင်ကို ပြည့်စုံစေတော်မူပြီး ကျွန်ုပ်တို့ကို ခွင့်လွှတ်တော်မူပါ။ အမှန်စင်စစ် အရှင်သည် အရာခပ်သိမ်းကို စွမ်းဆောင်နိုင်တော်မူသောအရှင် ဖြစ်ပါသည်။',
   ),
+
+  DuaEntry(
+    title: 'မတရားသောသူများနေထိုင်ရာမှ လွတ်မြောက်ရန်',
+    arabic: 'رَبَّنَا أَخْرِجْنَا مِنْ هَذِهِ الْقَرْيَةِ الظَّالِمِ أَهْلُهَا وَاجْعَلْ لَنَا مِنْ لَدُنْكَ وَلِيًّا وَاجْعَلْ لَنَا مِنْ لَدُنْكَ نَصِيرًا',
+    transliteration: 'Rabbana akhrijna min hadhihil-qaryatiz-zalimi ahluha waj’al lana min ladunka waliyyan waj’al lana min ladunka nasira.',
+    meaning: 'အို ကျွန်ုပ်တို့၏အရှင်၊ မတရားမှုကျူးလွန်သူများ နေထိုင်ရာ ဤမြို့မှ ကျွန်ုပ်တို့ကို ထွက်မြောက်စေတော်မူပါ။ အရှင့်ထံတော်မှ အကာအကွယ်ပေးမည့်သူနှင့် ကူညီမည့်သူကိုလည်း ခန့်ထားတော်မူပါ။',
+  ),
+  DuaEntry(
+    title: 'ကောင်းမြတ်သော သားသမီးရရှိရန်',
+    arabic: 'رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ',
+    transliteration: 'Rabbi hab li min ladunka dhurriyyatan tayyibatan innaka sami’ud-du’a.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ အရှင့်ထံတော်မှ ကောင်းမြတ်သော သားသမီးကို ချီးမြှင့်တော်မူပါ။ အမှန်စင်စစ် အရှင်သည် ဒုအာများကို ကြားသိတော်မူသောအရှင် ဖြစ်ပါသည်။',
+  ),
+  DuaEntry(
+    title: 'သားသမီးမရှိဘဲ တစ်ဦးတည်း မထားရန်',
+    arabic: 'رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنْتَ خَيْرُ الْوَارِثِينَ',
+    transliteration: 'Rabbi la tadharni fardan wa anta khayrul-warithin.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ကျွန်ုပ်အား တစ်ဦးတည်း မထားတော်မူပါနှင့်။ အရှင်သည် အမွေဆက်ခံသူတို့အနက် အကောင်းဆုံးသောအရှင် ဖြစ်ပါသည်။',
+  ),
+  DuaEntry(
+    title: 'ခွင့်လွှတ်ခြင်းနှင့် ကရုဏာတော်ရရှိရန်',
+    arabic: 'رَبِّ اغْفِرْ لِي وَارْحَمْنِي وَأَلْحِقْنِي بِرَحْمَتِكَ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ',
+    transliteration: 'Rabbi ighfir li warhamni wa alhiqni birahmatika wa anta arhamur-rahimin.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ကျွန်ုပ်ကို ခွင့်လွှတ်တော်မူပါ၊ သနားကြင်နာတော်မူပါ။ အရှင်၏ ကရုဏာတော်ဖြင့် ကျွန်ုပ်ကို လွှမ်းခြုံတော်မူပါ။ အရှင်သည် သနားကြင်နာသူတို့အနက် အကြင်နာဆုံးသောအရှင် ဖြစ်ပါသည်။',
+  ),
+  DuaEntry(
+    title: 'ရင်ကိုကျယ်ဝန်းစေပြီး အမှုကိစ္စများ လွယ်ကူစေရန်',
+    arabic: 'رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي',
+    transliteration: 'Rabbishrah li sadri wa yassir li amri wahlul ‘uqdatan min lisani yafqahu qawli.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ကျွန်ုပ်၏ရင်ကို ကျယ်ဝန်းစေတော်မူပါ။ ကျွန်ုပ်၏အမှုကိစ္စကို လွယ်ကူစေတော်မူပါ။ ကျွန်ုပ်၏လျှာမှ အတားအဆီးကို ဖြေလျှော့ပေးတော်မူပါ။ သို့မှသာ သူတို့သည် ကျွန်ုပ်၏စကားကို နားလည်ကြပါမည်။',
+  ),
+  DuaEntry(
+    title: 'ပညာနှင့် ကောင်းမြတ်သူတို့အကြား ပါဝင်ခွင့်ရရန်',
+    arabic: 'رَبِّ هَبْ لِي حُكْمًا وَأَلْحِقْنِي بِالصَّالِحِينَ وَاجْعَلْ لِي لِسَانَ صِدْقٍ فِي الْآخِرِينَ وَاجْعَلْنِي مِنْ وَرَثَةِ جَنَّةِ النَّعِيمِ',
+    transliteration: 'Rabbi hab li hukman wa alhiqni bis-salihin waj’al li lisana sidqin fil-akhirin waj’alni min warathati jannatin-na’im.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ကျွန်ုပ်အား ဉာဏ်ပညာချီးမြှင့်တော်မူပါ။ ကောင်းမြတ်သူများနှင့် ပူးပေါင်းစေတော်မူပါ။ နောင်လာနောက်သားတို့အကြား ကောင်းသောဂုဏ်သတင်းကို ရရှိစေတော်မူပြီး နိအ်မသ်ပြည့်ဝသော ဂျန္နသ်၏ အမွေဆက်ခံသူများထဲတွင် ပါဝင်စေတော်မူပါ။',
+  ),
+  DuaEntry(
+    title: 'မသိသောအရာကို တောင်းမိခြင်းမှ ကာကွယ်ရန်',
+    arabic: 'رَبِّ إِنِّي أَعُوذُ بِكَ أَنْ أَسْأَلَكَ مَا لَيْسَ لِي بِهِ عِلْمٌ وَإِلَّا تَغْفِرْ لِي وَتَرْحَمْنِي أَكُنْ مِنَ الْخَاسِرِينَ',
+    transliteration: 'Rabbi inni a’udhu bika an as’alaka ma laysa li bihi ‘ilm; wa illa taghfir li wa tarhamni akun minal-khasirin.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ကျွန်ုပ်မသိသောအရာကို အရှင့်ထံ တောင်းခံမိခြင်းမှ အရှင့်ထံ ခိုလှုံပါ၏။ အရှင်သည် ကျွန်ုပ်ကို ခွင့်မလွှတ်၊ သနားမကြင်နာပါက ကျွန်ုပ်သည် ဆုံးရှုံးသူများထဲမှ ဖြစ်သွားပါမည်။',
+  ),
+  DuaEntry(
+    title: 'အမှန်တရားဖြင့် ဆုံးဖြတ်တော်မူရန်',
+    arabic: 'رَبِّ احْكُمْ بِالْحَقِّ وَرَبُّنَا الرَّحْمَٰنُ الْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ',
+    transliteration: 'Rabbi ihkum bil-haqqi wa rabbunar-Rahmanul-musta’anu ‘ala ma tasifun.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ အမှန်တရားဖြင့် ဆုံးဖြတ်တော်မူပါ။ ကျွန်ုပ်တို့၏အရှင်သည် အလွန်ကရုဏာထားတော်မူသောအရှင် ဖြစ်ပြီး သင်တို့ပြောဆိုဖော်ပြနေသောအရာများအပေါ် အကူအညီတောင်းခံရမည့်အရှင် ဖြစ်ပါသည်။',
+  ),
+  DuaEntry(
+    title: 'မင်္ဂလာရှိသော နေရာသို့ ပို့ဆောင်တော်မူရန်',
+    arabic: 'رَبِّ أَنْزِلْنِي مُنْزَلًا مُبَارَكًا وَأَنْتَ خَيْرُ الْمُنْزِلِينَ',
+    transliteration: 'Rabbi anzilni munzalan mubarakan wa anta khayrul-munzilin.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ကျွန်ုပ်အား မင်္ဂလာရှိသော နေရာတွင် နေရာချထားတော်မူပါ။ အရှင်သည် နေရာချထားပေးသူတို့အနက် အကောင်းဆုံးသောအရှင် ဖြစ်ပါသည်။',
+  ),
+  DuaEntry(
+    title: 'မိမိနှင့် မိသားစုကို ကယ်တင်တော်မူရန်',
+    arabic: 'رَبِّ نَجِّنِي وَأَهْلِي مِمَّا يَعْمَلُونَ',
+    transliteration: 'Rabbi najjini wa ahli mimma ya’malun.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ သူတို့ပြုလုပ်နေကြသော အမှုများမှ ကျွန်ုပ်နှင့် ကျွန်ုပ်၏မိသားစုကို ကယ်တင်တော်မူပါ။',
+  ),
+  DuaEntry(
+    title: 'မကောင်းမှုကျူးလွန်သူများကို မကူညီမိရန်',
+    arabic: 'رَبِّ بِمَا أَنْعَمْتَ عَلَيَّ فَلَنْ أَكُونَ ظَهِيرًا لِلْمُجْرِمِينَ',
+    transliteration: 'Rabbi bima an’amta ‘alayya falan akuna zahiran lil-mujrimin.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ အရှင်သည် ကျွန်ုပ်အပေါ် ချီးမြှင့်တော်မူခဲ့သော ကျေးဇူးတော်ကြောင့် မကောင်းမှုကျူးလွန်သူများ၏ အားပေးကူညီသူ မဖြစ်တော့ပါ။',
+  ),
+  DuaEntry(
+    title: 'အရှင်ထံမှ ကောင်းကျိုးတောင်းခံရန်',
+    arabic: 'رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ',
+    transliteration: 'Rabbi inni lima anzalta ilayya min khayrin faqir.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ အရှင်ချီးမြှင့်ပေးတော်မူမည့် မည်သည့်ကောင်းကျိုးကိုမဆို ကျွန်ုပ်သည် အလွန်လိုအပ်နေသူ ဖြစ်ပါသည်။',
+  ),
+  DuaEntry(
+    title: 'ကောင်းမြတ်သူများထဲမှ ပါဝင်သော သားသမီးရရှိရန်',
+    arabic: 'رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ',
+    transliteration: 'Rabbi hab li minas-salihin.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ကောင်းမြတ်သူများထဲမှ သားသမီးကို ကျွန်ုပ်အား ချီးမြှင့်တော်မူပါ။',
+  ),
+  DuaEntry(
+    title: 'ကျေးဇူးတော်ကို သိတတ်ပြီး ကောင်းမှုလုပ်နိုင်ရန်',
+    arabic: 'رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَصْلِحْ لِي فِي ذُرِّيَّتِي إِنِّي تُبْتُ إِلَيْكَ وَإِنِّي مِنَ الْمُسْلِمِينَ',
+    transliteration: 'Rabbi awzi’ni an ashkura ni’mataka allati an’amta ‘alayya wa ‘ala walidayya wa an a’mala salihan tardahu wa aslih li fi dhurriyyati inni tubtu ilayka wa inni minal-muslimin.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ကျွန်ုပ်နှင့် ကျွန်ုပ်၏မိဘများအပေါ် ချီးမြှင့်တော်မူသော ကျေးဇူးတော်ကို ကျေးဇူးတင်တတ်စေရန်နှင့် အရှင်နှစ်သက်တော်မူသော ကောင်းမှုများကို ပြုလုပ်နိုင်ရန် လမ်းညွှန်တော်မူပါ။ ကျွန်ုပ်၏ သားသမီးများကိုလည်း ပြုပြင်ပေးတော်မူပါ။ ကျွန်ုပ်သည် အရှင်ထံ နောင်တရလှည့်ပြန်ပါ၏။ ကျွန်ုပ်သည် မုစ်လင်မ်တို့အနက်မှ ဖြစ်ပါသည်။',
+  ),
+  DuaEntry(
+    title: 'မိဘနှစ်ပါးအား သနားကြင်နာတော်မူရန်',
+    arabic: 'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا',
+    transliteration: 'Rabbirhamhuma kama rabbayani saghira.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ကျွန်ုပ်ငယ်စဉ်က မိဘနှစ်ပါးက ပြုစုပျိုးထောင်ခဲ့သကဲ့သို့ သူတို့နှစ်ပါးအား သနားကြင်နာတော်မူပါ။',
+  ),
+  DuaEntry(
+    title: 'မိဘများနှင့် ယုံကြည်သူအားလုံးကို ခွင့်လွှတ်ရန်',
+    arabic: 'رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَنْ دَخَلَ بَيْتِيَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ وَلَا تَزِدِ الظَّالِمِينَ إِلَّا تَبَارًا',
+    transliteration: 'Rabbighfir li wa liwalidayya wa liman dakhala baytiya mu’minan wa lil-mu’minina wal-mu’minati wa la tazidiz-zalimina illa tabara.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ကျွန်ုပ်ကိုလည်းကောင်း၊ ကျွန်ုပ်၏မိဘနှစ်ပါးကိုလည်းကောင်း၊ ယုံကြည်သူအဖြစ် ကျွန်ုပ်၏အိမ်သို့ ဝင်ရောက်သူကိုလည်းကောင်း၊ မုအ်မင်န်အမျိုးသား၊ အမျိုးသမီးအားလုံးကိုလည်းကောင်း ခွင့်လွှတ်တော်မူပါ။ မတရားသူများအတွက်မူ ပျက်စီးခြင်းမှတစ်ပါး မတိုးပွားစေတော်မူပါနှင့်။',
+  ),
+  DuaEntry(
+    title: 'မတရားသူများအုပ်စုထဲ မပါဝင်စေရန်',
+    arabic: 'رَبِّ فَلَا تَجْعَلْنِي فِي الْقَوْمِ الظَّالِمِينَ',
+    transliteration: 'Rabbi fala taj’alni fil-qawmiz-zalimin.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ကျွန်ုပ်အား မတရားသူများအုပ်စုထဲတွင် မပါဝင်စေတော်မူပါနှင့်။',
+  ),
+  DuaEntry(
+    title: 'ခွင့်လွှတ်ခြင်းနှင့် ကရုဏာတော် တောင်းခံရန်',
+    arabic: 'رَبِّ اغْفِرْ وَارْحَمْ وَأَنْتَ خَيْرُ الرَّاحِمِينَ',
+    transliteration: 'Rabbighfir warham wa anta khayrur-rahimin.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ခွင့်လွှတ်တော်မူပါ၊ သနားကြင်နာတော်မူပါ။ အရှင်သည် သနားကြင်နာသူတို့အနက် အကောင်းဆုံးသောအရှင် ဖြစ်ပါသည်။',
+  ),
+  DuaEntry(
+    title: 'မတရားသူများထံမှ ကယ်တင်တော်မူရန်',
+    arabic: 'رَبِّ نَجِّنِي مِنَ الْقَوْمِ الظَّالِمِينَ',
+    transliteration: 'Rabbi najjini minal-qawmiz-zalimin.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ မတရားသူများအုပ်စုထံမှ ကျွန်ုပ်ကို ကယ်တင်တော်မူပါ။',
+  ),
+  DuaEntry(
+    title: 'မကောင်းမှုဖျက်ဆီးသူများအပေါ် အောင်မြင်စေရန်',
+    arabic: 'رَبِّ انْصُرْنِي عَلَى الْقَوْمِ الْمُفْسِدِينَ',
+    transliteration: 'Rabbi unsurni ‘alal-qawmil-mufsidin.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ဖျက်ဆီးမကောင်းမှု ပြုလုပ်သူများအပေါ် ကျွန်ုပ်အား ကူညီအောင်မြင်စေတော်မူပါ။',
+  ),
+  DuaEntry(
+    title: 'ဂျန္နသ်တွင် အိမ်တစ်လုံးရရှိရန်',
+    arabic: 'رَبِّ ابْنِ لِي عِنْدَكَ بَيْتًا فِي الْجَنَّةِ',
+    transliteration: 'Rabbibni li ‘indaka baytan fil-jannah.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ အရှင့်အနီးတော် ဂျန္နသ်တွင် ကျွန်ုပ်အတွက် အိမ်တစ်လုံး တည်ဆောက်ပေးတော်မူပါ။',
+  ),
+  DuaEntry(
+    title: 'မြေကြီးပေါ်ရှိ မယုံကြည်သူများ၏ မကောင်းမှုမှ ကာကွယ်ရန်',
+    arabic: 'رَبِّ لَا تَذَرْ عَلَى الْأَرْضِ مِنَ الْكَافِرِينَ دَيَّارًا',
+    transliteration: 'Rabbi la tadhar ‘alal-ardi minal-kafirina dayyara.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ မြေကြီးပေါ်တွင် မယုံကြည်သူများထဲမှ တစ်ဦးတစ်ယောက်မျှ ချန်မထားတော်မူပါနှင့်။',
+  ),
+  DuaEntry(
+    title: 'မြို့တော်ကို ဘေးကင်းစေပြီး ရုပ်တုကိုးကွယ်မှုမှ ကင်းဝေးရန်',
+    arabic: 'رَبِّ اجْعَلْ هَذَا الْبَلَدَ آمِنًا وَاجْنُبْنِي وَبَنِيَّ أَنْ نَعْبُدَ الْأَصْنَامَ',
+    transliteration: 'Rabbi ij’al hadhal-balada aminan wajnubni wa baniyya an na’budal-asnam.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ဤမြို့ကို ဘေးကင်းလုံခြုံစေတော်မူပါ။ ကျွန်ုပ်နှင့် ကျွန်ုပ်၏သားသမီးများကို ရုပ်တုများကို ကိုးကွယ်ခြင်းမှ ဝေးကွာစေတော်မူပါ။',
+  ),
+  DuaEntry(
+    title: 'ငြင်းပယ်ခံရမှုအပေါ် အကူအညီတောင်းခံရန်',
+    arabic: 'رَبِّ انْصُرْنِي بِمَا كَذَّبُونِ',
+    transliteration: 'Rabbi unsurni bima kadhdhabun.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ သူတို့သည် ကျွန်ုပ်အား မုသားပြောသူဟု ငြင်းပယ်ခဲ့ကြသည့်အတွက် ကျွန်ုပ်အား ကူညီတော်မူပါ။',
+  ),
+  DuaEntry(
+    title: 'အုပ်ချုပ်ခွင့်နှင့် အာဏာတော် တောင်းခံရန်',
+    arabic: 'رَبِّ اغْفِرْ لِي وَهَبْ لِي مُلْكًا لَا يَنْبَغِي لِأَحَدٍ مِنْ بَعْدِي إِنَّكَ أَنْتَ الْوَهَّابُ',
+    transliteration: 'Rabbighfir li wa hab li mulkan la yanbaghi li-ahadin min ba’di innaka antal-Wahhab.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ကျွန်ုပ်ကို ခွင့်လွှတ်တော်မူပါ။ ကျွန်ုပ်နောက်တွင် မည်သူမျှ မရရှိနိုင်သော အုပ်ချုပ်ခွင့်ကိုလည်း ချီးမြှင့်တော်မူပါ။ အမှန်စင်စစ် အရှင်သည် အလွန်ပေးကမ်းတော်မူသောအရှင် ဖြစ်ပါသည်။',
+  ),
+  DuaEntry(
+    title: 'အပြစ်ခွင့်လွှတ်တော်မူရန်',
+    arabic: 'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي',
+    transliteration: 'Allahumma innaka afuwwun tuhibbul-afwa fafu anni.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အမှန်စင်စစ် အရှင်သည် အပြစ်များကို အလွန်ခွင့်လွှတ်တော်မူသောအရှင် ဖြစ်ပါသည်။ ခွင့်လွှတ်ခြင်းကို နှစ်သက်တော်မူသောအရှင် ဖြစ်ပါသဖြင့် ကျွန်ုပ်ကို ခွင့်လွှတ်တော်မူပါ။',
+  ),
+  DuaEntry(
+    title: 'ဂျန္နသ် ဖိရ်ဒေါ့စ်ရရှိရန်နှင့် ငရဲမီးမှ ကင်းဝေးရန်',
+    arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ جَنَّةَ الْفِرْدَوْسِ وَأَعُوذُ بِكَ مِنَ النَّارِ',
+    transliteration: 'Allahumma inni as’aluka Jannatal-Firdawsi wa a’udhu bika minan-nar.',
+    meaning: 'အို အလ္လာဟ်အရှင်၊ အရှင့်ထံတော်မှ ဂျန္နသ် ဖိရ်ဒေါ့စ်ကို တောင်းခံပါ၏။ ငရဲမီးမှလည်း အရှင်ထံ ခိုလှုံပါ၏။',
+  ),
+  DuaEntry(
+    title: 'ဒုက္ခဆင်းရဲမှ သက်သာခွင့်ရရန်',
+    arabic: 'رَبِّ إِنِّي مَسَّنِيَ الضُّرُّ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ',
+    transliteration: 'Rabbi inni massaniyad-durru wa anta arhamur-rahimin.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ အမှန်စင်စစ် ကျွန်ုပ်အား ဒုက္ခဆင်းရဲတစ်ခု သက်ရောက်လျက်ရှိပါသည်။ အရှင်သည် သနားကြင်နာသူတို့အနက် အကြင်နာဆုံးသောအရှင် ဖြစ်တော်မူပါသည်။',
+  ),
+  DuaEntry(
+    title: 'အလ္လာဟ်အရှင်အား ချီးမွမ်းကျေးဇူးတင်ရန်',
+    arabic: 'الْحَمْدُ لِلَّهِ الَّذِي فَضَّلَنَا عَلَىٰ كَثِيرٍ مِّنْ عِبَادِهِ الْمُؤْمِنِينَ',
+    transliteration: 'Alhamdu lillahil-ladhi faddalana ‘ala kathirin min ‘ibadihil-mu’minin.',
+    meaning: 'မိမိ၏ မုအ်မင်န်ကျွန်များစွာထက် ကျွန်ုပ်တို့အား ထူးမြတ်စေတော်မူသော အလ္လာဟ်အရှင်အား ချီးမွမ်းထောပနာပြုပါ၏။',
+  ),
+  DuaEntry(
+    title: 'အန္တရာယ်နှင့် မတရားမှုမှ ကာကွယ်ပေးရန်',
+    arabic: 'قَالَا رَبَّنَا إِنَّنَا نَخَافُ أَن يَفْرُطَ عَلَيْنَا أَوْ أَن يَطْغَىٰ',
+    transliteration: 'Qala rabbana innana nakhafu an yafruta ‘alayna aw an yatgha.',
+    meaning: 'ထိုသူနှစ်ဦးက “အို ကျွန်ုပ်တို့၏အရှင်၊ သူသည် ကျွန်ုပ်တို့အပေါ် အလွန်အကျွံ ပြုမူမည်ကိုလည်းကောင်း၊ ကျူးလွန်ကျော်လွန်မည်ကိုလည်းကောင်း ကျွန်ုပ်တို့ စိုးရိမ်ကြပါသည်” ဟု လျှောက်ထားခဲ့ကြသည်။',
+  ),
+  DuaEntry(
+    title: 'ကိုးကွယ်မှုအားလုံးကို အလ္လာဟ်အတွက်သာ ရည်စူးရန်',
+    arabic: 'إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ ۝١٦٢ لَا شَرِيكَ لَهُ وَبِذَٰلِكَ أُمِرْتُ وَأَنَا أَوَّلُ الْمُسْلِمِينَ ۝١٦٣',
+    transliteration: 'Inna salati wa nusuki wa mahyaya wa mamati lillahi rabbil-‘alamin. La sharika lahu wa bidhalika umirtu wa ana awwalul-muslimin.',
+    meaning: 'ဧကန်စင်စစ် ကျွန်ုပ်၏ ဆွလာသ်၊ ကိုးကွယ်ဆည်းကပ်မှုများ၊ ကျွန်ုပ်၏ အသက်ရှင်ခြင်းနှင့် သေဆုံးခြင်းတို့အားလုံးသည် စကြဝဠာအပေါင်းတို့၏ အရှင် အလ္လာဟ်အတွက်သာ ဖြစ်ပါသည်။ အရှင်၌ မည်သည့်အဖက်မျှ မရှိပါ။ ထိုအတိုင်းပင် ကျွန်ုပ်အား အမိန့်ပေးတော်မူခဲ့ပြီး ကျွန်ုပ်သည် မုစ်လင်မ်တို့အနက် ပထမဦးဆုံးသောသူ ဖြစ်ပါသည်။',
+  ),
+
+
+  DuaEntry(
+    title: 'နောင်တမလွန်ဘဝတွင် ဖြောင့်မတ်သူများနှင့် ပေါင်းစည်းရန်',
+    arabic: 'فَاطِرَ السَّمٰوٰتِ وَالْأَرْضِ أَنْتَ وَلِيِّيْ فِيْ الدُّنْيَا وَالْآخِرَةِ، تَوَفَّنِيْ مُسْلِمًا وَأَلْحِقْنِيْ بِالصَّالِحِيْنَ',
+    transliteration: 'Fatiras-samawati wal-ard, anta waliyyi fid-dunya wal-akhirah, tawaffani musliman wa alhiqni bis-salihin.',
+    meaning: 'မိုးကောင်းကင်များနှင့် မြေကြီးကို ဖန်ဆင်းတော်မူသောအရှင်၊ အရှင်သည် ဤလောကနှင့် နောင်တမလွန်ဘဝ၌ ကျွန်ုပ်၏ အုပ်ထိန်းသူ ဖြစ်တော်မူပါသည်။ ကျွန်ုပ်အား မုစ်လင်မ်အဖြစ် အသက်ဆုံးစေတော်မူပြီး ဖြောင့်မတ်သူများနှင့် ပေါင်းစည်းပေးတော်မူပါ။',
+  ),
+  DuaEntry(
+    title: 'မကောင်းမှု၏ လှည့်ဖြားမှုမှ ကာကွယ်ရန်',
+    arabic: 'رَبِّ السِّجْنُ أَحَبُّ إِلَيَّ مِمَّا يَدْعُوْنَنِيْ إِلَيْهِ وَإِلَّا تَصْرِفْ عَنِّيْ كَيْدَهُنَّ أَصْبُ إِلَيْهِنَّ وَأَكُنْ مِنَ الْجَاهِلِيْنَ',
+    transliteration: 'Rabbis-sijnu ahabbu ilayya mimma yad‘unani ilayhi wa illa tasrif ‘anni kaydahunna asbu ilayhinna wa akun minal-jahilin.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ သူတို့က ကျွန်ုပ်အား ဖိတ်ခေါ်နေသောအရာထက် ထောင်ဒဏ်ခံရခြင်းသည် ကျွန်ုပ်အတွက် ပို၍နှစ်သက်ဖွယ်ကောင်းပါသည်။ အရှင်သည် သူတို့၏ လှည့်ဖြားမှုကို ကျွန်ုပ်ထံမှ မဖယ်ရှားပေးပါက ကျွန်ုပ်သည် သူတို့ဘက်သို့ ယိမ်းယိုင်သွားပြီး အသိဉာဏ်မဲ့သူများထဲမှ ဖြစ်သွားနိုင်ပါသည်။',
+  ),
+  DuaEntry(
+    title: 'ဝမ်းနည်းပူဆွေးမှုကို အလ္လာဟ်အရှင်ထံ တင်ပြရန်',
+    arabic: 'إِنَّمَا أَشْكُوْ بَثِّيْ وَحُزْنِيْ إِلَى اللّٰهِ',
+    transliteration: 'Innama ashku baththi wa huzni ilallah.',
+    meaning: 'ကျွန်ုပ်၏ ပူဆွေးသောကနှင့် ဝမ်းနည်းမှုကို အလ္လာဟ်အရှင်ထံတော်သို့သာ တင်ပြပါသည်။',
+  ),
+  DuaEntry(
+    title: 'အရှင်မြတ်အပေါ် ယုံကြည်အားကိုးရန်',
+    arabic: 'إِنِّيْ تَوَكَّلْتُ عَلَى اللّٰهِ رَبِّيْ وَرَبِّكُمْ',
+    transliteration: 'Inni tawakkaltu ‘alallahi rabbi wa rabbikum.',
+    meaning: 'ဧကန်စင်စစ် ကျွန်ုပ်သည် ကျွန်ုပ်၏အရှင်နှင့် သင်တို့၏အရှင်ဖြစ်တော်မူသော အလ္လာဟ်အရှင်အပေါ် ယုံကြည်အားကိုးထားပါသည်။',
+  ),
+  DuaEntry(
+    title: 'အကောင်းဆုံးစောင့်ရှောက်မှုကို တောင်းခံရန်',
+    arabic: 'فَاللّٰهُ خَيْرٌ حَافِظًا وَهُوَ أَرْحَمُ الرَّاحِمِيْنَ',
+    transliteration: 'Fallahu khayrun hafizan wa huwa arhamur-rahimin.',
+    meaning: 'သို့ဖြစ်၍ အလ္လာဟ်အရှင်သည် အကောင်းဆုံးစောင့်ရှောက်တော်မူသောအရှင် ဖြစ်ပြီး သနားကြင်နာသူတို့အနက် အကြင်နာဆုံးသောအရှင်လည်း ဖြစ်တော်မူပါသည်။',
+  ),
+  DuaEntry(
+    title: 'ကျေးဇူးတော်ကို အသိအမှတ်ပြုပြီး ဖြောင့်မတ်သူများထဲ ဝင်ရောက်ရန်',
+    arabic: 'رَبِّ أَوْزِعْنِيْ أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِيْ أَنْعَمْتَ عَلَيَّ وَعَلَى وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِيْ بِرَحْمَتِكَ فِيْ عِبَادِكَ الصَّالِحِيْنَ',
+    transliteration: 'Rabbi awzi‘ni an ashkura ni‘matakallati an‘amta ‘alayya wa ‘ala walidayya wa an a‘mala salihan tardahu wa adkhilni birahmatika fi ‘ibadikas-salihin.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ အရှင်သည် ကျွန်ုပ်နှင့် ကျွန်ုပ်၏မိဘများအပေါ် ပေးသနားတော်မူခဲ့သော ကျေးဇူးတော်ကို ကျေးဇူးတင်နိုင်ရန်၊ အရှင်နှစ်သက်တော်မူသော ကောင်းမှုကို ပြုလုပ်နိုင်ရန် ကျွန်ုပ်အား လမ်းညွှန်တော်မူပါ။ အရှင်၏ ကရုဏာတော်ဖြင့် ကျွန်ုပ်အား ဖြောင့်မတ်သော ကျွန်များထဲသို့ ဝင်ရောက်စေတော်မူပါ။',
+  ),
+  DuaEntry(
+    title: 'မိဘများနှင့် ယုံကြည်သူများအတွက် ခွင့်လွှတ်တော်မူရန်',
+    arabic: 'رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ وَلِمَنْ دَخَلَ بَيْتِيَ مُؤْمِنًا وَلِلْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ',
+    transliteration: 'Rabbighfir li wa liwalidayya wa liman dakhala baytiya mu’minan wa lil-mu’minina wal-mu’minat.',
+    meaning: 'အို ကျွန်ုပ်၏အရှင်၊ ကျွန်ုပ်အားလည်းကောင်း၊ ကျွန်ုပ်၏မိဘများအားလည်းကောင်း၊ ယုံကြည်သူအဖြစ် ကျွန်ုပ်၏အိမ်ထဲသို့ ဝင်ရောက်လာသူအားလည်းကောင်း၊ မုအ်မင်န်အမျိုးသားများနှင့် မုအ်မင်န်အမျိုးသမီးများအားလုံးကိုလည်းကောင်း ခွင့်လွှတ်တော်မူပါ။',
+  ),
 ];
 
 
@@ -1137,11 +1368,19 @@ class _MentorHomeState extends State<MentorHome> {
   bool showLamAlifTest = false;
   bool showLamAlifEditor = false;
   bool showArabicTextEditor = false;
+  bool _notesLoaded = false;
+  bool _notesLoadFailed = false;
+  bool _isNoteEditorOpen = false;
+  List<Map<String, String>> _notes = [];
+  String? _editingNoteId;
+  final TextEditingController _noteTitleController = TextEditingController();
+  final TextEditingController _noteContentController = TextEditingController();
   String _arabicEditorCategory = 'kalimah';
   int _arabicEditorIndex = 0;
-  String _arabicEditorMode = 'Arabic';
   final TextEditingController _arabicEditorController = TextEditingController();
+  final TextEditingController _meaningEditorController = TextEditingController();
   final Map<String, String> _arabicTextOverrides = {};
+  final Map<String, String> _meaningTextOverrides = {};
 
   final TextEditingController _lamRawController =
       TextEditingController(text: 'جَلَا');
@@ -1171,9 +1410,9 @@ class _MentorHomeState extends State<MentorHome> {
     'quran_1': 'Default Qur’an PDF',
     'quran_2': 'အခြား Qur’an PDF',
   };
-  PdfController? masnoonPdfController;
-  int? selectedMasnoonPdfIndex;
-  int masnoonPdfPage = 1;
+  String? selectedMasnoonCategory;
+  int? selectedMasnoonDuaIndex;
+  PageController? masnoonDuaPageController;
   final TextEditingController quranPageSearchController = TextEditingController();
   Timer? timer;
   DateTime now = DateTime.now();
@@ -1552,6 +1791,8 @@ class _MentorHomeState extends State<MentorHome> {
     _loadKalimahDuroodSize();
     _loadLamAlifEditorPreferences();
     _loadArabicTextOverrides();
+    _loadMeaningTextOverrides();
+    _loadNotes();
     _loadQuranPdfPreferences();
     _loadMp3Preferences();
     _loadZakatPayments();
@@ -2232,10 +2473,13 @@ class _MentorHomeState extends State<MentorHome> {
     _lamPresentationController.dispose();
     _lamCodePointsController.dispose();
     _arabicEditorController.dispose();
+    _meaningEditorController.dispose();
+    _noteTitleController.dispose();
+    _noteContentController.dispose();
     duaPageController?.dispose();
     kalimahPageController?.dispose();
     quranPdfController?.dispose();
-    masnoonPdfController?.dispose();
+    masnoonDuaPageController?.dispose();
     quranPageSearchController.dispose();
     super.dispose();
   }
@@ -2597,7 +2841,16 @@ class _MentorHomeState extends State<MentorHome> {
     }
     if (selectedIndex == 2) {
       if (showDuaSearch) { setState(() => showDuaSearch = false); return false; }
-      if (showLamAlifTest) { setState(() => showLamAlifTest = false); return false; }
+      if (showLamAlifTest) {
+        setState(() {
+          if (_isNoteEditorOpen) {
+            _isNoteEditorOpen = false;
+          } else {
+            showLamAlifTest = false;
+          }
+        });
+        return false;
+      }
       if (showDuroodIbrahim) {
         setState(() => showDuroodIbrahim = false);
         return false;
@@ -4576,94 +4829,347 @@ class _MentorHomeState extends State<MentorHome> {
     );
   }
 
+  Future<void> _loadNotes() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString('mentor_notepad_notes_v1');
+      final loaded = <Map<String, String>>[];
+
+      if (raw != null) {
+        final decoded = jsonDecode(raw);
+        if (decoded is! List) {
+          throw const FormatException('Invalid notes data');
+        }
+
+        for (final item in decoded) {
+          if (item is! Map ||
+              item['id'] is! String ||
+              item['title'] is! String ||
+              item['content'] is! String) {
+            throw const FormatException('Invalid note entry');
+          }
+          loaded.add({
+            'id': item['id'] as String,
+            'title': item['title'] as String,
+            'content': item['content'] as String,
+          });
+        }
+      }
+
+      if (!mounted) return;
+      setState(() {
+        _notes = loaded;
+        _notesLoaded = true;
+        _notesLoadFailed = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _notesLoaded = true;
+        _notesLoadFailed = true;
+      });
+    }
+  }
+
+  void _createNote() {
+    setState(() {
+      _editingNoteId = null;
+      _noteTitleController.clear();
+      _noteContentController.clear();
+      _isNoteEditorOpen = true;
+    });
+  }
+
+  void _openNote(Map<String, String> note) {
+    setState(() {
+      _editingNoteId = note['id'];
+      _noteTitleController.text = note['title'] ?? '';
+      _noteContentController.text = note['content'] ?? '';
+      _isNoteEditorOpen = true;
+    });
+  }
+
+  Future<void> _saveNote() async {
+    if (_notesLoadFailed) return;
+
+    final content = _noteContentController.text.trim();
+    if (content.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('မှတ်စုစာသား ဖြည့်ပေးပါ။')),
+      );
+      return;
+    }
+
+    var title = _noteTitleController.text.trim();
+    if (title.isEmpty) {
+      title = content.split('\n').first.trim();
+      if (title.isEmpty) title = 'မှတ်စုအသစ်';
+    }
+
+    final id = _editingNoteId ??
+        DateTime.now().microsecondsSinceEpoch.toString();
+
+    final updated = _notes
+        .map((note) => Map<String, String>.from(note))
+        .toList();
+
+    final index = updated.indexWhere((note) => note['id'] == id);
+    final entry = <String, String>{
+      'id': id,
+      'title': title,
+      'content': content,
+    };
+
+    if (index >= 0) {
+      updated[index] = entry;
+    } else {
+      updated.insert(0, entry);
+    }
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final success = await prefs.setString(
+        'mentor_notepad_notes_v1',
+        jsonEncode(updated),
+      );
+      if (!success) throw Exception('Could not save notes');
+
+      if (!mounted) return;
+      setState(() {
+        _notes = updated;
+        _editingNoteId = id;
+        _isNoteEditorOpen = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('မှတ်စု သိမ်းပြီးပါပြီ။')),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('သိမ်းဆည်းလို့ မရပါ။ ထပ်ကြိုးစားပါ။')),
+      );
+    }
+  }
+
+  Future<void> _deleteNote(String id) async {
+    if (_notesLoadFailed) return;
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('မှတ်စုဖျက်မလား?'),
+        content: const Text('ဒီမှတ်စုကို ဖျက်မှာ သေချာပါသလား။'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('မဖျက်တော့ပါ'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('ဖျက်မည်'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true) return;
+
+    final updated = _notes
+        .where((note) => note['id'] != id)
+        .map((note) => Map<String, String>.from(note))
+        .toList();
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final success = await prefs.setString(
+        'mentor_notepad_notes_v1',
+        jsonEncode(updated),
+      );
+      if (!success) throw Exception('Could not delete note');
+
+      if (!mounted) return;
+      setState(() {
+        _notes = updated;
+        if (_editingNoteId == id) {
+          _editingNoteId = null;
+          _isNoteEditorOpen = false;
+          _noteTitleController.clear();
+          _noteContentController.clear();
+        }
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('မှတ်စု ဖျက်ပြီးပါပြီ။')),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('ဖျက်လို့ မရပါ။ ထပ်ကြိုးစားပါ။')),
+      );
+    }
+  }
+
   Widget _lamAlifTestPage() {
-    final samples = <(String, String)>[
-      ('Test 1 - Lam Original (U+0644)', 'ذُا\u0644\u0652جَلَالِ'),
-      ('Test 2 - Jeem Original (U+062C)', 'ذُالْ\u062Cَلَالِ'),
-      ('Test 3 - Lam Initial (U+FEDF)', 'ذُا\uFEDF\u0652جَلَالِ'),
-      ('Test 4 - Lam Medial (U+FEE0)', 'ذُا\uFEE0\u0652جَلَالِ'),
-      ('Test 5 - Jeem Initial (U+FE9F)', 'ذُالْ\uFE9Fَلَالِ'),
-      ('Test 6 - Jeem Medial (U+FEA0)', 'ذُالْ\uFEA0َلَالِ'),
-    ];
+    final theme = Theme.of(context);
 
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+          padding: const EdgeInsets.fromLTRB(8, 8, 12, 8),
           child: Row(
             children: [
               IconButton(
-                onPressed: () => setState(() => showLamAlifTest = false),
+                onPressed: () {
+                  if (_isNoteEditorOpen) {
+                    setState(() => _isNoteEditorOpen = false);
+                  } else {
+                    setState(() => showLamAlifTest = false);
+                  }
+                },
                 icon: Icon(
                   Icons.arrow_back,
-                  color: Theme.of(context).colorScheme.primary,
+                  color: theme.colorScheme.primary,
                 ),
               ),
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Lam-Alif Font Test',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  _isNoteEditorOpen ? 'Edit Note' : 'Note Pad',
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
-              IconButton(
-                tooltip: 'Edit samples',
-                onPressed: () =>
-                    setState(() => showLamAlifEditor = true),
-                icon: const Icon(Icons.edit_outlined),
-              ),
+              if (_isNoteEditorOpen && _editingNoteId != null)
+                IconButton(
+                  tooltip: 'Delete note',
+                  onPressed: _notesLoadFailed
+                      ? null
+                      : () => _deleteNote(_editingNoteId!),
+                  icon: const Icon(Icons.delete_outline),
+                ),
+              if (_isNoteEditorOpen)
+                IconButton(
+                  tooltip: 'Save note',
+                  onPressed: _notesLoadFailed ? null : _saveNote,
+                  icon: Icon(
+                    Icons.save_outlined,
+                    color: theme.colorScheme.primary,
+                  ),
+                )
+              else
+                IconButton(
+                  tooltip: 'New note',
+                  onPressed: _notesLoadFailed ? null : _createNote,
+                  icon: Icon(
+                    Icons.add,
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
             ],
           ),
         ),
         Expanded(
-          child: ListView.separated(
-            padding: const EdgeInsets.all(20),
-            itemCount: samples.length,
-            separatorBuilder: (_, __) => const Divider(height: 36),
-            itemBuilder: (context, index) {
-              final sample = samples[index];
-              return Column(
-                children: [
-                  Text(sample.$1),
-                  const SizedBox(height: 8),
-                  const Text('Raw Unicode (Lam-Alif corrected)'),
-                  Directionality(
-                    textDirection: ui.TextDirection.rtl,
-                    child: Text(
-                      _applyRawLamAlifOnly(sample.$2),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'AlQuranIndoPak',
-                        fontSize: _kalimahDuroodArabicSize,
-                        height: 2.3,
-                        color: Theme.of(context).colorScheme.onSurface,
+          child: !_notesLoaded
+              ? const Center(child: CircularProgressIndicator())
+              : _notesLoadFailed
+                  ? const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(24),
+                        child: Text(
+                          'မှတ်စုဖိုင်ကို ဖတ်လို့မရပါ။ မူလဒေတာကို မပျက်စီးစေရန် ပြင်ဆင်ခြင်းနှင့် ဖျက်ခြင်းကို ပိတ်ထားပါတယ်။',
+                          textAlign: TextAlign.center,
+                        ),
                       ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text('Manual Presentation Forms'),
-                  Directionality(
-                    textDirection: ui.TextDirection.rtl,
-                    child: Text(
-                      _applyLamAlifPresentation(sample.$2),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'AlQuranIndoPak',
-                        fontSize: _kalimahDuroodArabicSize,
-                        height: 2.3,
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
+                    )
+                  : _isNoteEditorOpen
+                      ? ListView(
+                          padding: const EdgeInsets.all(20),
+                          children: [
+                            TextField(
+                              controller: _noteTitleController,
+                              decoration: const InputDecoration(
+                                labelText: 'ခေါင်းစဉ် (မဖြည့်လည်းရသည်)',
+                                border: OutlineInputBorder(),
+                              ),
+                              textCapitalization: TextCapitalization.sentences,
+                            ),
+                            const SizedBox(height: 16),
+                            TextField(
+                              controller: _noteContentController,
+                              minLines: 12,
+                              maxLines: null,
+                              keyboardType: TextInputType.multiline,
+                              textAlign: TextAlign.start,
+                              decoration: const InputDecoration(
+                                labelText: 'မှတ်စုရေးရန်',
+                                hintText: 'မြန်မာ / English / العربية',
+                                alignLabelWithHint: true,
+                                border: OutlineInputBorder(),
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            FilledButton.icon(
+                              onPressed: _saveNote,
+                              icon: const Icon(Icons.save_outlined),
+                              label: const Text('သိမ်းမည်'),
+                            ),
+                          ],
+                        )
+                      : _notes.isEmpty
+                          ? Center(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.note_alt_outlined,
+                                    size: 52,
+                                    color: theme.colorScheme.primary,
+                                  ),
+                                  const SizedBox(height: 12),
+                                  const Text('မှတ်စု မရှိသေးပါ။'),
+                                  const SizedBox(height: 12),
+                                  FilledButton.icon(
+                                    onPressed: _createNote,
+                                    icon: const Icon(Icons.add),
+                                    label: const Text('မှတ်စုအသစ်'),
+                                  ),
+                                ],
+                              ),
+                            )
+                          : ListView.separated(
+                              padding: const EdgeInsets.all(16),
+                              itemCount: _notes.length,
+                              separatorBuilder: (_, __) =>
+                                  const SizedBox(height: 8),
+                              itemBuilder: (context, index) {
+                                final note = _notes[index];
+                                return Card(
+                                  child: ListTile(
+                                    leading: Icon(
+                                      Icons.note_alt_outlined,
+                                      color: theme.colorScheme.primary,
+                                    ),
+                                    title: Text(
+                                      note['title'] ?? '',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    subtitle: Text(
+                                      note['content'] ?? '',
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    trailing:
+                                        const Icon(Icons.chevron_right),
+                                    onTap: () => _openNote(note),
+                                  ),
+                                );
+                              },
+                            ),
         ),
       ],
     );
   }
-
-
 
   String _arabicOverrideKey(String category, int index) =>
       'mentor_arabic_override_${category}_$index';
@@ -4683,6 +5189,54 @@ class _MentorHomeState extends State<MentorHome> {
         ..clear()
         ..addAll(loaded);
     });
+  }
+
+  String _meaningOverrideKey(String category, int index) =>
+      'mentor_meaning_override_${category}_$index';
+
+  Future<void> _loadMeaningTextOverrides() async {
+    final prefs = await SharedPreferences.getInstance();
+    final loaded = <String, String>{};
+    for (final key in prefs.getKeys()) {
+      if (key.startsWith('mentor_meaning_override_')) {
+        final value = prefs.getString(key);
+        if (value != null) loaded[key] = value;
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _meaningTextOverrides
+        ..clear()
+        ..addAll(loaded);
+    });
+  }
+
+  String get _meaningEditorOriginal {
+    if (_arabicEditorCategory == 'kalimah') {
+      return kalimahMeanings[_arabicEditorIndex];
+    }
+    if (_arabicEditorCategory == 'rabbana') {
+      return rabbanaDuas[_arabicEditorIndex].meaning;
+    }
+    return masnoonDuas[_arabicEditorIndex].meaning;
+  }
+
+  String get _meaningEditorKey =>
+      _meaningOverrideKey(_arabicEditorCategory, _arabicEditorIndex);
+
+  String _meaningTextFor(String category, int index, String original) =>
+      _meaningTextOverrides[_meaningOverrideKey(category, index)] ?? original;
+
+  String _meaningTextForDua(DuaEntry dua) {
+    final rabbanaIndex = rabbanaDuas.indexOf(dua);
+    if (rabbanaIndex >= 0) {
+      return _meaningTextFor('rabbana', rabbanaIndex, dua.meaning);
+    }
+    final masnoonIndex = masnoonDuas.indexOf(dua);
+    if (masnoonIndex >= 0) {
+      return _meaningTextFor('masnoon', masnoonIndex, dua.meaning);
+    }
+    return dua.meaning;
   }
 
   List<String> get _arabicEditorItems {
@@ -4742,6 +5296,15 @@ class _MentorHomeState extends State<MentorHome> {
                 ? rabbanaDuas[index].arabic
                 : masnoonDuas[index].arabic,
       );
+      _meaningEditorController.text = _meaningTextFor(
+        category,
+        index,
+        category == 'kalimah'
+            ? kalimahMeanings[index]
+            : category == 'rabbana'
+                ? rabbanaDuas[index].meaning
+                : masnoonDuas[index].meaning,
+      );
     });
   }
 
@@ -4760,25 +5323,33 @@ class _MentorHomeState extends State<MentorHome> {
 
   Future<void> _saveArabicTextOverride() async {
     final prefs = await SharedPreferences.getInstance();
-    final value = _arabicEditorController.text;
-    await prefs.setString(_arabicEditorKey, value);
+    final arabicValue = _arabicEditorController.text;
+    final meaningValue = _meaningEditorController.text;
+    await prefs.setString(_arabicEditorKey, arabicValue);
+    await prefs.setString(_meaningEditorKey, meaningValue);
     if (!mounted) return;
-    setState(() => _arabicTextOverrides[_arabicEditorKey] = value);
+    setState(() {
+      _arabicTextOverrides[_arabicEditorKey] = arabicValue;
+      _meaningTextOverrides[_meaningEditorKey] = meaningValue;
+    });
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Arabic စာသား သိမ်းပြီးပါပြီ')),
+      const SnackBar(content: Text('Arabic စာသားနှင့် မြန်မာအဓိပ္ပာယ် သိမ်းပြီးပါပြီ')),
     );
   }
 
   Future<void> _resetArabicTextOverride() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_arabicEditorKey);
+    await prefs.remove(_meaningEditorKey);
     if (!mounted) return;
     setState(() {
       _arabicTextOverrides.remove(_arabicEditorKey);
+      _meaningTextOverrides.remove(_meaningEditorKey);
       _arabicEditorController.text = _arabicEditorOriginal;
+      _meaningEditorController.text = _meaningEditorOriginal;
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('မူရင်းစာသား ပြန်ထားပြီးပါပြီ')),
+      const SnackBar(content: Text('Arabic နှင့် မြန်မာ မူရင်းစာသားများ ပြန်ထားပြီးပါပြီ')),
     );
   }
 
@@ -4802,12 +5373,13 @@ class _MentorHomeState extends State<MentorHome> {
           child: Row(
             children: [
               IconButton(
-                onPressed: () => setState(() => showArabicTextEditor = false),
+                onPressed: () =>
+                    setState(() => showArabicTextEditor = false),
                 icon: const Icon(Icons.arrow_back),
               ),
               const Expanded(
                 child: Text(
-                  'Arabic Text Editor',
+                  'Arabic & Myanmar Editor',
                   style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
                 ),
               ),
@@ -4823,8 +5395,10 @@ class _MentorHomeState extends State<MentorHome> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              const Text('အမျိုးအစား ရွေးပါ',
-                  style: TextStyle(fontWeight: FontWeight.bold)),
+              const Text(
+                'အမျိုးအစား ရွေးပါ',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 8),
               DropdownButtonFormField<String>(
                 value: _arabicEditorCategory,
@@ -4834,16 +5408,24 @@ class _MentorHomeState extends State<MentorHome> {
                 ),
                 items: const [
                   DropdownMenuItem(value: 'kalimah', child: Text('Kalimah')),
-                  DropdownMenuItem(value: 'rabbana', child: Text('Rabbana Dua')),
-                  DropdownMenuItem(value: 'masnoon', child: Text('Masnoon Dua')),
+                  DropdownMenuItem(
+                    value: 'rabbana',
+                    child: Text('Rabbana Dua'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'masnoon',
+                    child: Text('Masnoon Dua'),
+                  ),
                 ],
                 onChanged: (value) {
                   if (value != null) _selectArabicEditorItem(value, 0);
                 },
               ),
               const SizedBox(height: 16),
-              const Text('ပြင်လိုသော စာသား ရွေးပါ',
-                  style: TextStyle(fontWeight: FontWeight.bold)),
+              const Text(
+                'ပြင်လိုသော စာသား ရွေးပါ',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 8),
               DropdownButtonFormField<int>(
                 value: _arabicEditorIndex,
@@ -4868,45 +5450,20 @@ class _MentorHomeState extends State<MentorHome> {
                   }
                 },
               ),
-              const SizedBox(height: 16),
-              const Text('စာရေးမုဒ် ရွေးပါ',
-                  style: TextStyle(fontWeight: FontWeight.bold)),
-              const SizedBox(height: 8),
-              DropdownButtonFormField<String>(
-                value: _arabicEditorMode,
-                isExpanded: true,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
-                ),
-                items: const [
-                  DropdownMenuItem(value: 'Arabic', child: Text('Arabic')),
-                  DropdownMenuItem(value: 'Myanmar', child: Text('မြန်မာ')),
-                  DropdownMenuItem(value: 'Mixed', child: Text('Arabic + မြန်မာ + English')),
-                ],
-                onChanged: (value) {
-                  if (value != null) {
-                    setState(() => _arabicEditorMode = value);
-                  }
-                },
+              const SizedBox(height: 20),
+              const Text(
+                'Arabic စာသား ပြင်ရန်',
+                style: TextStyle(fontWeight: FontWeight.bold),
               ),
-              const SizedBox(height: 16),
-              const Text('စာသား ပြင်ရန်',
-                  style: TextStyle(fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
               TextField(
                 controller: _arabicEditorController,
-                textDirection: _arabicEditorMode == 'Arabic'
-                    ? ui.TextDirection.rtl
-                    : ui.TextDirection.ltr,
-                textAlign: _arabicEditorMode == 'Arabic'
-                    ? TextAlign.right
-                    : TextAlign.left,
+                textDirection: ui.TextDirection.rtl,
+                textAlign: TextAlign.right,
                 minLines: 3,
                 maxLines: 8,
-                style: TextStyle(
-                  fontFamily: _arabicEditorMode == 'Arabic'
-                      ? 'AlQuranIndoPak'
-                      : null,
+                style: const TextStyle(
+                  fontFamily: 'AlQuranIndoPak',
                   fontSize: 25,
                   height: 2,
                 ),
@@ -4917,8 +5474,10 @@ class _MentorHomeState extends State<MentorHome> {
                 onChanged: (_) => setState(() {}),
               ),
               const SizedBox(height: 12),
-              const Text('Harakat ထည့်ရန် (Cursor ထားသည့်နေရာတွင် ထည့်မည်)',
-                  style: TextStyle(fontWeight: FontWeight.bold)),
+              const Text(
+                'Harakat ထည့်ရန် (Cursor ထားသည့်နေရာတွင် ထည့်မည်)',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -4930,27 +5489,25 @@ class _MentorHomeState extends State<MentorHome> {
                   );
                 }).toList(),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 16),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(14),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text('Preview',
-                          style: TextStyle(fontWeight: FontWeight.bold)),
+                      const Text(
+                        'Arabic Preview',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
                       const SizedBox(height: 12),
                       Directionality(
-                        textDirection: _arabicEditorMode == 'Arabic'
-                            ? ui.TextDirection.rtl
-                            : ui.TextDirection.ltr,
+                        textDirection: ui.TextDirection.rtl,
                         child: SelectableText(
                           _applyLamAlifPresentation(currentText),
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontFamily: _arabicEditorMode == 'Arabic'
-                                ? 'AlQuranIndoPak'
-                                : null,
+                          style: const TextStyle(
+                            fontFamily: 'AlQuranIndoPak',
                             fontSize: 29,
                             height: 2.2,
                           ),
@@ -4960,7 +5517,47 @@ class _MentorHomeState extends State<MentorHome> {
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 22),
+              const Text(
+                'မြန်မာအဓိပ္ပာယ် ပြင်ရန်',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _meaningEditorController,
+                textDirection: ui.TextDirection.ltr,
+                textAlign: TextAlign.left,
+                minLines: 4,
+                maxLines: 10,
+                style: const TextStyle(fontSize: 16, height: 1.8),
+                decoration: const InputDecoration(
+                  hintText: 'မြန်မာအဓိပ္ပာယ်ကို ဒီနေရာမှာ ပြင်ပါ',
+                  border: OutlineInputBorder(),
+                  alignLabelWithHint: true,
+                ),
+                onChanged: (_) => setState(() {}),
+              ),
+              const SizedBox(height: 12),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Text(
+                        'မြန်မာအဓိပ္ပာယ် Preview',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 10),
+                      SelectableText(
+                        _meaningEditorController.text,
+                        style: const TextStyle(fontSize: 16, height: 1.8),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 18),
               Row(
                 children: [
                   Expanded(
@@ -4982,8 +5579,8 @@ class _MentorHomeState extends State<MentorHome> {
               ),
               const SizedBox(height: 12),
               const Text(
-                'ပြင်ဆင်ထားသော စာသားကိုသာ သိမ်းပါမည်။ မူရင်းစာသားကို မပြောင်းပါ။ '
-                'Masnoon PDF ဖိုင်များ၏ စာမျက်နှာများကိုတော့ ဤ Editor ဖြင့် မပြင်နိုင်ပါ။',
+                'Arabic စာသားနှင့် မြန်မာအဓိပ္ပာယ်ကို သီးခြားသိမ်းပါမည်။ '
+                'မူရင်းစာသားများကို မပြောင်းပါ။',
                 style: TextStyle(fontSize: 12),
               ),
             ],
@@ -5304,7 +5901,7 @@ class _MentorHomeState extends State<MentorHome> {
                         ),
                         const SizedBox(height: 24),
                         Text(
-                          kalimahMeanings[index],
+                          _meaningTextFor('kalimah', index, kalimahMeanings[index]),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: const [18.0, 20.0, 22.0][selectedKalimahDuroodSize],
@@ -5340,7 +5937,7 @@ class _MentorHomeState extends State<MentorHome> {
                   child: Text('Dua', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 27, fontWeight: FontWeight.bold)),
                 ),
                 IconButton(onPressed: () => setState(() { showDuaSearch = true; duaSearchController.clear(); }), icon: Icon(Icons.search, color: Theme.of(context).colorScheme.primary)),
-                IconButton(onPressed: () => setState(() => showLamAlifTest = true), icon: Icon(Icons.text_fields, color: Theme.of(context).colorScheme.primary)),
+                IconButton(onPressed: () => setState(() => showLamAlifTest = true), tooltip: 'Note Pad', icon: Icon(Icons.note_alt_outlined, color: Theme.of(context).colorScheme.primary)),
 IconButton(onPressed: () {
   _selectArabicEditorItem('kalimah', 0);
   setState(() => showArabicTextEditor = true);
@@ -5398,7 +5995,7 @@ IconButton(onPressed: () {
             ? 'Rabbana Dua'
             : 'Hadith Dua';
     if (duaSection == 1) return _rabbanaPage();
-    if (duaSection == 0) return _masnoonPdfPage();
+    if (duaSection == 0) return _masnoonTextPage();
     final entries = hadithDuas;
     if (selectedDuaIndex != null) return _duaDetailPage(entries);
     return Column(
@@ -5451,117 +6048,310 @@ IconButton(onPressed: () {
 
 
 
-  static const List<Map<String, String>> _masnoonPdfFiles = [
-    {'title': 'အဇာန်နှင့် နမားဇ်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_adhan_salah_duas_1_to_16.pdf'},
-    {'title': 'မိဘနှစ်ပါးနှင့် သားသမီးများအတွက် ဒုအာများ', 'file': 'masnoon_children_parents_duas_1_to_5.pdf'},
-    {'title': 'အဝတ်အစားနှင့် မှန်ကြည့်ခြင်းဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_clothing_mirror_duas_1_to_6.pdf'},
-    {'title': 'အကြွေးနှင့် နဇရ်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_debt_nazr_duas_1_to_6.pdf'},
-    {'title': 'စားသောက်ခြင်းဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_eat_drink_duas_1_to_13.pdf'},
-    {'title': 'အိမ်ဝင်အိမ်ထွက်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_enter_exit_duas_1_to_12.pdf'},
-    {'title': 'ရိုဇာနှင့် အိဖ်တာရ်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_fasting_iftar_duas_1_to_6.pdf'},
-    {'title': 'နှုတ်ဆက်ခြင်းဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_greeting_duas_1_to_7.pdf'},
-    {'title': 'ဟဂ်ျနှင့် အွမ်ရာဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_hajj_umrah_duas_1_to_16.pdf'},
-    {'title': 'အိမ်၊ ဆွဒကဟ်နှင့် အရောင်းအဝယ်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_home_charity_trade_duas_1_to_4.pdf'},
-    {'title': 'အိစ်သိခါရဟ်နှင့် လိုအပ်ချက်အတွက် ဒုအာများ', 'file': 'masnoon_istikharah_hajah_duas_1_to_3.pdf'},
-    {'title': 'ဂျနာဇာဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_janazah_duas_1_to_11.pdf'},
-    {'title': 'ပညာသင်ယူခြင်းဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_knowledge_study_duas_1_to_4.pdf'},
-    {'title': 'လဆန်းလနှင့် လများဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_moon_months_duas_1_to_6.pdf'},
-    {'title': 'မနက်ခင်းနှင့် ညနေခင်း ဇိကိရ်များ', 'file': 'masnoon_morning_evening_azkar_1_to_7.pdf'},
-    {'title': 'နိကာဟ်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_nikah_duas_1_to_6.pdf'},
-    {'title': 'ကုရ်ဗာနီနှင့် တိရစ္ဆာန်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_qurbani_animal_duas_1_to_7.pdf'},
-    {'title': 'လူနာကြည့်ခြင်းဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_sick_visiting_duas_1_to_9.pdf'},
-    {'title': 'အခြေအနေအမျိုးမျိုးတွင် ဖတ်ရန် ဒုအာများ', 'file': 'masnoon_situation_duas_1_to_13.pdf'},
-    {'title': 'အိပ်ရာဝင်ခြင်းနှင့် နိုးထခြင်းဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_sleep_duas_1_to_6.pdf'},
-    {'title': 'သောင်ဝ်ဗဟ်နှင့် အစ်စ်တိဂ်ဖါရ် ဒုအာများ', 'file': 'masnoon_tawbah_istighfar_duas_1_to_4.pdf'},
-    {'title': 'ခရီးသွားခြင်းဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_travel_duas_1_to_10.pdf'},
-    {'title': 'မိုးလေဝသဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_weather_duas_1_to_9.pdf'},
-    {'title': 'စိတ်ပူပန်မှု၊ ဒေါသနှင့် အခက်အခဲဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_worry_anger_hardship_duas_1_to_6.pdf'},
-    {'title': 'ဝူဇူနှင့် ဂုစ်လ်ဆိုင်ရာ ဒုအာများ', 'file': 'masnoon_wudu_ghusl_duas_1_to_6.pdf'},
-  ];
+  Widget _masnoonTextPage() {
+    if (selectedMasnoonDuaIndex != null) {
+      return _masnoonDuaDetailPage();
+    }
 
-  void _openMasnoonPdf(int index) {
-    masnoonPdfController?.dispose();
-    masnoonPdfController = PdfController(
-      document: PdfDocument.openAsset('assets/docs/masnoon/${_masnoonPdfFiles[index]['file']}'),
-      initialPage: 1,
-      viewportFraction: 1.0,
-    );
-    setState(() {
-      selectedMasnoonPdfIndex = index;
-      masnoonPdfPage = 1;
-    });
-  }
+    final categories = masnoonDuas
+        .map((dua) => dua.category)
+        .where((category) => category.isNotEmpty)
+        .toSet()
+        .toList();
 
-  Widget _masnoonPdfPage() {
-    final selected = selectedMasnoonPdfIndex;
-    if (selected == null) {
-      return Column(children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
-          child: Row(children: [
-            IconButton(onPressed: () => setState(() => duaSection = -1), icon: const Icon(Icons.arrow_back, color: emerald)),
-            const Expanded(child: Text('မဆ်နူးန် ဒုအာများ', style: TextStyle(color: emerald, fontSize: 21, fontWeight: FontWeight.bold))),
-            Text('၂၅ မျိုး', style: TextStyle(color: emerald.withOpacity(.8), fontWeight: FontWeight.w600)),
-          ]),
-        ),
-        Expanded(child: ListView.separated(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-          itemCount: _masnoonPdfFiles.length,
-          separatorBuilder: (_, __) => const SizedBox(height: 10),
-          itemBuilder: (context, index) => Material(
-            color: mentorCream,
-            borderRadius: BorderRadius.circular(15),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(15),
-              onTap: () => _openMasnoonPdf(index),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(15), border: Border.all(color: emerald.withOpacity(.35), width: 1.4)),
-                child: Row(children: [
-                  Container(width: 38, height: 38, alignment: Alignment.center, decoration: BoxDecoration(color: emerald.withOpacity(.10), borderRadius: BorderRadius.circular(11)), child: Text('${index + 1}', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 16))),
-                  const SizedBox(width: 13),
-                  Expanded(child: Text(_masnoonPdfFiles[index]['title']!, style: const TextStyle(color: emerald, fontSize: 15.5, fontWeight: FontWeight.w600))),
-                  const Icon(Icons.chevron_right, color: emerald),
-                ]),
-              ),
+    final selectedCategory = selectedMasnoonCategory;
+
+    if (selectedCategory != null) {
+      final categoryEntries = <int>[];
+      for (var i = 0; i < masnoonDuas.length; i++) {
+        if (masnoonDuas[i].category == selectedCategory) {
+          categoryEntries.add(i);
+        }
+      }
+
+      return Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
+            child: Row(
+              children: [
+                IconButton(
+                  onPressed: () => setState(() {
+                    selectedMasnoonCategory = null;
+                  }),
+                  icon: const Icon(Icons.arrow_back, color: emerald),
+                ),
+                Expanded(
+                  child: Text(
+                    selectedCategory,
+                    style: const TextStyle(
+                      color: emerald,
+                      fontSize: 19,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                Text(
+                  '${categoryEntries.length} ခု',
+                  style: TextStyle(
+                    color: emerald.withOpacity(.8),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
             ),
           ),
-        )),
-      ]);
-    }
-    final controller = masnoonPdfController;
-    if (controller == null) return const Center(child: CircularProgressIndicator(color: emerald));
-    return Column(children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
-        child: Row(children: [
-          IconButton(onPressed: () { masnoonPdfController?.dispose(); masnoonPdfController = null; setState(() { selectedMasnoonPdfIndex = null; masnoonPdfPage = 1; }); }, icon: const Icon(Icons.arrow_back, color: emerald)),
-          Expanded(child: Text(_masnoonPdfFiles[selected]['title']!, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 15))),
-          Text('$masnoonPdfPage', style: const TextStyle(color: emerald, fontWeight: FontWeight.bold)),
-        ]),
-      ),
-      Expanded(child: Container(
-        color: mentorCream,
-        child: PdfView(
-          key: ValueKey('masnoon-pdf-$selected'),
-          controller: controller,
-          scrollDirection: Axis.horizontal,
-          reverse: true,
-          pageSnapping: true,
-          physics: const PageScrollPhysics(),
-          backgroundDecoration: const BoxDecoration(color: mentorCream),
-          renderer: (page) => page.render(width: page.width * 2.2, height: page.height * 2.2, format: PdfPageImageFormat.jpeg, backgroundColor: '#F4F1E2'),
-          builders: PdfViewBuilders<DefaultBuilderOptions>(
-            options: const DefaultBuilderOptions(),
-            documentLoaderBuilder: (_) => const ColoredBox(color: mentorCream, child: Center(child: CircularProgressIndicator(color: emerald))),
-            pageLoaderBuilder: (_) => const ColoredBox(color: mentorCream, child: Center(child: CircularProgressIndicator(color: emerald))),
-            errorBuilder: (_, error) => ColoredBox(color: mentorCream, child: Center(child: Padding(padding: const EdgeInsets.all(18), child: Text('ဒုအာ PDF ဖွင့်မရပါ: $error', style: const TextStyle(color: emerald))))),
+          Expanded(
+            child: ListView.separated(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+              itemCount: categoryEntries.length,
+              separatorBuilder: (_, __) => const SizedBox(height: 10),
+              itemBuilder: (context, index) {
+                final globalIndex = categoryEntries[index];
+                final dua = masnoonDuas[globalIndex];
+
+                return Material(
+                  color: mentorCream,
+                  borderRadius: BorderRadius.circular(14),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: () {
+                      masnoonDuaPageController?.dispose();
+                      setState(() {
+                        selectedMasnoonDuaIndex = globalIndex;
+                        masnoonDuaPageController =
+                            PageController(initialPage: globalIndex);
+                      });
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 16,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: emerald.withOpacity(.30),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 34,
+                            height: 34,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: emerald.withOpacity(.10),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              '${index + 1}',
+                              style: const TextStyle(
+                                color: emerald,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              dua.title,
+                              style: const TextStyle(
+                                color: emerald,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          const Icon(Icons.chevron_right, color: emerald),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
           ),
-          onPageChanged: (page) { if (mounted && page != masnoonPdfPage) setState(() => masnoonPdfPage = page); },
-          onDocumentError: (error) { if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('ဒုအာ PDF ဖွင့်မရပါ: $error'))); },
+        ],
+      );
+    }
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 20, 12),
+          child: Row(
+            children: [
+              IconButton(
+                onPressed: () => setState(() => duaSection = -1),
+                icon: const Icon(Icons.arrow_back, color: emerald),
+              ),
+              const Expanded(
+                child: Text(
+                  'မဆ်နူးန် ဒုအာများ',
+                  style: TextStyle(
+                    color: emerald,
+                    fontSize: 21,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              Text(
+                '${masnoonDuas.length} ခု',
+                style: TextStyle(
+                  color: emerald.withOpacity(.8),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
         ),
-      )),
-    ]);
+        Expanded(
+          child: ListView.separated(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+            itemCount: categories.length,
+            separatorBuilder: (_, __) => const SizedBox(height: 10),
+            itemBuilder: (context, index) {
+              final category = categories[index];
+              final count = masnoonDuas
+                  .where((dua) => dua.category == category)
+                  .length;
+
+              return Material(
+                color: mentorCream,
+                borderRadius: BorderRadius.circular(15),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(15),
+                  onTap: () => setState(() {
+                    selectedMasnoonCategory = category;
+                  }),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 17,
+                    ),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(15),
+                      border: Border.all(
+                        color: emerald.withOpacity(.35),
+                        width: 1.2,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 38,
+                          height: 38,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: emerald.withOpacity(.10),
+                            borderRadius: BorderRadius.circular(11),
+                          ),
+                          child: Text(
+                            '${index + 1}',
+                            style: const TextStyle(
+                              color: emerald,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 13),
+                        Expanded(
+                          child: Text(
+                            category,
+                            style: const TextStyle(
+                              color: emerald,
+                              fontSize: 15.5,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          '$count ခု',
+                          style: TextStyle(
+                            color: emerald.withOpacity(.75),
+                            fontSize: 13,
+                          ),
+                        ),
+                        const SizedBox(width: 5),
+                        const Icon(Icons.chevron_right, color: emerald),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _masnoonDuaDetailPage() {
+    final currentIndex = selectedMasnoonDuaIndex ?? 0;
+    final controller = masnoonDuaPageController ??=
+        PageController(initialPage: currentIndex);
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 4, 16, 4),
+          child: Row(
+            children: [
+              IconButton(
+                onPressed: () {
+                  masnoonDuaPageController?.dispose();
+                  setState(() {
+                    masnoonDuaPageController = null;
+                    selectedMasnoonDuaIndex = null;
+                  });
+                },
+                icon: const Icon(Icons.arrow_back, color: emerald),
+              ),
+              Expanded(
+                child: Text(
+                  masnoonDuas[currentIndex].title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: emerald,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                  ),
+                ),
+              ),
+              Text(
+                '${currentIndex + 1}/${masnoonDuas.length}',
+                style: const TextStyle(
+                  color: emerald,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: PageView.builder(
+            controller: controller,
+            itemCount: masnoonDuas.length,
+            onPageChanged: (index) {
+              if (mounted) {
+                setState(() {
+                  selectedMasnoonDuaIndex = index;
+                });
+              }
+            },
+            itemBuilder: (context, index) {
+              return SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+                child: _duaEntryCard(masnoonDuas[index], index + 1),
+              );
+            },
+          ),
+        ),
+      ],
+    );
   }
 
   static const List<MapEntry<String, int>> _quranParaStarts = [
@@ -6351,7 +7141,7 @@ IconButton(onPressed: () {
       final d = entry.value;
       return entry.key.toLowerCase().contains(query) || d.title.toLowerCase().contains(query) ||
           d.arabic.toLowerCase().contains(query) || d.transliteration.toLowerCase().contains(query) ||
-          d.meaning.toLowerCase().contains(query);
+          _meaningTextForDua(d).toLowerCase().contains(query);
     }).toList();
 
     return Column(children: [
@@ -6474,7 +7264,7 @@ IconButton(onPressed: () {
             const SizedBox(height: 14),
             Text('မြန်မာအဓိပ္ပာယ်', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 12, fontWeight: FontWeight.bold)),
             const SizedBox(height: 5),
-            Text(dua.meaning, style: TextStyle(fontSize: 14, height: 1.8, color: Theme.of(context).colorScheme.onSurface)),
+            Text(_meaningTextForDua(dua), style: TextStyle(fontSize: 14, height: 1.8, color: Theme.of(context).colorScheme.onSurface)),
           ],
           if (dua.reference.isNotEmpty && dua.category.isEmpty) ...[
             const SizedBox(height: 12),
