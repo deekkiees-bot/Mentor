@@ -51,6 +51,7 @@ flutter:
     - assets/data/quran_tmp/
     - assets/quran/quran_1.pdf
     - assets/fonts/licenses/
+    - assets/islamic_books/
   fonts:
     - family: Amiri
       fonts:
