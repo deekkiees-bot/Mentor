@@ -1379,8 +1379,10 @@ class _MentorHomeState extends State<MentorHome> {
   int _arabicEditorIndex = 0;
   final TextEditingController _arabicEditorController = TextEditingController();
   final TextEditingController _meaningEditorController = TextEditingController();
+  final TextEditingController _titleEditorController = TextEditingController();
   final Map<String, String> _arabicTextOverrides = {};
   final Map<String, String> _meaningTextOverrides = {};
+  final Map<String, String> _titleTextOverrides = {};
 
   final TextEditingController _lamRawController =
       TextEditingController(text: 'جَلَا');
@@ -1792,6 +1794,7 @@ class _MentorHomeState extends State<MentorHome> {
     _loadLamAlifEditorPreferences();
     _loadArabicTextOverrides();
     _loadMeaningTextOverrides();
+    _loadTitleTextOverrides();
     _loadNotes();
     _loadQuranPdfPreferences();
     _loadMp3Preferences();
@@ -2474,6 +2477,7 @@ class _MentorHomeState extends State<MentorHome> {
     _lamCodePointsController.dispose();
     _arabicEditorController.dispose();
     _meaningEditorController.dispose();
+    _titleEditorController.dispose();
     _noteTitleController.dispose();
     _noteContentController.dispose();
     duaPageController?.dispose();
@@ -5211,6 +5215,37 @@ class _MentorHomeState extends State<MentorHome> {
     });
   }
 
+  String _titleOverrideKey(String category, int index) =>
+      'mentor_title_override_${category}_$index';
+
+  Future<void> _loadTitleTextOverrides() async {
+    final prefs = await SharedPreferences.getInstance();
+    final loaded = <String, String>{};
+    for (final key in prefs.getKeys()) {
+      if (key.startsWith('mentor_title_override_')) {
+        final value = prefs.getString(key);
+        if (value != null) loaded[key] = value;
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _titleTextOverrides
+        ..clear()
+        ..addAll(loaded);
+    });
+  }
+
+  String _titleTextFor(String category, int index, String original) =>
+      _titleTextOverrides[_titleOverrideKey(category, index)] ?? original;
+
+  String _titleTextForDua(DuaEntry dua) {
+    final index = masnoonDuas.indexOf(dua);
+    if (index >= 0) {
+      return _titleTextFor('masnoon', index, dua.title);
+    }
+    return dua.title;
+  }
+
   String get _meaningEditorOriginal {
     if (_arabicEditorCategory == 'kalimah') {
       return kalimahMeanings[_arabicEditorIndex];
@@ -5251,7 +5286,10 @@ class _MentorHomeState extends State<MentorHome> {
     return masnoonDuas
         .asMap()
         .entries
-        .map((e) => e.value.title.isEmpty ? 'Masnoon Dua ${e.key + 1}' : e.value.title)
+        .map((e) {
+          final title = _titleTextFor('masnoon', e.key, e.value.title);
+          return title.isEmpty ? 'Masnoon Dua ${e.key + 1}' : title;
+        })
         .toList();
   }
 
@@ -5305,6 +5343,9 @@ class _MentorHomeState extends State<MentorHome> {
                 ? rabbanaDuas[index].meaning
                 : masnoonDuas[index].meaning,
       );
+      _titleEditorController.text = category == 'masnoon'
+          ? _titleTextFor('masnoon', index, masnoonDuas[index].title)
+          : '';
     });
   }
 
@@ -5327,10 +5368,19 @@ class _MentorHomeState extends State<MentorHome> {
     final meaningValue = _meaningEditorController.text;
     await prefs.setString(_arabicEditorKey, arabicValue);
     await prefs.setString(_meaningEditorKey, meaningValue);
+
+    final titleKey = _titleOverrideKey(_arabicEditorCategory, _arabicEditorIndex);
+    final titleValue = _titleEditorController.text;
+    if (_arabicEditorCategory == 'masnoon') {
+      await prefs.setString(titleKey, titleValue);
+    }
     if (!mounted) return;
     setState(() {
       _arabicTextOverrides[_arabicEditorKey] = arabicValue;
       _meaningTextOverrides[_meaningEditorKey] = meaningValue;
+      if (_arabicEditorCategory == 'masnoon') {
+        _titleTextOverrides[titleKey] = titleValue;
+      }
     });
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Arabic စာသားနှင့် မြန်မာအဓိပ္ပာယ် သိမ်းပြီးပါပြီ')),
@@ -5341,12 +5391,20 @@ class _MentorHomeState extends State<MentorHome> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_arabicEditorKey);
     await prefs.remove(_meaningEditorKey);
+    final titleKey = _titleOverrideKey(_arabicEditorCategory, _arabicEditorIndex);
+    if (_arabicEditorCategory == 'masnoon') {
+      await prefs.remove(titleKey);
+    }
     if (!mounted) return;
     setState(() {
       _arabicTextOverrides.remove(_arabicEditorKey);
       _meaningTextOverrides.remove(_meaningEditorKey);
       _arabicEditorController.text = _arabicEditorOriginal;
       _meaningEditorController.text = _meaningEditorOriginal;
+      if (_arabicEditorCategory == 'masnoon') {
+        _titleTextOverrides.remove(titleKey);
+        _titleEditorController.text = masnoonDuas[_arabicEditorIndex].title;
+      }
     });
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Arabic နှင့် မြန်မာ မူရင်းစာသားများ ပြန်ထားပြီးပါပြီ')),
@@ -5450,7 +5508,26 @@ class _MentorHomeState extends State<MentorHome> {
                   }
                 },
               ),
-              const SizedBox(height: 20),
+              if (_arabicEditorCategory == 'masnoon') ...[
+                const Text(
+                  'မြန်မာခေါင်းစဉ် ပြင်ရန်',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: _titleEditorController,
+                  textDirection: ui.TextDirection.ltr,
+                  textAlign: TextAlign.left,
+                  minLines: 1,
+                  maxLines: 3,
+                  style: const TextStyle(fontSize: 16),
+                  decoration: const InputDecoration(
+                    hintText: 'ဒုအာခေါင်းစဉ်ကို ဒီနေရာမှာ ပြင်ပါ',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 20),
+              ],
               const Text(
                 'Arabic စာသား ပြင်ရန်',
                 style: TextStyle(fontWeight: FontWeight.bold),
@@ -6155,7 +6232,7 @@ IconButton(onPressed: () {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              dua.title,
+                              _titleTextFor('masnoon', globalIndex, dua.title),
                               style: const TextStyle(
                                 color: emerald,
                                 fontSize: 15,
@@ -6311,7 +6388,7 @@ IconButton(onPressed: () {
               ),
               Expanded(
                 child: Text(
-                  masnoonDuas[currentIndex].title,
+                  _titleTextFor('masnoon', currentIndex, masnoonDuas[currentIndex].title),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -7244,7 +7321,7 @@ IconButton(onPressed: () {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(dua.title.isNotEmpty ? dua.title : 'Dua $number', style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontSize: 13, fontWeight: FontWeight.bold)),
+          Text(_titleTextForDua(dua).isNotEmpty ? _titleTextForDua(dua) : 'Dua $number', style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontSize: 13, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
           Directionality(
             textDirection: ui.TextDirection.rtl,
