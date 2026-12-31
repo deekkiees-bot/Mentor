@@ -3156,6 +3156,7 @@ class _MentorHomeState extends State<MentorHome> {
   bool showHijriCalendarFromMore = false;
   bool showNamazFromMore = false;
   bool showSettingsFromMore = false;
+  bool showQuranPdfSelectionFromSettings = false;
   bool showZakatFromMore = false;
   bool showNotificationSettingsFromMore = false;
 
@@ -4656,6 +4657,10 @@ class _MentorHomeState extends State<MentorHome> {
       if (selectedDuaIndex != null) { setState(() => selectedDuaIndex = null); return false; }
       if (duaSection != -1) { setState(() => duaSection = -1); return false; }
     }
+    if (selectedIndex == 5 && showQuranPdfSelectionFromSettings) {
+      setState(() => showQuranPdfSelectionFromSettings = false);
+      return false;
+    }
     if (selectedIndex == 5 && (showIslamicBooksFromMore || showQiblaFromMore || showHijriCalendarFromMore || showNamazFromMore || showSettingsFromMore || showZakatFromMore || showNotificationSettingsFromMore)) {
       setState(() { showIslamicBooksFromMore = false; showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; showZakatFromMore = false; showNotificationSettingsFromMore = false; });
       return false;
@@ -4684,9 +4689,11 @@ class _MentorHomeState extends State<MentorHome> {
                     ? hijriCalendarPage()
                     : showNamazFromMore
                         ? namazGuidePage()
-                        : showSettingsFromMore
-                            ? settingsPage()
-                            : morePage(),
+                        : showQuranPdfSelectionFromSettings
+                            ? quranPdfSelectionPage()
+                            : showSettingsFromMore
+                                ? settingsPage()
+                                : morePage(),
           ],
         ),
       ),
@@ -4707,6 +4714,7 @@ class _MentorHomeState extends State<MentorHome> {
             showZakatFromMore = false;
             showNamazFromMore = false;
             showSettingsFromMore = false;
+          showQuranPdfSelectionFromSettings = false;
             showNotificationSettingsFromMore = false;
           });
         },
@@ -6532,57 +6540,142 @@ class _MentorHomeState extends State<MentorHome> {
           ),
           Text(
             endTime == null ? '--:--' : formatTime(endTime),
-            style: const TextStyle(
-              color: emerald,
-              fontSize: 19,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget settingsPage() {
+            style: co  Widget settingsPage() {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        Row(children: [
-          IconButton(
-            onPressed: () => setState(() => showSettingsFromMore = false),
-            icon: const Icon(Icons.arrow_back, color: emerald),
-          ),
-          const Expanded(
-            child: Text('Settings', style: TextStyle(color: emerald, fontSize: 24, fontWeight: FontWeight.bold)),
-          ),
-        ]),
+        Row(
+          children: [
+            IconButton(
+              onPressed: () => setState(() => showSettingsFromMore = false),
+              icon: const Icon(Icons.arrow_back, color: emerald),
+            ),
+            const Expanded(
+              child: Text(
+                'Settings',
+                style: TextStyle(
+                  color: emerald,
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            IconButton(
+              tooltip: 'Quran PDF',
+              onPressed: () => setState(
+                () => showQuranPdfSelectionFromSettings = true,
+              ),
+              icon: const Icon(
+                Icons.menu_book_outlined,
+                color: emerald,
+                size: 25,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget quranPdfSelectionPage() {
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        Row(
+          children: [
+            IconButton(
+              onPressed: () => setState(
+                () => showQuranPdfSelectionFromSettings = false,
+              ),
+              icon: const Icon(Icons.arrow_back, color: emerald),
+            ),
+            const Expanded(
+              child: Text(
+                'Quran PDF',
+                style: TextStyle(
+                  color: emerald,
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        ),
         const SizedBox(height: 24),
-        const Text('Qur’an PDF ရွေးချယ်ရန်', style: TextStyle(color: emerald, fontSize: 18, fontWeight: FontWeight.bold)),
+        const Text(
+          'Quran PDF ရွေးချယ်ရန်',
+          style: TextStyle(
+            color: emerald,
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         const SizedBox(height: 6),
-        const Text('Default Qur’an PDF ကို App ထဲတွင် ထည့်ထားသည်။ ဒုတိယနေရာတွင် မိမိ PDF ကို Import လုပ်နိုင်ပြီး ဖျက်ပါက Default သို့ ပြန်ပြောင်းမည်။', style: TextStyle(color: emerald, fontSize: 12)),
+        const Text(
+          'Default Quran PDF ကို App ထဲတွင် ထည့်ထားသည်။ ဒုတိယနေရာတွင် မိမိ PDF ကို Import လုပ်နိုင်ပြီး ဖျက်ပါက Default သို့ ပြန်ပြောင်းမည်။',
+          style: TextStyle(color: emerald, fontSize: 12),
+        ),
         const SizedBox(height: 10),
         ..._quranEditions.entries.map((entry) {
-          final ready = quranPdfPaths[entry.key] != null && File(quranPdfPaths[entry.key]!).existsSync();
+          final ready = quranPdfPaths[entry.key] != null &&
+              File(quranPdfPaths[entry.key]!).existsSync();
           final selected = selectedQuranEdition == entry.key;
           return Card(
             color: mentorCream,
             child: ListTile(
-              leading: Icon(selected ? Icons.radio_button_checked : Icons.menu_book_outlined, color: emerald),
-              title: Text(entry.value, style: const TextStyle(color: emerald, fontWeight: FontWeight.w600)),
-              subtitle: Text(ready ? (selected ? 'ရွေးချယ်ထားသည်' : 'PDF ထည့်ပြီး') : 'PDF မထည့်ရသေးပါ', style: const TextStyle(color: emerald, fontSize: 12)),
-              trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                if (ready && entry.key != 'quran_1') IconButton(
-                  tooltip: 'ထည့်ထားသော PDF ဖျက်ရန်',
-                  onPressed: () => _deleteQuranPdf(entry.key),
-                  icon: const Icon(Icons.delete_outline, color: emerald),
+              leading: Icon(
+                selected
+                    ? Icons.radio_button_checked
+                    : Icons.menu_book_outlined,
+                color: emerald,
+              ),
+              title: Text(
+                entry.value,
+                style: const TextStyle(
+                  color: emerald,
+                  fontWeight: FontWeight.w600,
                 ),
-                if (ready) IconButton(
-                  tooltip: 'PDF အစားထိုးရန်',
-                  onPressed: () => _selectQuranPdf(entry.key),
-                  icon: const Icon(Icons.refresh, color: emerald),
-                ),
-                TextButton(
-                  onPressed: () => ready ? _chooseQuranEdition(entry.key) : _selectQuranPdf(entry.key),
+              ),
+              subtitle: Text(
+                ready
+                    ? (selected ? 'ရွေးချယ်ထားသည်' : 'PDF ထည့်ပြီး')
+                    : 'PDF မထည့်ရသေးပါ',
+                style: const TextStyle(color: emerald, fontSize: 12),
+              ),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (ready && entry.key != 'quran_1')
+                    IconButton(
+                      tooltip: 'ထည့်ထားသော PDF ဖျက်ရန်',
+                      onPressed: () => _deleteQuranPdf(entry.key),
+                      icon: const Icon(
+                        Icons.delete_outline,
+                        color: emerald,
+                      ),
+                    ),
+                  if (ready)
+                    IconButton(
+                      tooltip: 'PDF အစားထိုးရန်',
+                      onPressed: () => _selectQuranPdf(entry.key),
+                      icon: const Icon(Icons.refresh, color: emerald),
+                    ),
+                  TextButton(
+                    onPressed: () => ready
+                        ? _chooseQuranEdition(entry.key)
+                        : _selectQuranPdf(entry.key),
+                    child: Text(ready ? 'ရွေးမည်' : 'PDF ထည့်မည်'),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
+entry.key),
                   child: Text(ready ? 'ရွေးမည်' : 'PDF ထည့်မည်'),
                 ),
               ]),
