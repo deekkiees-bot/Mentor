@@ -3090,6 +3090,7 @@ class _MentorHomeState extends State<MentorHome> {
   int selectedIndex = 0;
   String selectedArabicFont = 'Amiri';
   int selectedArabicFontSize = 1;
+  int selectedDuaArabicFontSize = 1;
   int selectedKalimahDuroodSize = 0;
   int duaSection = -1;
   bool showKalimahs = false;
@@ -3157,6 +3158,15 @@ class _MentorHomeState extends State<MentorHome> {
   bool showSettingsFromMore = false;
   bool showZakatFromMore = false;
   bool showNotificationSettingsFromMore = false;
+
+  bool showIslamicBooksFromMore = false;
+  bool showIslamicBookReader = false;
+  bool islamicBooksLoading = false;
+  bool _islamicBooksLoaded = false;
+  PdfController? islamicBookPdfController;
+  String? selectedIslamicBookTitle;
+  final List<Map<String, String>> islamicBooks = [];
+
   bool prayerNotificationsEnabled = true;
   String? notificationSoundUri;
   String? notificationSoundName;
@@ -3554,16 +3564,18 @@ class _MentorHomeState extends State<MentorHome> {
   double get _quranArabicSize => const [22.0, 25.0, 29.0][selectedArabicFontSize];
   double get _quranHeaderArabicSize => const [19.0, 22.0, 26.0][selectedArabicFontSize];
   double get _quranEndMarkSize => const [16.0, 19.0, 22.0][selectedArabicFontSize];
-  double get _duaArabicSize => const [26.0, 30.0, 34.0][selectedArabicFontSize];
+  double get _duaArabicSize => const [26.0, 30.0, 34.0][selectedDuaArabicFontSize];
 
   Future<void> _loadArabicDisplayPreferences() async {
     final prefs = await SharedPreferences.getInstance();
     final savedFont = prefs.getString('mentor_arabic_font') ?? 'Amiri';
     final savedSize = prefs.getInt('mentor_arabic_font_size') ?? 1;
+    final savedDuaSize = prefs.getInt('mentor_dua_arabic_font_size') ?? 1;
     if (!mounted) return;
     setState(() {
       selectedArabicFont = arabicFontOptions.containsKey(savedFont) ? savedFont : 'Amiri';
       selectedArabicFontSize = savedSize.clamp(0, 2).toInt();
+      selectedDuaArabicFontSize = savedDuaSize.clamp(0, 2).toInt();
     });
   }
 
@@ -3571,6 +3583,40 @@ class _MentorHomeState extends State<MentorHome> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('mentor_arabic_font', selectedArabicFont);
     await prefs.setInt('mentor_arabic_font_size', selectedArabicFontSize);
+    await prefs.setInt('mentor_dua_arabic_font_size', selectedDuaArabicFontSize);
+  }
+
+  Widget _duaFontSizeControl() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+      child: Row(
+        children: [
+          const Expanded(
+            child: Text(
+              'ဒုအာ အာရဗီစာလုံးအရွယ်',
+              style: TextStyle(
+                color: emerald,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          SegmentedButton<int>(
+            showSelectedIcon: false,
+            segments: const [
+              ButtonSegment<int>(value: 0, label: Text('အသေး')),
+              ButtonSegment<int>(value: 1, label: Text('အလတ်')),
+              ButtonSegment<int>(value: 2, label: Text('အကြီး')),
+            ],
+            selected: {selectedDuaArabicFontSize},
+            onSelectionChanged: (values) {
+              setState(() => selectedDuaArabicFontSize = values.first);
+              _saveArabicDisplayPreferences();
+            },
+          ),
+        ],
+      ),
+    );
   }
 
   String get _selectedArabicFontFamily =>
@@ -4562,6 +4608,17 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
   Future<bool> _handleSystemBack() async {
+    if (selectedIndex == 5 && showIslamicBooksFromMore) {
+      if (showIslamicBookReader) {
+        _closeIslamicBookReader();
+      } else {
+        setState(() {
+          showIslamicBooksFromMore = false;
+        });
+      }
+      return false;
+    }
+
     if (selectedIndex == 3) {
       if (showQuranReader) {
         if (showQuranControls) { setState(() => showQuranControls = false); return false; }
@@ -4599,8 +4656,8 @@ class _MentorHomeState extends State<MentorHome> {
       if (selectedDuaIndex != null) { setState(() => selectedDuaIndex = null); return false; }
       if (duaSection != -1) { setState(() => duaSection = -1); return false; }
     }
-    if (selectedIndex == 5 && (showQiblaFromMore || showHijriCalendarFromMore || showNamazFromMore || showSettingsFromMore || showZakatFromMore || showNotificationSettingsFromMore)) {
-      setState(() { showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; showZakatFromMore = false; showNotificationSettingsFromMore = false; });
+    if (selectedIndex == 5 && (showIslamicBooksFromMore || showQiblaFromMore || showHijriCalendarFromMore || showNamazFromMore || showSettingsFromMore || showZakatFromMore || showNotificationSettingsFromMore)) {
+      setState(() { showIslamicBooksFromMore = false; showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; showZakatFromMore = false; showNotificationSettingsFromMore = false; });
       return false;
     }
     return true;
@@ -4620,7 +4677,8 @@ class _MentorHomeState extends State<MentorHome> {
             duaPage(),
             quranPage(),
             dailyTasksPage(),
-            showNotificationSettingsFromMore ? notificationSettingsPage() : showZakatFromMore ? zakatPage() : showQiblaFromMore
+            showIslamicBooksFromMore ? islamicBooksPage() :
+          showNotificationSettingsFromMore ? notificationSettingsPage() : showZakatFromMore ? zakatPage() : showQiblaFromMore
                 ? qiblaPage()
                 : showHijriCalendarFromMore
                     ? hijriCalendarPage()
@@ -4635,8 +4693,15 @@ class _MentorHomeState extends State<MentorHome> {
         bottomNavigationBar: (selectedIndex == 3 && showQuranReader && !showQuranControls) ? null : NavigationBar(
         selectedIndex: selectedIndex,
         onDestinationSelected: (index) {
+          if (selectedIndex == 5 && showIslamicBooksFromMore) {
+            islamicBookPdfController?.dispose();
+            islamicBookPdfController = null;
+            selectedIslamicBookTitle = null;
+            showIslamicBookReader = false;
+          }
           setState(() {
             selectedIndex = index;
+            showIslamicBooksFromMore = false;
             showQiblaFromMore = false;
             showHijriCalendarFromMore = false;
             showZakatFromMore = false;
@@ -5268,37 +5333,290 @@ class _MentorHomeState extends State<MentorHome> {
   }
 
 
+
+  Future<void> _saveIslamicBooks() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      'mentor_islamic_books_v1',
+      jsonEncode(islamicBooks),
+    );
+  }
+
+  Future<void> _loadIslamicBooks() async {
+    if (_islamicBooksLoaded || islamicBooksLoading) return;
+
+    setState(() => islamicBooksLoading = true);
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved = prefs.getString('mentor_islamic_books_v1');
+      final List<Map<String, String>> loaded = [];
+
+      if (saved != null && saved.isNotEmpty) {
+        final decoded = jsonDecode(saved);
+        if (decoded is List) {
+          for (final item in decoded) {
+            if (item is Map) {
+              final title = item['title']?.toString() ?? '';
+              final path = item['path']?.toString() ?? '';
+              if (title.isNotEmpty &&
+                  path.isNotEmpty &&
+                  await File(path).exists()) {
+                loaded.add({'title': title, 'path': path});
+              }
+            }
+          }
+        }
+      }
+
+      if (!mounted) return;
+      setState(() {
+        islamicBooks
+          ..clear()
+          ..addAll(loaded);
+        _islamicBooksLoaded = true;
+      });
+
+      await _saveIslamicBooks();
+    } catch (e) {
+      debugPrint('Islamic books load error: $e');
+    } finally {
+      if (mounted) {
+        setState(() => islamicBooksLoading = false);
+      }
+    }
+  }
+
+  Future<void> _addIslamicBook() async {
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['pdf'],
+      );
+
+      if (result == null || result.files.isEmpty) return;
+
+      final picked = result.files.single;
+      final sourcePath = picked.path;
+      if (sourcePath == null || sourcePath.isEmpty) return;
+
+      final appDir = await getApplicationDocumentsDirectory();
+      final bookDir = Directory('${appDir.path}/islamic_books');
+      if (!await bookDir.exists()) {
+        await bookDir.create(recursive: true);
+      }
+
+      final fileName = 'book_${DateTime.now().millisecondsSinceEpoch}.pdf';
+      final savedFile = await File(sourcePath).copy(
+        '${bookDir.path}/$fileName',
+      );
+
+      final title = picked.name.replaceAll(RegExp(r'\.pdf$', caseSensitive: false), '');
+
+      if (!mounted) return;
+      setState(() {
+        islamicBooks.add({
+          'title': title.isEmpty ? 'Islamic Book' : title,
+          'path': savedFile.path,
+        });
+      });
+
+      await _saveIslamicBooks();
+    } catch (e) {
+      debugPrint('Add Islamic book error: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('PDF ထည့်ရာတွင် အမှားရှိနေပါသည်။')),
+      );
+    }
+  }
+
+  Future<void> _openIslamicBook(Map<String, String> book) async {
+    final path = book['path'];
+    if (path == null || path.isEmpty || !await File(path).exists()) return;
+
+    try {
+      islamicBookPdfController?.dispose();
+      final document = await PdfDocument.openFile(path);
+      if (!mounted) {
+        document.close();
+        return;
+      }
+
+      setState(() {
+        islamicBookPdfController = PdfController(
+          document: Future.value(document),
+          initialPage: 1,
+        );
+        selectedIslamicBookTitle = book['title'] ?? 'Islamic Book';
+        showIslamicBookReader = true;
+      });
+    } catch (e) {
+      debugPrint('Open Islamic book error: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('PDF ဖွင့်မရပါ။')),
+      );
+    }
+  }
+
+  void _closeIslamicBookReader() {
+    islamicBookPdfController?.dispose();
+    setState(() {
+      islamicBookPdfController = null;
+      selectedIslamicBookTitle = null;
+      showIslamicBookReader = false;
+    });
+  }
+
+  Widget islamicBooksPage() {
+    if (showIslamicBookReader &&
+        islamicBookPdfController != null) {
+      return Column(
+        children: [
+          Material(
+            color: mentorCream,
+            child: Row(
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.arrow_back, color: emerald),
+                  onPressed: _closeIslamicBookReader,
+                ),
+                Expanded(
+                  child: Text(
+                    selectedIslamicBookTitle ?? 'Islamic Book',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: emerald,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: PdfView(
+              controller: islamicBookPdfController!,
+              scrollDirection: Axis.horizontal,
+              reverse: true,
+              pageSnapping: true,
+              physics: const PageScrollPhysics(),
+              renderer: (page) => page.render(
+                width: page.width * 2.0,
+                height: page.height * 2.0,
+                format: PdfPageImageFormat.jpeg,
+                backgroundColor: '#F4F1E2',
+              ),
+              builders: PdfViewBuilders<DefaultBuilderOptions>(
+                options: const DefaultBuilderOptions(),
+                documentLoaderBuilder: (_) => const Center(
+                  child: CircularProgressIndicator(color: emerald),
+                ),
+                pageLoaderBuilder: (_) => const Center(
+                  child: CircularProgressIndicator(color: emerald),
+                ),
+                errorBuilder: (_, error) => const Center(
+                  child: Text('PDF ဖတ်ရှုရာတွင် အမှားရှိနေပါသည်။'),
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+          child: Row(
+            children: [
+              const Expanded(
+                child: Text(
+                  'Islamic Books',
+                  style: TextStyle(
+                    color: emerald,
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              FilledButton.icon(
+                onPressed: _addIslamicBook,
+                icon: const Icon(Icons.add),
+                label: const Text('PDF ထည့်ရန်'),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: islamicBooksLoading
+              ? const Center(
+                  child: CircularProgressIndicator(color: emerald),
+                )
+              : islamicBooks.isEmpty
+                  ? const Center(
+                      child: Text(
+                        'စာအုပ် PDF မရှိသေးပါ။\nPDF ထည့်ရန် ခလုတ်ကို နှိပ်ပါ။',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: emerald),
+                      ),
+                    )
+                  : ListView.builder(
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+                      itemCount: islamicBooks.length,
+                      itemBuilder: (context, index) {
+                        final book = islamicBooks[index];
+                        return Card(
+                          color: mentorCream,
+                          child: ListTile(
+                            leading: const Icon(
+                              Icons.picture_as_pdf_outlined,
+                              color: emerald,
+                            ),
+                            title: Text(
+                              book['title'] ?? 'Islamic Book',
+                              style: const TextStyle(
+                                color: emerald,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            trailing: const Icon(
+                              Icons.chevron_right,
+                              color: emerald,
+                            ),
+                            onTap: () => _openIslamicBook(book),
+                          ),
+                        );
+                      },
+                    ),
+        ),
+      ],
+    );
+  }
+
   Widget morePage() {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
         Text('More', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 25, fontWeight: FontWeight.bold)),
         const SizedBox(height: 12),
-        Card(
-          color: mentorCream,
-          child: const ListTile(
-            leading: Icon(Icons.palette_outlined, color: emerald),
-            title: Text('MENTOR Theme', style: TextStyle(color: emerald, fontWeight: FontWeight.w700)),
-            subtitle: Text('PDF မူရင်းအသားရောင်နောက်ခံနှင့် အစိမ်းရောင်စာလုံး', style: TextStyle(color: emerald)),
-          ),
-        ),
-        const SizedBox(height: 14),
         _moreTile(
-          'Notification Settings',
-          'နမားဇ် ၅ ကြိမ် အသိပေးချက် ဖွင့်/ပိတ်',
-          Icons.notifications_none,
+          'Islamic Book',
+          'အစ္စလာမ့်စာအုပ် PDF များ ဖတ်ရန်နှင့် ထည့်ရန်',
+          Icons.menu_book_outlined,
           () {
             setState(() {
-              showNotificationSettingsFromMore = true;
-              showSettingsFromMore = false;
-              showQiblaFromMore = false;
-              showHijriCalendarFromMore = false;
-              showNamazFromMore = false;
-              showZakatFromMore = false;
+              showIslamicBooksFromMore = true;
+              showIslamicBookReader = false;
             });
+            _loadIslamicBooks();
           },
         ),
-        _moreTile('Settings', 'Arabic font and text size', Icons.settings_outlined, () {
+        const SizedBox(height: 8),
+        _moreTile('Settings', 'Qur’an PDF ရွေးချယ်ခြင်းနှင့် စီမံခြင်း', Icons.settings_outlined, () {
           setState(() { showSettingsFromMore = true; showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; });
         }),
         _moreTile('Qibla Direction', 'Compass and direction to the Kaaba', Icons.explore_outlined, () {
@@ -6240,32 +6558,6 @@ class _MentorHomeState extends State<MentorHome> {
             child: Text('Settings', style: TextStyle(color: emerald, fontSize: 24, fontWeight: FontWeight.bold)),
           ),
         ]),
-        const SizedBox(height: 18),
-        const Text(
-          'ကလိမာဟ်နှင့် ဒရူးဒ် စာလုံးအရွယ်အစား',
-          style: TextStyle(color: emerald, fontSize: 17, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 8),
-        Card(
-          color: mentorCream,
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: SegmentedButton<int>(
-              segments: const [
-                ButtonSegment(value: 0, label: Text('အသေး')),
-                ButtonSegment(value: 1, label: Text('အလတ်')),
-                ButtonSegment(value: 2, label: Text('အကြီး')),
-              ],
-              selected: {selectedKalimahDuroodSize},
-              onSelectionChanged: (values) {
-                setState(() {
-                  selectedKalimahDuroodSize = values.first;
-                });
-                _saveKalimahDuroodSize();
-              },
-            ),
-          ),
-        ),
         const SizedBox(height: 24),
         const Text('Qur’an PDF ရွေးချယ်ရန်', style: TextStyle(color: emerald, fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 6),
@@ -7658,6 +7950,7 @@ class _MentorHomeState extends State<MentorHome> {
                 Expanded(child: Text('7 Kalimahs', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 22, fontWeight: FontWeight.bold))),
               ]),
             ),
+            _duaFontSizeControl(),
             Expanded(
               child: ListView.separated(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -7692,6 +7985,7 @@ class _MentorHomeState extends State<MentorHome> {
             Expanded(child: Text(itemTitle, style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 19, fontWeight: FontWeight.bold))),
           ]),
         ),
+        _duaFontSizeControl(),
         Expanded(child: PageView.builder(
           controller: kalimahPageController ??= PageController(initialPage: selectedKalimah!),
           itemCount: kalimahTitles.length,
@@ -7720,7 +8014,7 @@ class _MentorHomeState extends State<MentorHome> {
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontFamily: 'AlQuranIndoPak',
-                              fontSize: _kalimahDuroodArabicSize,
+                              fontSize: _duaArabicSize,
                               height: 2.3,
                               color: emerald,
                             ),
@@ -7772,6 +8066,7 @@ IconButton(onPressed: () {
                   ],
             ),
             const SizedBox(height: 8),
+            _duaFontSizeControl(),
             const Text(
               'နေ့စဉ်ဖတ်ရွတ်နိုင်သော ဒုအာများ',
               style: TextStyle(color: const Color(0xFF55745F), fontSize: 14),
@@ -7845,6 +8140,7 @@ IconButton(onPressed: () {
               ],
           ),
         ),
+        _duaFontSizeControl(),
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -7928,6 +8224,7 @@ IconButton(onPressed: () {
               ],
             ),
           ),
+          _duaFontSizeControl(),
           Expanded(
             child: ListView.separated(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -8033,6 +8330,7 @@ IconButton(onPressed: () {
             ],
           ),
         ),
+        _duaFontSizeControl(),
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -8173,6 +8471,7 @@ IconButton(onPressed: () {
             ],
           ),
         ),
+        _duaFontSizeControl(),
         Expanded(
           child: PageView.builder(
             controller: controller,
@@ -8883,6 +9182,7 @@ IconButton(onPressed: () {
           ),
         ]),
       ),
+      _duaFontSizeControl(),
       Expanded(
         child: ListView.separated(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -8963,6 +9263,7 @@ IconButton(onPressed: () {
           Expanded(child: Text('${selectedDuaIndex! + 1} / ${entries.length}', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold, fontSize: 18))),
         ]),
       ),
+      _duaFontSizeControl(),
       Expanded(child: PageView.builder(
         controller: controller,
         itemCount: entries.length,
@@ -8998,6 +9299,7 @@ IconButton(onPressed: () {
           Expanded(child: Text('Search Dua', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 21, fontWeight: FontWeight.bold))),
         ]),
       ),
+      _duaFontSizeControl(),
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         child: TextField(
