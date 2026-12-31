@@ -5228,23 +5228,52 @@ class _MentorHomeState extends State<MentorHome> {
                 border: Border.all(color: gold.withOpacity(.55)),
               ),
               child: Column(children: [
-                Row(children: [
-                  Expanded(
-                    child: Text(DateFormat('dd MMM yyyy').format(now),
-                      textAlign: TextAlign.left,
-                      style: const TextStyle(color: emerald, fontWeight: FontWeight.w600, fontSize: 12)),
-                  ),
-                  Expanded(
-                    child: Text(DateFormat('EEEE').format(now),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 13)),
-                  ),
-                  Expanded(
-                    child: Text('${_currentHijriForNow().toFormat("dd MMM yyyy")} AH',
-                      textAlign: TextAlign.right,
-                      style: const TextStyle(color: emerald, fontWeight: FontWeight.w600, fontSize: 12)),
-                  ),
-                ]),
+                Row(
+  crossAxisAlignment: CrossAxisAlignment.center,
+  children: [
+    Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            DateFormat('dd MMM').format(now).toUpperCase(),
+            style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 17),
+          ),
+          Text(
+            DateFormat('yyyy').format(now),
+            style: const TextStyle(color: emerald, fontWeight: FontWeight.w600, fontSize: 16),
+          ),
+        ],
+      ),
+    ),
+    Expanded(
+      child: Text(
+        DateFormat('EEEE').format(now),
+        textAlign: TextAlign.center,
+        style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 17),
+      ),
+    ),
+    Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            '${_currentHijriForNow().hDay} ${_currentHijriForNow().getLongMonthName().toUpperCase()}',
+            textAlign: TextAlign.right,
+            style: const TextStyle(color: emerald, fontWeight: FontWeight.bold, fontSize: 17),
+          ),
+          Text(
+            '${_currentHijriForNow().hYear}',
+            textAlign: TextAlign.right,
+            style: const TextStyle(color: emerald, fontWeight: FontWeight.w600, fontSize: 16),
+          ),
+        ],
+      ),
+    ),
+  ],
+),
                 const SizedBox(height: 7),
                 InkWell(
               onTap: showMyanmarCityPicker,
