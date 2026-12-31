@@ -5689,9 +5689,6 @@ class _MentorHomeState extends State<MentorHome> {
           },
         ),
         const SizedBox(height: 8),
-        _moreTile('Settings', 'Qur’an PDF ရွေးချယ်ခြင်းနှင့် စီမံခြင်း', Icons.settings_outlined, () {
-          setState(() { showSettingsFromMore = true; showQiblaFromMore = false; showHijriCalendarFromMore = false; showNamazFromMore = false; });
-        }),
         _moreTile('Qibla Direction', 'Compass and direction to the Kaaba', Icons.explore_outlined, () {
           setState(() { showQiblaFromMore = true; showHijriCalendarFromMore = false; showNamazFromMore = false; showSettingsFromMore = false; showZakatFromMore = false; });
         }),
@@ -9038,13 +9035,7 @@ IconButton(onPressed: () {
           ]),
         ),
         const SizedBox(height: 18),
-        _duaCategoryCard(
-          title: 'Qur’an PDF ပုံစံရွေးရန်',
-          subtitle: 'Settings ထဲတွင် PDF ၂ မျိုး ထည့်သွင်း/ရွေးချယ်ရန်',
-          icon: Icons.picture_as_pdf_outlined,
-          onTap: () => setState(() { selectedIndex = 5; showSettingsFromMore = true; }),
-        ),
-        const SizedBox(height: 14),
+
         TextField(
           controller: quranPageSearchController,
           keyboardType: TextInputType.number,
