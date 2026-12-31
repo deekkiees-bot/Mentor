@@ -3176,6 +3176,9 @@ class _MentorHomeState extends State<MentorHome> {
 
   // Qur'an MP3 player (separate from prayer notification sounds)
   final AudioPlayer _quranAudioPlayer = AudioPlayer();
+  int mp3PlaybackMode = 2; // 0: Repeat, 1: Once, 2: Auto Next
+  StreamSubscription<ProcessingState>? _mp3CompletionSubscription;
+  bool _mp3HandlingCompletion = false;
   int selectedMp3Surah = 0;
   bool mp3Downloading = false;
   int? downloadingMp3Surah;
@@ -3205,6 +3208,7 @@ class _MentorHomeState extends State<MentorHome> {
   Future<void> _loadMp3Preferences() async {
     final prefs = await SharedPreferences.getInstance();
     final saved = prefs.getStringList('mentor_downloaded_quran_surahs') ?? [];
+    final savedMode = prefs.getInt('mentor_mp3_playback_mode') ?? 2;
     final valid = <int>{};
 
     for (final value in saved) {
@@ -3224,7 +3228,12 @@ class _MentorHomeState extends State<MentorHome> {
       selectedMp3Surah = (prefs.getInt('mentor_mp3_selected_surah') ?? 0)
           .clamp(0, 113)
           .toInt();
+      mp3PlaybackMode = savedMode.clamp(0, 2).toInt();
     });
+
+      await _quranAudioPlayer.setLoopMode(
+        mp3PlaybackMode == 0 ? LoopMode.one : LoopMode.off,
+      );
 
     await prefs.setStringList(
       'mentor_downloaded_quran_surahs',
@@ -3339,6 +3348,45 @@ class _MentorHomeState extends State<MentorHome> {
         });
       }
     }
+  }
+
+  Future<void> _setMp3PlaybackMode(int mode) async {
+    if (mode < 0 || mode > 2) return;
+
+    setState(() => mp3PlaybackMode = mode);
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('mentor_mp3_playback_mode', mode);
+    await _quranAudioPlayer.setLoopMode(
+      mode == 0 ? LoopMode.one : LoopMode.off,
+    );
+  }
+
+  void _setupMp3CompletionListener() {
+    _mp3CompletionSubscription?.cancel();
+
+    _mp3CompletionSubscription =
+        _quranAudioPlayer.processingStateStream.listen((state) async {
+      if (state != ProcessingState.completed ||
+          mp3PlaybackMode != 2 ||
+          _mp3HandlingCompletion) {
+        return;
+      }
+
+      _mp3HandlingCompletion = true;
+      try {
+        final next = downloadedMp3Surahs
+            .where((index) => index > selectedMp3Surah)
+            .toList()
+          ..sort();
+
+        if (next.isNotEmpty && mounted) {
+          unawaited(_playMp3Surah(next.first));
+        }
+      } finally {
+        _mp3HandlingCompletion = false;
+      }
+    });
   }
 
   Future<void> _playMp3Surah(int index) async {
@@ -3516,6 +3564,7 @@ class _MentorHomeState extends State<MentorHome> {
   @override
   void initState() {
     super.initState();
+    _setupMp3CompletionListener();
     timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) {
         setState(() => now = DateTime.now());
@@ -4307,6 +4356,7 @@ class _MentorHomeState extends State<MentorHome> {
   @override
   void dispose() {
     timer?.cancel();
+    _mp3CompletionSubscription?.cancel();
     unawaited(_quranAudioPlayer.dispose());
     for (final controller in zakatInputs.values) {
       controller.dispose();
@@ -6205,6 +6255,29 @@ class _MentorHomeState extends State<MentorHome> {
                 ),
               ),
               const SizedBox(height: 12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton(
+                    tooltip: 'Repeat',
+                    onPressed: () => _setMp3PlaybackMode(0),
+                    icon: const Icon(Icons.repeat),
+                    color: mp3PlaybackMode == 0 ? emerald : Colors.grey,
+                  ),
+                  IconButton(
+                    tooltip: 'Only One Time',
+                    onPressed: () => _setMp3PlaybackMode(1),
+                    icon: const Icon(Icons.repeat_one),
+                    color: mp3PlaybackMode == 1 ? emerald : Colors.grey,
+                  ),
+                  IconButton(
+                    tooltip: 'Auto Next',
+                    onPressed: () => _setMp3PlaybackMode(2),
+                    icon: const Icon(Icons.playlist_play),
+                    color: mp3PlaybackMode == 2 ? emerald : Colors.grey,
+                  ),
+                ],
+              ),
               StreamBuilder<PlayerState>(
                 stream: _quranAudioPlayer.playerStateStream,
                 builder: (context, snapshot) {
