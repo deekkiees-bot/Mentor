@@ -6633,7 +6633,18 @@ class _MentorHomeState extends State<MentorHome> {
           ),
           Text(
             endTime == null ? '--:--' : formatTime(endTime),
-            style: co  Widget settingsPage() {
+            style: const TextStyle(
+              color: emerald,
+              fontSize: 19,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget settingsPage() {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
@@ -6761,17 +6772,6 @@ class _MentorHomeState extends State<MentorHome> {
                   ),
                 ],
               ),
-            ),
-          );
-        }),
-      ],
-    );
-  }
-
-entry.key),
-                  child: Text(ready ? 'ရွေးမည်' : 'PDF ထည့်မည်'),
-                ),
-              ]),
             ),
           );
         }),
