@@ -3167,11 +3167,31 @@ class _MentorHomeState extends State<MentorHome> {
   bool _islamicBooksLoaded = false;
   PdfController? islamicBookPdfController;
   String? selectedIslamicBookTitle;
+  String? selectedIslamicBookId;
   String? selectedIslamicChapterId;
   int selectedIslamicPdfPage = 1;
   int selectedIslamicChapterStartPage = 1;
   int selectedIslamicChapterEndPage = 945;
   Map<String, int> savedIslamicChapterPages = {};
+  Map<String, int> savedIslamicBookPages = {};
+
+  static const List<Map<String, String>> _islamicBooks = [
+    {'id': 'muntakhab', 'title': 'မွန်သခပ်အဟာဒီးဆ်', 'asset': 'assets/islamic_books/muntakhab_ahadith.pdf'},
+    {'id': 'swahaba', 'title': 'ဟေကာယသေဆွဟာဗာဟ်', 'asset': 'assets/islamic_books/haykayathay_swahaba.pdf'},
+    {'id': 'ramzan', 'title': 'ဖဇာအေလေ ရမ်ဇာန်', 'asset': 'assets/islamic_books/fazail_ramzan.pdf'},
+    {'id': 'hajj', 'title': 'ဖဇာအေလေ ဟဂ်ျ', 'asset': 'assets/islamic_books/fazail_hajj.pdf'},
+    {'id': 'swadaqa1', 'title': 'ဖဇာအေလေ ဆွဒကာဟ် အတွဲ ၁', 'asset': 'assets/islamic_books/fazail_swadakaat_vol1.pdf'},
+    {'id': 'swadaqa2', 'title': 'ဖဇာအေလေ ဆွဒကာဟ် အတွဲ ၂', 'asset': 'assets/islamic_books/fazail_swadakaat_vol2.pdf'},
+    {'id': 'amaal', 'title': 'ဖဇာအေလေ အအ်မာလ်', 'asset': 'assets/islamic_books/fazailil_amaal.pdf'},
+  ];
+
+  static const List<Map<String, Object>> _fazailAmaalChapters = [
+    {'id': 'quran', 'title': 'ကုရ်အာန်', 'start': 23, 'end': 154},
+    {'id': 'namaz', 'title': 'နမာဇ်', 'start': 155, 'end': 306},
+    {'id': 'tabligh', 'title': 'သဗ်လီဂ်', 'start': 307, 'end': 363},
+    {'id': 'zikr', 'title': 'ဇိကိရ်', 'start': 364, 'end': 680},
+    {'id': 'wahid', 'title': 'ဝါဟစ်ဒ်အေလာဂ်ျ', 'start': 681, 'end': 719},
+  ];
 
   static const List<Map<String, Object>> _muntakhabChapters = [
     {'id': 'iman', 'title': 'အီမာန်', 'start': 15, 'end': 185},
@@ -4741,9 +4761,11 @@ class _MentorHomeState extends State<MentorHome> {
   Future<bool> _handleSystemBack() async {
     if (selectedIndex == 5 && showIslamicBooksFromMore) {
       if (showIslamicBookReader) {
-        _closeIslamicBookReader();
+        await _closeIslamicBookReader();
       } else if (showIslamicChapterList) {
-        _closeIslamicChapterList();
+        await _closeIslamicChapterList();
+      } else if (selectedIslamicBookId != null) {
+        _closeIslamicBookCover();
       } else {
         islamicBookPdfController?.dispose();
         islamicBookPdfController = null;
@@ -4840,6 +4862,7 @@ class _MentorHomeState extends State<MentorHome> {
           if (selectedIndex == 5 && showIslamicBooksFromMore) {
             islamicBookPdfController?.dispose();
             islamicBookPdfController = null;
+            selectedIslamicBookId = null;
             selectedIslamicBookTitle = null;
             selectedIslamicChapterId = null;
             showIslamicBookReader = false;
@@ -5507,16 +5530,29 @@ class _MentorHomeState extends State<MentorHome> {
     }
 
     Future<void> _loadIslamicBooks() async {
-    if (islamicBooksLoading) return;
-    if (_islamicBooksLoaded && islamicBookPdfController != null) return;
+    if (islamicBooksLoading || _islamicBooksLoaded) return;
 
     setState(() => islamicBooksLoading = true);
 
     try {
       final prefs = await SharedPreferences.getInstance();
       final saved = prefs.getString('mentor_muntakhab_saved_pages_v1');
+      final savedBooks = prefs.getString('mentor_islamic_book_pages_v1');
 
       final Map<String, int> loadedPages = {};
+      final Map<String, int> loadedBookPages = {};
+
+      if (savedBooks != null && savedBooks.isNotEmpty) {
+        final decodedBooks = jsonDecode(savedBooks);
+        if (decodedBooks is Map) {
+          for (final entry in decodedBooks.entries) {
+            final page = int.tryParse(entry.value.toString());
+            if (page != null) {
+              loadedBookPages[entry.key.toString()] = page;
+            }
+          }
+        }
+      }
       if (saved != null && saved.isNotEmpty) {
         final decoded = jsonDecode(saved);
         if (decoded is Map) {
@@ -5529,34 +5565,26 @@ class _MentorHomeState extends State<MentorHome> {
         }
       }
 
-      final document = await PdfDocument.openAsset(
-        'assets/islamic_books/muntakhab_ahadith.pdf',
-      );
-
-      if (!mounted) {
-        document.close();
-        return;
-      }
-
-      islamicBookPdfController?.dispose();
+      if (!mounted) return;
 
       setState(() {
         savedIslamicChapterPages = loadedPages;
-        islamicBookPdfController = PdfController(
-          document: Future.value(document),
-          initialPage: 1,
-        );
+      savedIslamicBookPages = loadedBookPages;
+        islamicBookPdfController?.dispose();
+        islamicBookPdfController = null;
+        selectedIslamicBookId = null;
+        selectedIslamicBookTitle = null;
+        selectedIslamicChapterId = null;
         selectedIslamicPdfPage = 1;
-        selectedIslamicBookTitle = 'မွန်သခပ်အဟာဒီးဆ်';
         showIslamicBookReader = false;
         showIslamicChapterList = false;
         _islamicBooksLoaded = true;
       });
     } catch (e) {
-      debugPrint('Muntakhab Ahadith load error: $e');
+      debugPrint('Islamic Books load error: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('စာအုပ် PDF ဖွင့်မရပါ။')),
+          const SnackBar(content: Text('စာအုပ်စာရင်း ဖွင့်မရပါ။')),
         );
       }
     } finally {
@@ -5566,14 +5594,66 @@ class _MentorHomeState extends State<MentorHome> {
     }
   }
 
+  Future<void> _openIslamicBook(String bookId, {bool resumeSavedPage = true}) async {
+    final book = _islamicBooks.firstWhere((item) => item['id'] == bookId);
+    setState(() => islamicBooksLoading = true);
+
+    try {
+      final document = await PdfDocument.openAsset(book['asset']!);
+      if (!mounted) {
+        document.close();
+        return;
+      }
+
+      final savedPage = resumeSavedPage
+          ? savedIslamicBookPages[bookId]
+          : null;
+      final hasSavedPage = bookId != 'muntakhab' &&
+          bookId != 'amaal' &&
+          savedPage != null &&
+          savedPage >= 1 &&
+          savedPage <= document.pagesCount;
+      final initialPage = hasSavedPage ? savedPage! : 1;
+
+      islamicBookPdfController?.dispose();
+      setState(() {
+        islamicBookPdfController = PdfController(
+          document: Future.value(document),
+          initialPage: initialPage,
+        );
+        selectedIslamicBookId = bookId;
+        selectedIslamicBookTitle = book['title'];
+        selectedIslamicChapterId = null;
+        selectedIslamicPdfPage = initialPage;
+        selectedIslamicChapterStartPage = 1;
+        selectedIslamicChapterEndPage = document.pagesCount;
+        showIslamicBookReader = hasSavedPage;
+        showIslamicChapterList = false;
+      });
+    } catch (e) {
+      debugPrint('Open Islamic book error: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('စာအုပ် PDF ဖွင့်မရပါ။')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => islamicBooksLoading = false);
+    }
+  }
+
   Future<void> _openIslamicChapter(
     Map<String, Object> chapter,
   ) async {
+    final bookId = selectedIslamicBookId;
+    if (bookId != 'muntakhab' && bookId != 'amaal') return;
+
     final id = chapter['id'].toString();
+    final savedKey = bookId == 'amaal' ? 'amaal_$id' : id;
     final title = chapter['title'].toString();
     final startPage = chapter['start'] as int;
     final endPage = chapter['end'] as int;
-    final savedPage = savedIslamicChapterPages[id];
+    final savedPage = savedIslamicChapterPages[savedKey];
     final initialPage = savedPage != null &&
             savedPage >= startPage &&
             savedPage <= endPage
@@ -5581,9 +5661,10 @@ class _MentorHomeState extends State<MentorHome> {
         : startPage;
 
     try {
-      final document = await PdfDocument.openAsset(
-        'assets/islamic_books/muntakhab_ahadith.pdf',
+      final book = _islamicBooks.firstWhere(
+        (item) => item['id'] == bookId,
       );
+      final document = await PdfDocument.openAsset(book['asset']!);
 
       if (!mounted) {
         document.close();
@@ -5591,14 +5672,13 @@ class _MentorHomeState extends State<MentorHome> {
       }
 
       islamicBookPdfController?.dispose();
-
       setState(() {
         islamicBookPdfController = PdfController(
           document: Future.value(document),
           initialPage: initialPage,
         );
-        selectedIslamicBookTitle = title;
-        selectedIslamicChapterId = id;
+        selectedIslamicBookTitle = '${book['title']} - $title';
+        selectedIslamicChapterId = savedKey;
         selectedIslamicChapterStartPage = startPage;
         selectedIslamicChapterEndPage = endPage;
         selectedIslamicPdfPage = initialPage;
@@ -5606,7 +5686,7 @@ class _MentorHomeState extends State<MentorHome> {
         showIslamicBookReader = true;
       });
     } catch (e) {
-      debugPrint('Open Muntakhab chapter error: $e');
+      debugPrint('Open Islamic chapter error: $e');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('PDF ဖွင့်မရပါ။')),
@@ -5652,26 +5732,82 @@ class _MentorHomeState extends State<MentorHome> {
     }
   }
 
-  void _closeIslamicBookReader() {
-    setState(() {
-      showIslamicBookReader = false;
-      showIslamicChapterList = true;
-      selectedIslamicChapterId = null;
-    });
+  Future<void> _saveCurrentIslamicBookPage() async {
+    final bookId = selectedIslamicBookId;
+    if (bookId == null ||
+        bookId == 'muntakhab' ||
+        bookId == 'amaal') {
+      return;
+    }
 
-    islamicBookPdfController?.dispose();
-    islamicBookPdfController = null;
+    final updatedPages = Map<String, int>.from(savedIslamicBookPages);
+    updatedPages[bookId] = selectedIslamicPdfPage;
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(
+        'mentor_islamic_book_pages_v1',
+        jsonEncode(updatedPages),
+      );
+
+      if (!mounted) return;
+      setState(() => savedIslamicBookPages = updatedPages);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('စာမျက်နှာ $selectedIslamicPdfPage ကို သိမ်းပြီးပါပြီ။'),
+        ),
+      );
+    } catch (e) {
+      debugPrint('Save Islamic book page error: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('စာမျက်နှာ သိမ်းမရပါ။')),
+      );
+    }
   }
 
-  void _closeIslamicChapterList() {
-    setState(() {
-      showIslamicChapterList = false;
-      showIslamicBookReader = false;
-    });
+  Future<void> _closeIslamicBookReader() async {
+    final chapterId = selectedIslamicChapterId;
+    final bookId = selectedIslamicBookId;
 
+    if (chapterId != null) {
+      islamicBookPdfController?.dispose();
+      setState(() {
+        islamicBookPdfController = null;
+        showIslamicBookReader = false;
+        showIslamicChapterList = true;
+        selectedIslamicChapterId = null;
+      selectedIslamicBookTitle = _islamicBooks.firstWhere(
+        (book) => book['id'] == bookId,
+      )['title'];
+      });
+      return;
+    }
+
+    if (bookId != null) {
+      await _openIslamicBook(bookId, resumeSavedPage: false);
+    }
+  }
+
+  Future<void> _closeIslamicChapterList() async {
+    final bookId = selectedIslamicBookId;
+    if (bookId != null) {
+      await _openIslamicBook(bookId);
+    }
+  }
+
+  void _closeIslamicBookCover() {
     islamicBookPdfController?.dispose();
-    islamicBookPdfController = null;
-    _loadIslamicBooks();
+    setState(() {
+      islamicBookPdfController = null;
+      selectedIslamicBookId = null;
+      selectedIslamicBookTitle = null;
+      selectedIslamicChapterId = null;
+      selectedIslamicPdfPage = 1;
+      showIslamicBookReader = false;
+      showIslamicChapterList = false;
+    });
   }
 
   Widget _muntakhabPdfView({required bool cover}) {
@@ -5684,7 +5820,7 @@ class _MentorHomeState extends State<MentorHome> {
 
     return PdfView(
       key: ValueKey(
-        'muntakhab-${cover ? 'cover' : selectedIslamicChapterId}',
+        '${selectedIslamicBookId ?? 'none'}-${cover ? 'cover' : selectedIslamicChapterId}',
       ),
       controller: controller,
       scrollDirection: Axis.horizontal,
@@ -5740,7 +5876,7 @@ class _MentorHomeState extends State<MentorHome> {
                 ),
                 Expanded(
                   child: Text(
-                    selectedIslamicBookTitle ?? 'မွန်သခပ်အဟာဒီးဆ်',
+                    selectedIslamicBookTitle ?? 'Islamic Book',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -5756,14 +5892,26 @@ class _MentorHomeState extends State<MentorHome> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                IconButton(
-                  tooltip: 'စာမျက်နှာ သိမ်းရန်',
-                  icon: const Icon(
-                    Icons.bookmark_add_outlined,
-                    color: emerald,
+                if (selectedIslamicChapterId != null)
+                  IconButton(
+                    tooltip: 'စာမျက်နှာ သိမ်းရန်',
+                    icon: const Icon(
+                      Icons.bookmark_add_outlined,
+                      color: emerald,
+                    ),
+                    onPressed: _saveCurrentIslamicChapterPage,
                   ),
-                  onPressed: _saveCurrentIslamicChapterPage,
-                ),
+                if (selectedIslamicChapterId == null &&
+                    selectedIslamicBookId != 'muntakhab' &&
+                    selectedIslamicBookId != 'amaal')
+                  IconButton(
+                    tooltip: 'စာမျက်နှာ သိမ်းရန်',
+                    icon: const Icon(
+                      Icons.bookmark_add_outlined,
+                      color: emerald,
+                    ),
+                    onPressed: _saveCurrentIslamicBookPage,
+                  ),
               ],
             ),
           ),
@@ -5773,6 +5921,10 @@ class _MentorHomeState extends State<MentorHome> {
     }
 
     if (showIslamicChapterList) {
+      final chapters = selectedIslamicBookId == 'amaal'
+          ? _fazailAmaalChapters
+          : _muntakhabChapters;
+
       return Column(
         children: [
           Material(
@@ -5783,10 +5935,12 @@ class _MentorHomeState extends State<MentorHome> {
                   icon: const Icon(Icons.arrow_back, color: emerald),
                   onPressed: _closeIslamicChapterList,
                 ),
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'မွန်သခပ်အဟာဒီးဆ် အခန်းများ',
-                    style: TextStyle(
+                    '${selectedIslamicBookTitle ?? ''} အခန်းများ',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
                       color: emerald,
                       fontWeight: FontWeight.bold,
                     ),
@@ -5798,11 +5952,14 @@ class _MentorHomeState extends State<MentorHome> {
           Expanded(
             child: ListView.builder(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
-              itemCount: _muntakhabChapters.length,
+              itemCount: chapters.length,
               itemBuilder: (context, index) {
-                final chapter = _muntakhabChapters[index];
-                final id = chapter['id'].toString();
-                final savedPage = savedIslamicChapterPages[id];
+                final chapter = chapters[index];
+                final rawId = chapter['id'].toString();
+                final savedKey = selectedIslamicBookId == 'amaal'
+                    ? 'amaal_$rawId'
+                    : rawId;
+                final savedPage = savedIslamicChapterPages[savedKey];
 
                 return Card(
                   color: mentorCream,
@@ -5846,45 +6003,106 @@ class _MentorHomeState extends State<MentorHome> {
       );
     }
 
-    if (islamicBookPdfController == null) {
-      return const Center(
-        child: CircularProgressIndicator(color: emerald),
+    if (selectedIslamicBookId != null &&
+        islamicBookPdfController != null) {
+      final hasChapters = selectedIslamicBookId == 'muntakhab' ||
+          selectedIslamicBookId == 'amaal';
+
+      return Column(
+        children: [
+          Material(
+            color: mentorCream,
+            child: Row(
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.arrow_back, color: emerald),
+                  onPressed: _closeIslamicBookCover,
+                ),
+                Expanded(
+                  child: Text(
+                    selectedIslamicBookTitle ?? 'Islamic Book',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: emerald,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                setState(() {
+                  if (hasChapters) {
+                    showIslamicChapterList = true;
+                  } else {
+                    showIslamicBookReader = true;
+                  }
+                });
+              },
+              child: _muntakhabPdfView(cover: true),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 14, top: 8),
+            child: Text(
+              hasChapters
+                  ? 'မျက်နှာဖုံးကို နှိပ်ပြီး အခန်းရွေးပါ'
+                  : 'မျက်နှာဖုံးကို နှိပ်ပြီး စာအုပ်ဖတ်ပါ',
+              style: const TextStyle(color: emerald),
+            ),
+          ),
+        ],
       );
     }
 
-    return Column(
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
       children: [
-        const Padding(
-          padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
-          child: Text(
-            'မွန်သခပ်အဟာဒီးဆ်',
-            style: TextStyle(
-              color: emerald,
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
+        const Text(
+          'Islamic Books',
+          style: TextStyle(
+            color: emerald,
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 6),
+        const Text(
+          'ဖတ်ရှုလိုသော အစ္စလာမ့်စာအုပ်ကို ရွေးချယ်ပါ။',
+          style: TextStyle(color: emerald),
+        ),
+        const SizedBox(height: 12),
+        ..._islamicBooks.map(
+          (book) => Card(
+            color: mentorCream,
+            child: ListTile(
+              leading: const CircleAvatar(
+                backgroundColor: Color(0x1A176B50),
+                child: Icon(Icons.menu_book, color: emerald),
+              ),
+              title: Text(
+                book['title']!,
+                style: const TextStyle(
+                  color: emerald,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              trailing: const Icon(
+                Icons.chevron_right,
+                color: emerald,
+              ),
+              onTap: () => _openIslamicBook(book['id']!),
             ),
-          ),
-        ),
-        Expanded(
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () {
-              setState(() => showIslamicChapterList = true);
-            },
-            child: _muntakhabPdfView(cover: true),
-          ),
-        ),
-        const Padding(
-          padding: EdgeInsets.only(bottom: 14),
-          child: Text(
-            'မျက်နှာဖုံးကို နှိပ်ပြီး အခန်းရွေးပါ',
-            style: TextStyle(color: emerald),
           ),
         ),
       ],
     );
   }
-
 
   Widget morePage() {
     return ListView(
