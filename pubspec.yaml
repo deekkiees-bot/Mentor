@@ -41,6 +41,7 @@ flutter_launcher_icons:
 flutter:
   uses-material-design: true
   assets:
+    - assets/images/islamic_books/
     - assets/images/namaz_chart.jpg
     - assets/images/kalimah/
     - assets/images/rabbana/
